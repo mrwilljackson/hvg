@@ -1,16 +1,13 @@
 ---
-import floralScatter from "@/assets/floral-scatter.png";
+import FloatingFlowers from "@/components/FloatingFlowers.astro";
 ---
 
 <section class="relative min-h-screen flex items-center justify-center py-20 px-4 overflow-hidden">
-  <!-- Floral background decoration -->
-  <div
-    class="absolute inset-0 opacity-10 pointer-events-none"
-    style={`background-image: url(${floralScatter.src}); background-size: 600px; background-repeat: repeat;`}
-  />
+  <!-- Floating flowers background -->
+  <FloatingFlowers density={12} excludeCenter={true} flowerCount={26} minSize={50} maxSize={150} sectionId="hero-flowers" />
   
   <div class="max-w-4xl mx-auto text-center relative z-10">
-    <div class="gold-border rounded-lg p-8 md:p-16 bg-card/80 backdrop-blur-sm shadow-2xl">
+    <div class="gold-border rounded-lg p-8 md:p-16 bg-card/90 backdrop-blur-sm shadow-2xl">
       <!-- Names -->
       <h2 class="text-3xl md:text-5xl font-playfair italic mb-8 text-foreground tracking-wider">
         Mr & Mrs Kevin Gibbin

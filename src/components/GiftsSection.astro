@@ -1,9 +1,11 @@
 ---
 import giftBox from "@/assets/vintage-gift-box.jpg";
+import FloatingFlowers from "@/components/FloatingFlowers.astro";
 ---
 
-<section class="py-20 px-4">
-  <div class="max-w-3xl mx-auto text-center">
+<section class="relative py-20 px-4 overflow-hidden" style="isolation: isolate;">
+  <FloatingFlowers density={15} excludeCenter={false} flowerCount={26} minSize={50} maxSize={130} sectionId="gifts-flowers" />
+  <div class="max-w-3xl mx-auto text-center relative" style="z-index: 10;">
     <!-- Vintage Gift Box Icon -->
     <img
       src={giftBox.src}
@@ -17,8 +19,8 @@ import giftBox from "@/assets/vintage-gift-box.jpg";
     </h2>
     
     <div class="section-divider" />
-    
-    <div class="gold-border rounded-lg p-8 md:p-12 bg-card/80">
+
+    <div class="gold-border rounded-lg p-8 md:p-12 bg-card/95 backdrop-blur-md shadow-xl relative" style="z-index: 10;">
       <div class="space-y-4 text-lg md:text-xl leading-relaxed italic text-foreground">
         <p>Your presence is the truest gift,</p>
         <p>A joy that makes our spirits lift.</p>

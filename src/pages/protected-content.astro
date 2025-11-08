@@ -1,4 +1,5 @@
 ---
+import Navigation from '../components/Navigation.astro';
 import HeroSection from '../components/HeroSection.astro';
 import LocationSection from '../components/LocationSection.astro';
 import ScheduleSection from '../components/ScheduleSection.astro';
@@ -11,14 +12,15 @@ import CambridgeSection from '../components/CambridgeSection.astro';
 import ContactSection from '../components/ContactSection.astro';
 ---
 
-<HeroSection />
-<LocationSection />
-<ScheduleSection />
-<DressCodeSection />
-<TransportSection />
-<AccommodationSection />
-<GiftsSection />
-<VenueInfoSection />
-<CambridgeSection />
-<ContactSection />
+<Navigation />
+<div id="hero"><HeroSection /></div>
+<div id="location"><LocationSection /></div>
+<div id="schedule"><ScheduleSection /></div>
+<div id="dress-code"><DressCodeSection /></div>
+<div id="transport"><TransportSection /></div>
+<div id="accommodation"><AccommodationSection /></div>
+<div id="gifts"><GiftsSection /></div>
+<div id="venue-info"><VenueInfoSection /></div>
+<div id="cambridge"><CambridgeSection /></div>
+<div id="contact"><ContactSection /></div>
 

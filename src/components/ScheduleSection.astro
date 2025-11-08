@@ -1,8 +1,10 @@
 ---
+import FloatingFlowers from "@/components/FloatingFlowers.astro";
 ---
 
-<section class="py-20 px-4">
-  <div class="max-w-4xl mx-auto">
+<section class="relative py-20 px-4 overflow-hidden">
+  <FloatingFlowers density={10} excludeCenter={false} flowerCount={26} minSize={50} maxSize={120} sectionId="schedule-flowers" />
+  <div class="max-w-4xl mx-auto relative z-10">
     <h2 class="text-4xl md:text-5xl font-playfair text-center mb-6 text-foreground">
       Our Big Day
     </h2>
@@ -15,7 +17,7 @@
     </p>
     
     <div class="grid md:grid-cols-2 gap-6 mb-12">
-      <div class="gold-border rounded-lg p-6 bg-card text-center">
+      <div class="gold-border rounded-lg p-6 bg-card/90 backdrop-blur-sm text-center">
         <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-12 h-12 text-primary mx-auto mb-4">
           <circle cx="12" cy="12" r="10"></circle>
           <polyline points="12 6 12 12 16 14"></polyline>
@@ -23,8 +25,8 @@
         <h3 class="text-2xl font-playfair mb-2">2:30 - 3pm</h3>
         <p class="text-lg">Arrival of all our guests at South Farm</p>
       </div>
-      
-      <div class="gold-border rounded-lg p-6 bg-card text-center">
+
+      <div class="gold-border rounded-lg p-6 bg-card/90 backdrop-blur-sm text-center">
         <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-12 h-12 text-primary mx-auto mb-4">
           <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
         </svg>
@@ -42,8 +44,8 @@
       <p class="text-lg md:text-xl leading-relaxed">
         Then we'll feast on our 'wedding breakfast' before dancing the night away.
       </p>
-      
-      <div class="gold-border rounded-lg p-6 bg-card/80 inline-block">
+
+      <div class="gold-border rounded-lg p-6 bg-card/90 backdrop-blur-sm inline-block">
         <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-10 h-10 text-primary mx-auto mb-3">
           <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
           <path d="M5 3v4"></path>

@@ -1,0 +1,212 @@
+---
+interface Props {
+  density?: number;
+  excludeCenter?: boolean;
+  flowerCount?: number;
+  minSize?: number;
+  maxSize?: number;
+  sectionId?: string;
+}
+
+const {
+  density = 15,
+  excludeCenter = false,
+  flowerCount = 30,
+  minSize = 40,
+  maxSize = 120,
+  sectionId = 'floating-flowers'
+} = Astro.props;
+---
+
+<div class={`floating-flowers-container ${sectionId}`} data-density={density} data-exclude-center={excludeCenter} data-flower-count={flowerCount} data-min-size={minSize} data-max-size={maxSize}>
+  <!-- Flowers will be dynamically inserted here -->
+</div>
+
+<script is:inline>
+  // This script runs for each instance of the component
+  window.initFloatingFlowers = function() {
+    const containers = document.querySelectorAll('.floating-flowers-container');
+    console.log('FloatingFlowers: Found', containers.length, 'containers');
+
+    containers.forEach((container) => {
+      const density = parseInt(container.getAttribute('data-density') || '15');
+      const excludeCenter = container.getAttribute('data-exclude-center') === 'true';
+      const flowerCount = parseInt(container.getAttribute('data-flower-count') || '30');
+      const minSize = parseInt(container.getAttribute('data-min-size') || '40');
+      const maxSize = parseInt(container.getAttribute('data-max-size') || '120');
+
+      console.log('FloatingFlowers: Initializing with density:', density, 'excludeCenter:', excludeCenter);
+
+      // Get container dimensions
+      const containerRect = container.getBoundingClientRect();
+      const containerWidth = containerRect.width || window.innerWidth;
+      const containerHeight = containerRect.height || window.innerHeight;
+
+      console.log('FloatingFlowers: Container dimensions:', containerWidth, 'x', containerHeight);
+      
+      // Generate flowers
+      for (let i = 0; i < density; i++) {
+        createFlower(container, i, flowerCount, minSize, maxSize, excludeCenter, containerWidth, containerHeight);
+      }
+
+      console.log('FloatingFlowers: Created', density, 'flowers');
+      
+      // Set up Intersection Observer for animation
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const flowers = entry.target.querySelectorAll('.flower');
+            flowers.forEach((flower, index) => {
+              setTimeout(() => {
+                flower.classList.add('flower-visible');
+              }, index * 100); // Stagger the animations
+            });
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      
+      observer.observe(container);
+    });
+  }
+
+  function createFlower(container, index, flowerCount, minSize, maxSize, excludeCenter, containerWidth, containerHeight) {
+    const flower = document.createElement('div');
+    flower.className = 'flower';
+
+    // Random flower image (1 to flowerCount)
+    const flowerNum = Math.floor(Math.random() * flowerCount) + 1;
+
+    // Random size
+    const size = Math.random() * (maxSize - minSize) + minSize;
+
+    // Random position
+    let x, y;
+    let attempts = 0;
+    const maxAttempts = 50;
+
+    do {
+      x = Math.random() * 100; // percentage
+      y = Math.random() * 100; // percentage
+      attempts++;
+    } while (excludeCenter && isInCenterZone(x, y) && attempts < maxAttempts);
+
+    // Random rotation
+    const rotation = Math.random() * 360;
+
+    // Random opacity (subtle)
+    const opacity = 0.15 + Math.random() * 0.25; // 0.15 to 0.4
+
+    // Random scale variation
+    const scale = 0.7 + Math.random() * 0.3; // 0.7 to 1.0
+
+    // Random animation delay
+    const delay = Math.random() * 2;
+
+    // Random animation duration
+    const duration = 1 + Math.random() * 1.5; // 1s to 2.5s
+
+    // Create img element instead of background-image
+    const img = document.createElement('img');
+    img.src = `/flowers/flower${flowerNum}.png`;
+    img.alt = '';
+    img.style.cssText = `
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      filter: contrast(1.1) brightness(1.05);
+    `;
+
+    // Set styles on container div
+    flower.style.cssText = `
+      position: absolute;
+      left: ${x}%;
+      top: ${y}%;
+      width: ${size}px;
+      height: ${size}px;
+      transform: rotate(${rotation}deg) scale(${scale});
+      opacity: 0;
+      transition: opacity ${duration}s ease-out ${delay}s, transform ${duration}s ease-out ${delay}s;
+      pointer-events: none;
+    `;
+
+    // Store final opacity for animation
+    flower.setAttribute('data-final-opacity', opacity.toString());
+
+    flower.appendChild(img);
+    container.appendChild(flower);
+  }
+  
+  function isInCenterZone(x, y) {
+    // Define center zone (roughly where the gold box is in hero section)
+    // Center 60% width, 70% height
+    const centerLeft = 20;
+    const centerRight = 80;
+    const centerTop = 15;
+    const centerBottom = 85;
+    
+    return x > centerLeft && x < centerRight && y > centerTop && y < centerBottom;
+  }
+
+  // Initialize when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', window.initFloatingFlowers);
+  } else {
+    window.initFloatingFlowers();
+  }
+</script>
+
+<style>
+  .floating-flowers-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1 !important;
+  }
+
+  .flower {
+    will-change: opacity, transform;
+    position: absolute;
+    z-index: 1 !important;
+  }
+
+  .flower img {
+    mix-blend-mode: multiply !important;
+  }
+  
+  .flower-visible {
+    opacity: var(--final-opacity) !important;
+    transform: rotate(var(--rotation)) scale(var(--scale)) translateY(0) !important;
+  }
+  
+  /* Apply final opacity from data attribute */
+  .flower-visible {
+    opacity: attr(data-final-opacity number, 0.3);
+  }
+</style>
+
+<script>
+  // Apply final opacity after animation
+  document.addEventListener('DOMContentLoaded', () => {
+    const flowers = document.querySelectorAll('.flower');
+    flowers.forEach(flower => {
+      const finalOpacity = flower.getAttribute('data-final-opacity');
+      flower.style.setProperty('--final-opacity', finalOpacity);
+    });
+  });
+  
+  // When flower becomes visible, apply the final opacity
+  const style = document.createElement('style');
+  style.textContent = `
+    .flower-visible {
+      opacity: var(--final-opacity) !important;
+    }
+  `;
+  document.head.appendChild(style);
+</script>
+

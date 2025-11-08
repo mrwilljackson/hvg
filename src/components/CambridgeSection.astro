@@ -1,9 +1,11 @@
 ---
 import antiqueCambridge from "@/assets/antique-cambridge.jpg";
+import FloatingFlowers from "@/components/FloatingFlowers.astro";
 ---
 
-<section class="py-20 px-4">
-  <div class="max-w-4xl mx-auto">
+<section class="relative py-20 px-4 overflow-hidden">
+  <FloatingFlowers density={20} excludeCenter={false} flowerCount={26} minSize={40} maxSize={100} sectionId="cambridge-flowers" />
+  <div class="max-w-4xl mx-auto relative z-10">
     <!-- Antique Cambridge Icon -->
     <img
       src={antiqueCambridge.src}
@@ -24,7 +26,7 @@ import antiqueCambridge from "@/assets/antique-cambridge.jpg";
     </p>
     
     <div class="space-y-4">
-      <details class="gold-border rounded-lg px-6 py-4 bg-card group">
+      <details class="gold-border rounded-lg px-6 py-4 bg-card/90 backdrop-blur-sm group">
         <summary class="text-2xl font-playfair cursor-pointer list-none py-2 flex items-center justify-between">
           <span>Morning</span>
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-primary transition-transform group-open:rotate-180">
@@ -52,8 +54,8 @@ import antiqueCambridge from "@/assets/antique-cambridge.jpg";
           </div>
         </div>
       </details>
-      
-      <details class="gold-border rounded-lg px-6 py-4 bg-card group">
+
+      <details class="gold-border rounded-lg px-6 py-4 bg-card/90 backdrop-blur-sm group">
         <summary class="text-2xl font-playfair cursor-pointer list-none py-2 flex items-center justify-between">
           <span>Late Morning</span>
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-primary transition-transform group-open:rotate-180">
@@ -80,8 +82,8 @@ import antiqueCambridge from "@/assets/antique-cambridge.jpg";
           </div>
         </div>
       </details>
-      
-      <details class="gold-border rounded-lg px-6 py-4 bg-card group">
+
+      <details class="gold-border rounded-lg px-6 py-4 bg-card/90 backdrop-blur-sm group">
         <summary class="text-2xl font-playfair cursor-pointer list-none py-2 flex items-center justify-between">
           <span>Lunch</span>
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-primary transition-transform group-open:rotate-180">
@@ -110,8 +112,8 @@ import antiqueCambridge from "@/assets/antique-cambridge.jpg";
           </div>
         </div>
       </details>
-      
-      <details class="gold-border rounded-lg px-6 py-4 bg-card group">
+
+      <details class="gold-border rounded-lg px-6 py-4 bg-card/90 backdrop-blur-sm group">
         <summary class="text-2xl font-playfair cursor-pointer list-none py-2 flex items-center justify-between">
           <span>Afternoon</span>
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-primary transition-transform group-open:rotate-180">
