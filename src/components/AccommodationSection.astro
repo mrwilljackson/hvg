@@ -51,13 +51,18 @@ const accommodations = [
     
     <div class="grid md:grid-cols-2 gap-4 mb-8">
       {accommodations.map((acc) => (
-        <a 
-          href={acc.url} 
-          target="_blank" 
+        <a
+          href={acc.url}
+          target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center justify-start rounded-md border border-input bg-background hover:bg-accent hover:text-accent-foreground h-auto py-3 px-4 text-left transition-colors"
+          class="inline-flex items-center justify-between rounded-md border border-input bg-background hover:bg-accent hover:text-accent-foreground h-auto py-3 px-4 text-left transition-colors group"
         >
           <span class="truncate">{acc.label || acc.name}</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2 flex-shrink-0 opacity-50 group-hover:opacity-100 transition-opacity">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
         </a>
       ))}
     </div>
