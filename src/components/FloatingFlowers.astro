@@ -27,12 +27,10 @@ const {
   if (!window.initFloatingFlowers) {
     window.initFloatingFlowers = function() {
       const containers = document.querySelectorAll('.floating-flowers-container');
-      console.log('FloatingFlowers: Found', containers.length, 'containers');
 
       containers.forEach((container) => {
         // Skip if already initialized
         if (container.hasAttribute('data-initialized')) {
-          console.log('FloatingFlowers: Container already initialized, skipping');
           return;
         }
         container.setAttribute('data-initialized', 'true');
@@ -43,21 +41,15 @@ const {
         const minSize = parseInt(container.getAttribute('data-min-size') || '40');
         const maxSize = parseInt(container.getAttribute('data-max-size') || '120');
 
-        console.log('FloatingFlowers: Initializing with density:', density, 'excludeCenter:', excludeCenter);
-
         // Get container dimensions
         const containerRect = container.getBoundingClientRect();
         const containerWidth = containerRect.width || window.innerWidth;
         const containerHeight = containerRect.height || window.innerHeight;
 
-        console.log('FloatingFlowers: Container dimensions:', containerWidth, 'x', containerHeight);
-
         // Generate flowers
         for (let i = 0; i < density; i++) {
           createFlower(container, i, flowerCount, minSize, maxSize, excludeCenter, containerWidth, containerHeight);
         }
-
-        console.log('FloatingFlowers: Created', density, 'flowers');
 
         // Set up Intersection Observer for animation
         const observer = new IntersectionObserver((entries) => {
