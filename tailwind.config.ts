@@ -5,7 +5,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        'playfair': ['Playfair Display', 'serif'],
+        'playfair': ['Imperial Script', 'cursive'],
         'cormorant': ['Cormorant Garamond', 'serif'],
       },
       colors: {
