@@ -83,6 +83,9 @@ All colors MUST be HSL.
 
   h1, h2 {
     font-family: 'Imperial Script', cursive;
+    font-weight: 400 !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h3, h4, h5, h6 {
