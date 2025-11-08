@@ -4,7 +4,7 @@ const ScheduleSection = () => {
   return (
     <section className="py-20 px-4">
       <div className="max-w-4xl mx-auto">
-        <h2 className="text-4xl md:text-5xl font-playfair text-center mb-6 text-foreground">
+        <h2 className="text-4xl md:text-5xl font-script text-center mb-6 text-foreground">
           Our Big Day
         </h2>
         
@@ -18,13 +18,13 @@ const ScheduleSection = () => {
         <div className="grid md:grid-cols-2 gap-6 mb-12">
           <div className="gold-border rounded-lg p-6 bg-card text-center">
             <Clock className="w-12 h-12 text-primary mx-auto mb-4" />
-            <h3 className="text-2xl font-playfair mb-2">2:30 - 3pm</h3>
+            <h3 className="text-2xl font-serif mb-2">2:30 - 3pm</h3>
             <p className="text-lg">Arrival of all our guests at South Farm</p>
           </div>
           
           <div className="gold-border rounded-lg p-6 bg-card text-center">
             <Heart className="w-12 h-12 text-primary mx-auto mb-4" />
-            <h3 className="text-2xl font-playfair mb-2">3pm sharp</h3>
+            <h3 className="text-2xl font-serif mb-2">3pm sharp</h3>
             <p className="text-lg">We'll say 'I do'</p>
           </div>
         </div>
@@ -41,7 +41,7 @@ const ScheduleSection = () => {
           
           <div className="gold-border rounded-lg p-6 bg-card/80 inline-block">
             <Sparkles className="w-10 h-10 text-primary mx-auto mb-3" />
-            <p className="text-xl font-playfair">
+            <p className="text-xl font-serif">
               Midnight prompt 'Carriages' to take you back to your beds
             </p>
             <p className="text-sm text-muted-foreground mt-2">(the Cinderella danger zone!!)</p>

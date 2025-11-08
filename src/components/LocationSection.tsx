@@ -5,7 +5,7 @@ const LocationSection = () => {
   return (
     <section className="py-20 px-4 bg-card/50">
       <div className="max-w-4xl mx-auto">
-        <h2 className="text-4xl md:text-5xl font-playfair text-center mb-6 text-foreground">
+        <h2 className="text-4xl md:text-5xl font-script text-center mb-6 text-foreground">
           Wedding Location
         </h2>
         
@@ -20,7 +20,7 @@ const LocationSection = () => {
           </p>
           
           <div className="gold-border rounded-lg p-6 bg-background/80 inline-block">
-            <h3 className="text-2xl font-playfair mb-4 flex items-center justify-center gap-2">
+            <h3 className="text-2xl font-serif mb-4 flex items-center justify-center gap-2">
               <MapPin className="w-6 h-6 text-primary" />
               Address
             </h3>

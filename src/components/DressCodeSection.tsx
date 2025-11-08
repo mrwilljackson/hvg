@@ -6,7 +6,7 @@ const DressCodeSection = () => {
       <div className="max-w-3xl mx-auto text-center">
         <Shirt className="w-16 h-16 text-primary mx-auto mb-6" />
         
-        <h2 className="text-4xl md:text-5xl font-playfair mb-6 text-foreground">
+        <h2 className="text-4xl md:text-5xl font-script mb-6 text-foreground">
           Dress Code
         </h2>
         

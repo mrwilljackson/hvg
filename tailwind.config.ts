@@ -14,7 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        'playfair': ['Playfair Display', 'serif'],
+        'script': ['Great Vibes', 'cursive'],
+        'serif': ['Cinzel', 'serif'],
         'cormorant': ['Cormorant Garamond', 'serif'],
       },
       colors: {

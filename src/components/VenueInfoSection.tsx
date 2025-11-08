@@ -5,7 +5,7 @@ const VenueInfoSection = () => {
   return (
     <section className="py-20 px-4 bg-card/50">
       <div className="max-w-4xl mx-auto">
-        <h2 className="text-4xl md:text-5xl font-playfair text-center mb-6 text-foreground">
+        <h2 className="text-4xl md:text-5xl font-script text-center mb-6 text-foreground">
           Important Information
         </h2>
         
@@ -18,7 +18,7 @@ const VenueInfoSection = () => {
         <div className="space-y-6">
           <Alert className="gold-border">
             <AlertCircle className="h-5 w-5 text-primary" />
-            <AlertTitle className="text-xl font-playfair">After Hours Noise</AlertTitle>
+            <AlertTitle className="text-xl font-serif">After Hours Noise</AlertTitle>
             <AlertDescription className="text-base mt-2">
               We have to respect the party ending at midnight!!! Residents staying on site are 
               requested to behave in a quiet and orderly manner after the end of the celebrations. 
@@ -29,7 +29,7 @@ const VenueInfoSection = () => {
           
           <Alert className="gold-border">
             <AlertCircle className="h-5 w-5 text-primary" />
-            <AlertTitle className="text-xl font-playfair">Bringing Your Own Alcohol</AlertTitle>
+            <AlertTitle className="text-xl font-serif">Bringing Your Own Alcohol</AlertTitle>
             <AlertDescription className="text-base mt-2">
               No personal alcohol may be brought to South Farm for consumption on site. South Farm 
               is a licensed venue and only drink provided by South Farm is permitted to be drunk 
@@ -40,7 +40,7 @@ const VenueInfoSection = () => {
           
           <Alert className="gold-border">
             <AlertCircle className="h-5 w-5 text-primary" />
-            <AlertTitle className="text-xl font-playfair">Information for Children</AlertTitle>
+            <AlertTitle className="text-xl font-serif">Information for Children</AlertTitle>
             <AlertDescription className="text-base mt-2">
               Children must be under the direct supervision of their parents or carers at all times. 
               There are known hazards here for children, including three fairly open ponds, animals, 
@@ -51,7 +51,7 @@ const VenueInfoSection = () => {
           
           <Alert className="gold-border">
             <AlertCircle className="h-5 w-5 text-primary" />
-            <AlertTitle className="text-xl font-playfair">Farm Animals Safety</AlertTitle>
+            <AlertTitle className="text-xl font-serif">Farm Animals Safety</AlertTitle>
             <AlertDescription className="text-base mt-2">
               SOUTH FARM does not allow guests to bring pets to site.
             </AlertDescription>
