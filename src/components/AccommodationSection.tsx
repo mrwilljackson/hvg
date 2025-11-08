@@ -32,7 +32,7 @@ const AccommodationSection = () => {
       <div className="max-w-4xl mx-auto">
         <Hotel className="w-16 h-16 text-primary mx-auto mb-6" />
         
-        <h2 className="text-4xl md:text-5xl font-script text-center mb-6 text-foreground">
+        <h2 className="text-4xl md:text-5xl font-playfair text-center mb-6 text-foreground">
           Accommodation
         </h2>
         

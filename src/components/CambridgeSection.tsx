@@ -7,7 +7,7 @@ const CambridgeSection = () => {
       <div className="max-w-4xl mx-auto">
         <Compass className="w-16 h-16 text-primary mx-auto mb-6" />
         
-        <h2 className="text-4xl md:text-5xl font-script text-center mb-6 text-foreground">
+        <h2 className="text-4xl md:text-5xl font-playfair text-center mb-6 text-foreground">
           Exploring Cambridge
         </h2>
         
@@ -20,7 +20,7 @@ const CambridgeSection = () => {
         
         <Accordion type="single" collapsible className="space-y-4">
           <AccordionItem value="morning" className="gold-border rounded-lg px-6 bg-card">
-            <AccordionTrigger className="text-2xl font-serif hover:no-underline">
+            <AccordionTrigger className="text-2xl font-playfair hover:no-underline">
               Morning
             </AccordionTrigger>
             <AccordionContent className="text-base pt-4 space-y-4">
@@ -46,7 +46,7 @@ const CambridgeSection = () => {
           </AccordionItem>
           
           <AccordionItem value="late-morning" className="gold-border rounded-lg px-6 bg-card">
-            <AccordionTrigger className="text-2xl font-serif hover:no-underline">
+            <AccordionTrigger className="text-2xl font-playfair hover:no-underline">
               Late Morning
             </AccordionTrigger>
             <AccordionContent className="text-base pt-4 space-y-4">
@@ -71,7 +71,7 @@ const CambridgeSection = () => {
           </AccordionItem>
           
           <AccordionItem value="lunch" className="gold-border rounded-lg px-6 bg-card">
-            <AccordionTrigger className="text-2xl font-serif hover:no-underline">
+            <AccordionTrigger className="text-2xl font-playfair hover:no-underline">
               Lunch
             </AccordionTrigger>
             <AccordionContent className="text-base pt-4 space-y-4">
@@ -98,7 +98,7 @@ const CambridgeSection = () => {
           </AccordionItem>
           
           <AccordionItem value="afternoon" className="gold-border rounded-lg px-6 bg-card">
-            <AccordionTrigger className="text-2xl font-serif hover:no-underline">
+            <AccordionTrigger className="text-2xl font-playfair hover:no-underline">
               Afternoon
             </AccordionTrigger>
             <AccordionContent className="text-base pt-4 space-y-4">

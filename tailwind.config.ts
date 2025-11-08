@@ -14,8 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        'script': ['Playfair Display', 'serif'],
-        'serif': ['Cormorant Garamond', 'serif'],
+        'playfair': ['Playfair Display', 'serif'],
+        'cormorant': ['Cormorant Garamond', 'serif'],
       },
       colors: {
         border: "hsl(var(--border))",

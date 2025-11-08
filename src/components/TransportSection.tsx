@@ -6,7 +6,7 @@ const TransportSection = () => {
   return (
     <section className="py-20 px-4">
       <div className="max-w-4xl mx-auto">
-        <h2 className="text-4xl md:text-5xl font-script text-center mb-6 text-foreground">
+        <h2 className="text-4xl md:text-5xl font-playfair text-center mb-6 text-foreground">
           Transport
         </h2>
         
@@ -19,7 +19,7 @@ const TransportSection = () => {
         
         <Accordion type="single" collapsible className="space-y-4">
           <AccordionItem value="car" className="gold-border rounded-lg px-6 bg-card">
-            <AccordionTrigger className="text-xl font-serif hover:no-underline">
+            <AccordionTrigger className="text-xl font-playfair hover:no-underline">
               <div className="flex items-center gap-3">
                 <Car className="w-6 h-6 text-primary" />
                 By Car
@@ -35,7 +35,7 @@ const TransportSection = () => {
           </AccordionItem>
           
           <AccordionItem value="train" className="gold-border rounded-lg px-6 bg-card">
-            <AccordionTrigger className="text-xl font-serif hover:no-underline">
+            <AccordionTrigger className="text-xl font-playfair hover:no-underline">
               <div className="flex items-center gap-3">
                 <Train className="w-6 h-6 text-primary" />
                 By Train
@@ -53,7 +53,7 @@ const TransportSection = () => {
           </AccordionItem>
           
           <AccordionItem value="abroad" className="gold-border rounded-lg px-6 bg-card">
-            <AccordionTrigger className="text-xl font-serif hover:no-underline">
+            <AccordionTrigger className="text-xl font-playfair hover:no-underline">
               <div className="flex items-center gap-3">
                 <Plane className="w-6 h-6 text-primary" />
                 From Abroad
@@ -82,7 +82,7 @@ const TransportSection = () => {
               </div>
               
               <div className="mt-6">
-                <h4 className="font-serif text-xl mb-3">Travel Options:</h4>
+                <h4 className="font-playfair text-xl mb-3">Travel Options:</h4>
                 <ul className="space-y-2 list-disc list-inside">
                   <li>Fly to <strong>Stansted Airport</strong> and take regular trains to Cambridge</li>
                   <li>Fly to <strong>Heathrow</strong>, take the tube to Kings Cross / St Pancras and then 
@@ -96,7 +96,7 @@ const TransportSection = () => {
           </AccordionItem>
           
           <AccordionItem value="taxis" className="gold-border rounded-lg px-6 bg-card">
-            <AccordionTrigger className="text-xl font-serif hover:no-underline">
+            <AccordionTrigger className="text-xl font-playfair hover:no-underline">
               <div className="flex items-center gap-3">
                 <Phone className="w-6 h-6 text-primary" />
                 Local Taxis
