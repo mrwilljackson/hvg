@@ -24,50 +24,59 @@ const {
 
 <script is:inline>
   // This script runs for each instance of the component
-  window.initFloatingFlowers = function() {
-    const containers = document.querySelectorAll('.floating-flowers-container');
-    console.log('FloatingFlowers: Found', containers.length, 'containers');
+  if (!window.initFloatingFlowers) {
+    window.initFloatingFlowers = function() {
+      const containers = document.querySelectorAll('.floating-flowers-container');
+      console.log('FloatingFlowers: Found', containers.length, 'containers');
 
-    containers.forEach((container) => {
-      const density = parseInt(container.getAttribute('data-density') || '15');
-      const excludeCenter = container.getAttribute('data-exclude-center') === 'true';
-      const flowerCount = parseInt(container.getAttribute('data-flower-count') || '30');
-      const minSize = parseInt(container.getAttribute('data-min-size') || '40');
-      const maxSize = parseInt(container.getAttribute('data-max-size') || '120');
+      containers.forEach((container) => {
+        // Skip if already initialized
+        if (container.hasAttribute('data-initialized')) {
+          console.log('FloatingFlowers: Container already initialized, skipping');
+          return;
+        }
+        container.setAttribute('data-initialized', 'true');
 
-      console.log('FloatingFlowers: Initializing with density:', density, 'excludeCenter:', excludeCenter);
+        const density = parseInt(container.getAttribute('data-density') || '15');
+        const excludeCenter = container.getAttribute('data-exclude-center') === 'true';
+        const flowerCount = parseInt(container.getAttribute('data-flower-count') || '30');
+        const minSize = parseInt(container.getAttribute('data-min-size') || '40');
+        const maxSize = parseInt(container.getAttribute('data-max-size') || '120');
 
-      // Get container dimensions
-      const containerRect = container.getBoundingClientRect();
-      const containerWidth = containerRect.width || window.innerWidth;
-      const containerHeight = containerRect.height || window.innerHeight;
+        console.log('FloatingFlowers: Initializing with density:', density, 'excludeCenter:', excludeCenter);
 
-      console.log('FloatingFlowers: Container dimensions:', containerWidth, 'x', containerHeight);
-      
-      // Generate flowers
-      for (let i = 0; i < density; i++) {
-        createFlower(container, i, flowerCount, minSize, maxSize, excludeCenter, containerWidth, containerHeight);
-      }
+        // Get container dimensions
+        const containerRect = container.getBoundingClientRect();
+        const containerWidth = containerRect.width || window.innerWidth;
+        const containerHeight = containerRect.height || window.innerHeight;
 
-      console.log('FloatingFlowers: Created', density, 'flowers');
-      
-      // Set up Intersection Observer for animation
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const flowers = entry.target.querySelectorAll('.flower');
-            flowers.forEach((flower, index) => {
-              setTimeout(() => {
-                flower.classList.add('flower-visible');
-              }, index * 100); // Stagger the animations
-            });
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.1 });
-      
-      observer.observe(container);
-    });
+        console.log('FloatingFlowers: Container dimensions:', containerWidth, 'x', containerHeight);
+
+        // Generate flowers
+        for (let i = 0; i < density; i++) {
+          createFlower(container, i, flowerCount, minSize, maxSize, excludeCenter, containerWidth, containerHeight);
+        }
+
+        console.log('FloatingFlowers: Created', density, 'flowers');
+
+        // Set up Intersection Observer for animation
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const flowers = entry.target.querySelectorAll('.flower');
+              flowers.forEach((flower, index) => {
+                setTimeout(() => {
+                  flower.classList.add('flower-visible');
+                }, index * 100); // Stagger the animations
+              });
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+
+        observer.observe(container);
+      });
+    }
   }
 
   function createFlower(container, index, flowerCount, minSize, maxSize, excludeCenter, containerWidth, containerHeight) {
@@ -166,13 +175,12 @@ const {
     height: 100%;
     overflow: hidden;
     pointer-events: none;
-    z-index: 1 !important;
   }
 
   .flower {
     will-change: opacity, transform;
     position: absolute;
-    z-index: 1 !important;
+    pointer-events: none;
   }
 
   .flower img {
