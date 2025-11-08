@@ -1,28 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import HeroSection from '../components/HeroSection.astro';
-import LocationSection from '../components/LocationSection.astro';
-import ScheduleSection from '../components/ScheduleSection.astro';
-import DressCodeSection from '../components/DressCodeSection.astro';
-import TransportSection from '../components/TransportSection.astro';
-import AccommodationSection from '../components/AccommodationSection.astro';
-import GiftsSection from '../components/GiftsSection.astro';
-import VenueInfoSection from '../components/VenueInfoSection.astro';
-import CambridgeSection from '../components/CambridgeSection.astro';
-import ContactSection from '../components/ContactSection.astro';
+import PasswordProtection from '../components/PasswordProtection.astro';
 ---
 
 <Layout title="Hannah & Damiano - Wedding Celebration">
-  <main class="min-h-screen">
-    <HeroSection />
-    <LocationSection />
-    <ScheduleSection />
-    <DressCodeSection />
-    <TransportSection />
-    <AccommodationSection />
-    <GiftsSection />
-    <VenueInfoSection />
-    <CambridgeSection />
-    <ContactSection />
+  <PasswordProtection />
+
+  <!-- Main content container - will be populated after authentication -->
+  <main id="main-content" class="min-h-screen" style="display: none;">
+    <!-- Content loaded dynamically here -->
   </main>
+
+  <!-- VIP content container - will be populated for VIP users only -->
+  <div id="vip-content-container"></div>
 </Layout>
