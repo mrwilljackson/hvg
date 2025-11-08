@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here.
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Elegant wedding color palette */
+    --background: 40 40% 97%;
+    --foreground: 25 20% 15%;
+
+    --card: 40 50% 98%;
+    --card-foreground: 25 20% 15%;
+
+    --popover: 40 50% 98%;
+    --popover-foreground: 25 20% 15%;
+
+    --primary: 38 70% 55%;
+    --primary-foreground: 40 50% 98%;
+
+    --secondary: 30 25% 90%;
+    --secondary-foreground: 25 20% 15%;
+
+    --muted: 35 30% 92%;
+    --muted-foreground: 25 15% 45%;
+
+    --accent: 38 70% 55%;
+    --accent-foreground: 40 50% 98%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 40 50% 98%;
+
+    --border: 38 35% 85%;
+    --input: 38 35% 85%;
+    --ring: 38 70% 55%;
+
+    --radius: 0.75rem;
+
+    /* Custom wedding colors */
+    --gold: 38 70% 55%;
+    --cream: 40 40% 97%;
+    --poppy: 0 85% 60%;
+    --rose: 340 75% 65%;
+    --daisy: 48 95% 60%;
+    --cornflower: 220 75% 65%;
+  }
+
+  .dark {
+    /* Keep light theme for wedding site */
+    --background: 40 40% 97%;
+    --foreground: 25 20% 15%;
+    --card: 40 50% 98%;
+    --card-foreground: 25 20% 15%;
+    --popover: 40 50% 98%;
+    --popover-foreground: 25 20% 15%;
+    --primary: 38 70% 55%;
+    --primary-foreground: 40 50% 98%;
+    --secondary: 30 25% 90%;
+    --secondary-foreground: 25 20% 15%;
+    --muted: 35 30% 92%;
+    --muted-foreground: 25 15% 45%;
+    --accent: 38 70% 55%;
+    --accent-foreground: 40 50% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 40 50% 98%;
+    --border: 38 35% 85%;
+    --input: 38 35% 85%;
+    --ring: 38 70% 55%;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer utilities {
+  .section-divider {
+    width: 5rem;
+    height: 0.125rem;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    background: linear-gradient(to right, transparent, hsl(var(--primary)), transparent);
+  }
+
+  .gold-border {
+    border-width: 2px;
+    border-color: hsl(var(--primary) / 0.4);
+  }
+}
