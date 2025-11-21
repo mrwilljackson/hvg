@@ -1,0 +1,31 @@
+---
+import pointingHandLeft from "@/assets/pointing-hand-left.png";
+import pointingHandRight from "@/assets/pointing-hand-right.png";
+---
+
+<!-- RSVP link with pointing hands -->
+<div class="py-8 flex items-center justify-center gap-4">
+  <!-- Left pointing hand -->
+  <img 
+    src={pointingHandLeft.src} 
+    alt="Pointing hand" 
+    class="w-16 h-16 md:w-20 md:h-20 object-contain"
+    style="mix-blend-mode: multiply;"
+  />
+  
+  <button
+    onclick="window.openFeedbackModal()"
+    class="inline-flex items-center text-primary hover:text-primary/80 transition-colors text-lg font-medium underline decoration-2 underline-offset-4"
+  >
+    Click here to RSVP now!
+  </button>
+  
+  <!-- Right pointing hand -->
+  <img 
+    src={pointingHandRight.src} 
+    alt="Pointing hand" 
+    class="w-16 h-16 md:w-20 md:h-20 object-contain"
+    style="mix-blend-mode: multiply;"
+  />
+</div>
+
