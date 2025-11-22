@@ -73,9 +73,14 @@
             class="w-full px-4 py-3 rounded-md border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
           >
             <option value="">Please select...</option>
-            <option value="yes">Yes, I'll be there!</option>
-            <option value="no">Unfortunately, I can't make it</option>
-            <option value="maybe">Not sure yet</option>
+            <!-- Regular guest options (shown by default) -->
+            <option value="yes" class="regular-option">Yes, I'll be there!</option>
+            <option value="no" class="regular-option">Unfortunately, I can't make it</option>
+
+            <!-- VIP guest options (hidden by default, shown for VIP guests) -->
+            <option value="vip-yes-wedding" class="vip-option" style="display: none;">Yes, I'll attend the wedding only</option>
+            <option value="vip-yes-both" class="vip-option" style="display: none;">Yes, I'll attend both the wedding and the after-party!</option>
+            <option value="vip-no" class="vip-option" style="display: none;">Unfortunately, I can't make it</option>
           </select>
         </div>
 
@@ -173,6 +178,41 @@
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       document.body.style.overflow = 'hidden'; // Prevent background scrolling
+
+      // Check if user is VIP and update attendance options accordingly
+      updateAttendanceOptions();
+    }
+  }
+
+  // Function to update attendance options based on user level
+  function updateAttendanceOptions() {
+    const authLevel = sessionStorage.getItem('wedding-auth');
+    const attendanceSelect = document.getElementById('attendance') as HTMLSelectElement;
+
+    if (attendanceSelect) {
+      const regularOptions = attendanceSelect.querySelectorAll('.regular-option');
+      const vipOptions = attendanceSelect.querySelectorAll('.vip-option');
+
+      if (authLevel === 'vip') {
+        // Hide regular options and show VIP options
+        regularOptions.forEach(option => {
+          (option as HTMLOptionElement).style.display = 'none';
+        });
+        vipOptions.forEach(option => {
+          (option as HTMLOptionElement).style.display = '';
+        });
+      } else {
+        // Show regular options and hide VIP options
+        regularOptions.forEach(option => {
+          (option as HTMLOptionElement).style.display = '';
+        });
+        vipOptions.forEach(option => {
+          (option as HTMLOptionElement).style.display = 'none';
+        });
+      }
+
+      // Reset the select value when switching
+      attendanceSelect.value = '';
     }
   }
 
