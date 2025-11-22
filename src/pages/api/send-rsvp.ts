@@ -1,14 +1,28 @@
 import type { APIRoute } from 'astro';
 import { Resend } from 'resend';
 
-// Initialize Resend with API key from environment variables
-const resend = new Resend(import.meta.env.RESEND_API_KEY);
-
 export const POST: APIRoute = async ({ request }) => {
   try {
+    // Check if API key is configured
+    const apiKey = import.meta.env.RESEND_API_KEY;
+    if (!apiKey) {
+      console.error('RESEND_API_KEY is not configured');
+      return new Response(JSON.stringify({
+        error: 'Email service not configured. Please contact the administrator.'
+      }), {
+        status: 500,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+
+    // Initialize Resend with API key
+    const resend = new Resend(apiKey);
+
     // Parse the form data from the request
     const body = await request.json();
     const { name, email, attendance, guestCount, dietary, message } = body;
+
+    console.log('Processing RSVP submission:', { name, email, attendance });
 
     // Determine if this is a VIP guest based on attendance value
     const isVIP = attendance?.startsWith('vip-');
@@ -147,7 +161,7 @@ export const POST: APIRoute = async ({ request }) => {
     // Send email using Resend
     const { data, error } = await resend.emails.send({
       from: 'Wedding RSVP <onboarding@resend.dev>', // You'll need to update this with your verified domain
-      to: ['hannahgibbin@gmail.com'],
+      to: ['mrwilljackson@gmail.com'], // Testing email - change back to hannahgibbin@gmail.com when ready
       subject: `Wedding RSVP from ${name}${isVIP ? ' (VIP Guest)' : ''}`,
       html: emailHtml,
     });

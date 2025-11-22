@@ -349,6 +349,8 @@
       const data = Object.fromEntries(formData.entries());
 
       try {
+        console.log('Submitting RSVP to API...');
+
         // Send RSVP to API endpoint
         const response = await fetch('/api/send-rsvp', {
           method: 'POST',
@@ -358,9 +360,16 @@
           body: JSON.stringify(data),
         });
 
+        console.log('API response status:', response.status);
+
         if (!response.ok) {
-          throw new Error('Failed to send RSVP');
+          const errorData = await response.json().catch(() => ({ error: 'Unknown error' }));
+          console.error('API error:', errorData);
+          throw new Error(errorData.error || 'Failed to send RSVP');
         }
+
+        const result = await response.json();
+        console.log('RSVP sent successfully:', result);
 
         // Save RSVP submission to localStorage
         localStorage.setItem('wedding-rsvp-submitted', 'true');
@@ -378,6 +387,7 @@
         }, 2000);
       } catch (error) {
         console.error('Error submitting RSVP:', error);
+        console.error('Error details:', error instanceof Error ? error.message : 'Unknown error');
 
         // Re-enable buttons on error
         if (submitButton) {
