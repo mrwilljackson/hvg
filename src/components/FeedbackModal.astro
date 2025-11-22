@@ -348,12 +348,20 @@
       const formData = new FormData(form);
       const data = Object.fromEntries(formData.entries());
 
-      // TODO: Replace this with actual form submission logic
-      // For now, just simulate a successful submission
-      console.log('Form data:', data);
+      try {
+        // Send RSVP to API endpoint
+        const response = await fetch('/api/send-rsvp', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(data),
+        });
 
-      // Simulate API call
-      setTimeout(() => {
+        if (!response.ok) {
+          throw new Error('Failed to send RSVP');
+        }
+
         // Save RSVP submission to localStorage
         localStorage.setItem('wedding-rsvp-submitted', 'true');
         localStorage.setItem('wedding-rsvp-email', data.email as string);
@@ -368,7 +376,28 @@
         setTimeout(() => {
           closeModal();
         }, 2000);
-      }, 500);
+      } catch (error) {
+        console.error('Error submitting RSVP:', error);
+
+        // Re-enable buttons on error
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.style.opacity = '';
+          submitButton.style.cursor = '';
+          submitButton.style.pointerEvents = '';
+        }
+        if (cancelBtn) {
+          cancelBtn.disabled = false;
+          cancelBtn.style.opacity = '';
+          cancelBtn.style.cursor = '';
+          cancelBtn.style.pointerEvents = '';
+        }
+
+        // Show error message
+        if (errorMessage) {
+          errorMessage.classList.remove('hidden');
+        }
+      }
     });
   }
 
