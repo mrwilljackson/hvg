@@ -39,9 +39,9 @@ export const POST: APIRoute = async ({ request }) => {
     } else if (attendance === 'vip-yes-wedding') {
       attendanceText = 'Yes, I\'ll attend the wedding only';
     } else if (attendance === 'vip-yes-party') {
-      attendanceText = 'Yes, I\'ll attend the after-party only';
+      attendanceText = 'Yes, I\'ll attend the garden party only';
     } else if (attendance === 'vip-yes-both') {
-      attendanceText = 'Yes, I\'ll attend both the wedding and the after-party!';
+      attendanceText = 'Yes, I\'ll attend both the wedding and the garden party!';
     } else if (attendance === 'vip-no') {
       attendanceText = 'Unfortunately, I can\'t make it';
     }
