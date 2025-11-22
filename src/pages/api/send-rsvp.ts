@@ -1,6 +1,9 @@
 import type { APIRoute } from 'astro';
 import { Resend } from 'resend';
 
+// Ensure this route is not prerendered (needs to run on server)
+export const prerender = false;
+
 export const POST: APIRoute = async ({ request }) => {
   try {
     // Check if API key is configured
@@ -159,9 +162,11 @@ export const POST: APIRoute = async ({ request }) => {
     `;
 
     // Send email using Resend
+    // NOTE: With Resend's free tier, you can only send to the email you signed up with
+    // To send to other emails, verify a domain at resend.com/domains
     const { data, error } = await resend.emails.send({
-      from: 'Wedding RSVP <onboarding@resend.dev>', // You'll need to update this with your verified domain
-      to: ['mrwilljackson@gmail.com'], // Testing email - change back to hannahgibbin@gmail.com when ready
+      from: 'Wedding RSVP <onboarding@resend.dev>',
+      to: ['hannahgibbin@gmail.com'], // Resend account email - required for free tier
       subject: `Wedding RSVP from ${name}${isVIP ? ' (VIP Guest)' : ''}`,
       html: emailHtml,
     });
