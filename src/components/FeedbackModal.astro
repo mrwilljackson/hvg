@@ -181,6 +181,45 @@
 
       // Check if user is VIP and update attendance options accordingly
       updateAttendanceOptions();
+
+      // Check if user has already submitted RSVP
+      checkPreviousRSVP();
+    }
+  }
+
+  // Function to check if user has previously submitted RSVP
+  function checkPreviousRSVP() {
+    const hasSubmitted = localStorage.getItem('wedding-rsvp-submitted');
+    const submittedEmail = localStorage.getItem('wedding-rsvp-email');
+    const submittedDate = localStorage.getItem('wedding-rsvp-date');
+
+    if (hasSubmitted === 'true' && submittedEmail) {
+      // Show a notice that they've already submitted
+      const formElement = document.getElementById('feedback-form');
+      if (formElement) {
+        // Check if notice already exists
+        let notice = document.getElementById('previous-rsvp-notice');
+        if (!notice) {
+          notice = document.createElement('div');
+          notice.id = 'previous-rsvp-notice';
+          notice.className = 'p-4 bg-blue-500/10 border border-blue-500 rounded-md mb-6';
+
+          const dateStr = submittedDate ? new Date(submittedDate).toLocaleDateString() : 'recently';
+          notice.innerHTML = `
+            <p class="text-blue-600 text-center font-medium mb-2">
+              📋 You've already submitted an RSVP
+            </p>
+            <p class="text-sm text-center text-muted-foreground">
+              We received your RSVP on ${dateStr} using the email: <strong>${submittedEmail}</strong>
+            </p>
+            <p class="text-sm text-center text-muted-foreground mt-2">
+              You can submit again if you need to update your response.
+            </p>
+          `;
+
+          formElement.insertBefore(notice, formElement.firstChild);
+        }
+      }
     }
   }
 
@@ -222,11 +261,34 @@
       modal.classList.add('hidden');
       modal.classList.remove('flex');
       document.body.style.overflow = ''; // Restore scrolling
-      
+
       // Reset form and messages
       if (form) form.reset();
       if (successMessage) successMessage.classList.add('hidden');
       if (errorMessage) errorMessage.classList.add('hidden');
+
+      // Remove previous RSVP notice if it exists
+      const notice = document.getElementById('previous-rsvp-notice');
+      if (notice) {
+        notice.remove();
+      }
+
+      // Re-enable buttons
+      const submitButton = form?.querySelector('button[type="submit"]') as HTMLButtonElement;
+      const cancelBtn = document.getElementById('cancel-button') as HTMLButtonElement;
+
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.style.opacity = '';
+        submitButton.style.cursor = '';
+        submitButton.style.pointerEvents = '';
+      }
+      if (cancelBtn) {
+        cancelBtn.disabled = false;
+        cancelBtn.style.opacity = '';
+        cancelBtn.style.cursor = '';
+        cancelBtn.style.pointerEvents = '';
+      }
     }
   }
 
@@ -259,7 +321,25 @@
   if (form) {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      
+
+      // Get the submit and cancel buttons
+      const submitButton = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+      const cancelBtn = document.getElementById('cancel-button') as HTMLButtonElement;
+
+      // Disable and fade out both buttons
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.style.opacity = '0.5';
+        submitButton.style.cursor = 'not-allowed';
+        submitButton.style.pointerEvents = 'none';
+      }
+      if (cancelBtn) {
+        cancelBtn.disabled = true;
+        cancelBtn.style.opacity = '0.5';
+        cancelBtn.style.cursor = 'not-allowed';
+        cancelBtn.style.pointerEvents = 'none';
+      }
+
       // Hide any previous messages
       if (successMessage) successMessage.classList.add('hidden');
       if (errorMessage) errorMessage.classList.add('hidden');
@@ -271,14 +351,19 @@
       // TODO: Replace this with actual form submission logic
       // For now, just simulate a successful submission
       console.log('Form data:', data);
-      
+
       // Simulate API call
       setTimeout(() => {
+        // Save RSVP submission to localStorage
+        localStorage.setItem('wedding-rsvp-submitted', 'true');
+        localStorage.setItem('wedding-rsvp-email', data.email as string);
+        localStorage.setItem('wedding-rsvp-date', new Date().toISOString());
+
         // Show success message
         if (successMessage) {
           successMessage.classList.remove('hidden');
         }
-        
+
         // Close modal after 2 seconds
         setTimeout(() => {
           closeModal();
