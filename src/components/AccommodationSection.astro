@@ -23,6 +23,7 @@ const accommodations = [
     url: "https://www.ihg.com/holidayinnexpress/hotels/gb/en/cambourne/cbgcm/hoteldetail" 
   },
   { name: "Eastgate Farm Camping", url: "https://nkfarms.co.uk/" },
+  { name: "Opening soon in Royston - The Chalk Hare (formally Banyers House Hotel)", url: "https://www.acornpubs.co.uk/chalkhare/" },
 ];
 ---
 
@@ -49,12 +50,16 @@ const accommodations = [
     </p>
     
     <div class="grid md:grid-cols-2 gap-4 mb-8">
-      {accommodations.map((acc) => (
+      {accommodations.map((acc, index) => (
         <a
           href={acc.url}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center justify-between rounded-md border border-input bg-background hover:bg-accent hover:text-accent-foreground h-auto py-3 px-4 text-left transition-colors group"
+          class={`inline-flex items-center justify-between rounded-md border border-input bg-background hover:bg-accent hover:text-accent-foreground h-auto py-3 px-4 text-left transition-colors group ${
+            accommodations.length % 2 !== 0 && index === accommodations.length - 1
+              ? 'md:col-span-2'
+              : ''
+          }`}
         >
           <span class="truncate">{acc.label || acc.name}</span>
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2 flex-shrink-0 opacity-50 group-hover:opacity-100 transition-opacity">
