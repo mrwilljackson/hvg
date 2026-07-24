@@ -87,10 +87,32 @@ const year = 2026;
                 within two working days.
               </p>
 
-              <form class="form" name="enquiry" method="post">
+              <form
+                id="enquiry-form"
+                class="form"
+                name="enquiry"
+                method="post"
+                action="/api/contact"
+              >
+                <!-- Honeypot: hidden from real users; bots that fill it are dropped. -->
+                <div class="hp" aria-hidden="true">
+                  <label for="company">Company</label>
+                  <input
+                    id="company"
+                    name="company"
+                    type="text"
+                    tabindex="-1"
+                    autocomplete="off"
+                  />
+                </div>
                 <div class="field">
                   <label for="name">Your name</label>
-                  <input id="name" name="name" placeholder="First and last" />
+                  <input
+                    id="name"
+                    name="name"
+                    placeholder="First and last"
+                    required
+                  />
                 </div>
                 <div class="field">
                   <label for="email">Email</label>
@@ -99,6 +121,7 @@ const year = 2026;
                     name="email"
                     type="email"
                     placeholder="you@organisation.org"
+                    required
                   />
                 </div>
                 <div class="field">
@@ -116,7 +139,8 @@ const year = 2026;
                     id="message"
                     name="message"
                     rows="5"
-                    placeholder="A few sentences is plenty."></textarea>
+                    placeholder="A few sentences is plenty."
+                    required></textarea>
                 </div>
                 <button type="submit" class="submit">
                   Send enquiry
@@ -139,6 +163,7 @@ const year = 2026;
                   </svg>
                 </button>
               </form>
+              <p id="form-status" class="form-status" role="status" aria-live="polite" hidden></p>
             </div>
           </section>
         </div>
@@ -376,6 +401,41 @@ const year = 2026;
         transform: translateY(-2px);
       }
 
+      .submit:disabled {
+        cursor: default;
+        opacity: 0.7;
+        transform: none;
+      }
+
+      /* Honeypot — off-screen, never shown to real users. */
+      .hp {
+        position: absolute;
+        left: -9999px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+
+      /* --- Form status message --- */
+      .form-status {
+        margin-top: 1rem;
+        font-size: 0.875rem;
+        line-height: 1.5;
+      }
+
+      .form-status.is-success {
+        color: var(--foreground);
+      }
+
+      .form-status.is-error {
+        color: var(--primary);
+      }
+
+      .form-status a {
+        color: var(--primary);
+        font-weight: 600;
+      }
+
       /* --- Footer --- */
       .footer {
         border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
@@ -460,5 +520,71 @@ const year = 2026;
         }
       }
     </style>
+
+    <script>
+      const form = document.getElementById("enquiry-form") as HTMLFormElement | null;
+      const status = document.getElementById("form-status") as HTMLParagraphElement | null;
+
+      if (form && status) {
+        const button = form.querySelector(".submit") as HTMLButtonElement;
+        const buttonHtml = button.innerHTML;
+        const MAILTO =
+          '<a href="mailto:hannah@hannahgibbin.com">hannah@hannahgibbin.com</a>';
+
+        const showError = (message: string) => {
+          status.hidden = false;
+          status.className = "form-status is-error";
+          status.innerHTML = message;
+        };
+
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+
+          const data = Object.fromEntries(new FormData(form).entries());
+
+          button.disabled = true;
+          button.textContent = "Sending…";
+          status.hidden = true;
+          status.className = "form-status";
+
+          try {
+            const res = await fetch("/api/contact", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(data),
+            });
+
+            if (res.ok) {
+              form.hidden = true;
+              status.hidden = false;
+              status.className = "form-status is-success";
+              status.textContent =
+                "Thanks — I'll reply within two working days.";
+              return;
+            }
+
+            let apiMessage = "Sorry, something went wrong sending your enquiry.";
+            try {
+              const payload = await res.json();
+              if (payload && typeof payload.error === "string") {
+                apiMessage = payload.error;
+              }
+            } catch {
+              /* non-JSON response; keep the generic message */
+            }
+            showError(`${apiMessage} You can email me directly at ${MAILTO}.`);
+          } catch {
+            showError(
+              `Sorry, your enquiry didn't send. You can email me directly at ${MAILTO}.`,
+            );
+          } finally {
+            if (!form.hidden) {
+              button.disabled = false;
+              button.innerHTML = buttonHtml;
+            }
+          }
+        });
+      }
+    </script>
   </body>
 </html>
