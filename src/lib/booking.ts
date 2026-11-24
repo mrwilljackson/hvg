@@ -14,3 +14,12 @@ export function parseBookingType(search: string): BookingOption {
   const value = (new URLSearchParams(search).get('type') ?? '').trim().toLowerCase();
   return isOption(value) ? value : DEFAULT_BOOKING;
 }
+
+/**
+ * The stand-in Calendly calendar shows in the dev server, and in builds made
+ * with PUBLIC_CALENDLY_MOCK=true (e.g. a preview deploy for Hannah). Never in
+ * a normal production build.
+ */
+export function calendlyMockEnabled(env: { DEV?: boolean; PUBLIC_CALENDLY_MOCK?: string }): boolean {
+  return Boolean(env.DEV) || env.PUBLIC_CALENDLY_MOCK === 'true';
+}

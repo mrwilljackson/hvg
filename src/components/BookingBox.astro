@@ -1,5 +1,5 @@
 ---
-import type { BookingOption } from '../lib/booking';
+import { calendlyMockEnabled, type BookingOption } from '../lib/booking';
 
 interface Props {
   heading?: string | null;
@@ -10,6 +10,7 @@ interface Props {
   contactEmail?: string | null;
 }
 const { heading, optionsHeading, options, calendly, fallback, contactEmail } = Astro.props;
+const mock = calendlyMockEnabled(import.meta.env);
 
 // Line icons for each option (design, not content)
 const ICONS: Record<BookingOption, string> = {
@@ -19,7 +20,7 @@ const ICONS: Record<BookingOption, string> = {
   consulting: '<rect x="10" y="8" width="20" height="28" rx="2"/><path d="M14 14h12M14 19h12M14 24h8M33 10v22l2 4 2-4V10z"/>',
 };
 ---
-<div class="booking" data-booking id="booking">
+<div class="booking" data-booking id="booking" data-mock={mock ? 'true' : undefined}>
   {heading && <h2 class="booking__heading">{heading}</h2>}
   {optionsHeading && <p class="booking__label" id="booking-options">{optionsHeading}</p>}
   <div class="booking__options" role="radiogroup" aria-labelledby={optionsHeading ? 'booking-options' : undefined}>
@@ -89,7 +90,8 @@ const ICONS: Record<BookingOption, string> = {
   .option__icon { width: 48px; height: 48px; color: var(--ink); }
   .option__label { font-size: 1.375rem; font-weight: 500; }
   .option__sub { font-size: 0.875rem; }
-  .booking__embed { margin-top: var(--space-4); min-height: 700px; }
+  .booking__embed { margin-top: var(--space-4); }
+  .booking__embed:not(:has(.cal-mock)) { min-height: 700px; }
   .booking__embed[hidden] { display: none; }
   .booking__embed :global(.calendly-inline-widget),
   .booking__embed :global(iframe) { width: 100%; min-height: 700px; border: 0; }
@@ -101,6 +103,73 @@ const ICONS: Record<BookingOption, string> = {
     text-align: center;
   }
   .booking__band { margin: var(--space-4) calc(-1 * var(--space-6)) 0; }
+
+  /* Stand-in Calendly calendar (local/preview only). Built by a script, so :global. */
+  .booking__embed :global(.cal-mock) {
+    --cal-accent: #0069ff; /* Calendly's default blue; Hannah may be able to change it */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border: 1px solid #e3e3e8;
+    border-radius: var(--radius);
+    background: #fff;
+    box-shadow: 0 1px 8px rgb(18 20 37 / 0.08);
+    font-size: 0.875rem;
+    color: #1a1a1a;
+    overflow: hidden;
+  }
+  .booking__embed :global(.cal-mock__banner) {
+    margin: 0;
+    padding: var(--space-1) var(--space-2);
+    background: #fff7d6;
+    border-bottom: 1px solid #f0e3a8;
+    font-size: 0.8125rem;
+    text-align: center;
+  }
+  .booking__embed :global(.cal-mock__details),
+  .booking__embed :global(.cal-mock__picker),
+  .booking__embed :global(.cal-mock__times) { padding: var(--space-3); }
+  .booking__embed :global(.cal-mock__details) { border-bottom: 1px solid #e3e3e8; }
+  .booking__embed :global(.cal-mock__host) { margin: 0; color: #666; font-weight: 600; }
+  .booking__embed :global(.cal-mock__title) { margin: var(--space-1) 0 var(--space-2); color: #1a1a1a; font-size: 1.5rem; }
+  .booking__embed :global(.cal-mock__meta) { margin: 0 0 var(--space-1); color: #555; font-weight: 600; }
+  .booking__embed :global(.cal-mock__heading) { margin: 0 0 var(--space-2); font-size: 1.125rem; color: #1a1a1a; }
+  .booking__embed :global(.cal-mock__month-row) {
+    display: flex; align-items: center; justify-content: center; gap: var(--space-3);
+    margin-bottom: var(--space-2); font-weight: 500;
+  }
+  .booking__embed :global(.cal-mock__nav) {
+    width: 36px; height: 36px; border: 0; border-radius: 50%;
+    background: #eef4ff; color: var(--cal-accent); font-size: 1.25rem; cursor: pointer;
+  }
+  .booking__embed :global(.cal-mock__nav[disabled]) { background: transparent; color: #bbb; cursor: default; }
+  .booking__embed :global(.cal-mock__grid) {
+    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; justify-items: center;
+  }
+  .booking__embed :global(.cal-mock__wd) { font-size: 0.6875rem; text-transform: uppercase; color: #666; padding-block: 6px; }
+  .booking__embed :global(.cal-mock__day) {
+    width: 40px; height: 40px; border: 0; border-radius: 50%;
+    background: #eef4ff; color: var(--cal-accent); font: inherit; font-weight: 700; cursor: pointer;
+  }
+  .booking__embed :global(.cal-mock__day[disabled]) { background: transparent; color: #aaa; font-weight: 400; cursor: default; }
+  .booking__embed :global(.cal-mock__day.is-picked) { background: var(--cal-accent); color: #fff; }
+  .booking__embed :global(.cal-mock__tz) { margin: var(--space-3) 0 0; color: #555; }
+  .booking__embed :global(.cal-mock__times) { display: none; border-top: 1px solid #e3e3e8; }
+  .booking__embed :global(.cal-mock__times.is-open) { display: grid; gap: var(--space-1); align-content: start; }
+  .booking__embed :global(.cal-mock__date) { margin: 0 0 var(--space-1); }
+  .booking__embed :global(.cal-mock__slot) { display: flex; gap: var(--space-1); }
+  .booking__embed :global(.cal-mock__time),
+  .booking__embed :global(.cal-mock__next) {
+    flex: 1; min-height: 48px; border-radius: 4px; font: inherit; font-weight: 700; cursor: pointer;
+  }
+  .booking__embed :global(.cal-mock__time) { border: 1px solid #b2c9ff; background: #fff; color: var(--cal-accent); }
+  .booking__embed :global(.cal-mock__slot.is-picked .cal-mock__time) { background: #666; border-color: #666; color: #fff; }
+  .booking__embed :global(.cal-mock__next) { border: 0; background: var(--cal-accent); color: #fff; }
+  @media (min-width: 900px) {
+    .booking__embed :global(.cal-mock) { grid-template-columns: 0.9fr 1.4fr auto; }
+    .booking__embed :global(.cal-mock__banner) { grid-column: 1 / -1; }
+    .booking__embed :global(.cal-mock__details) { border-bottom: 0; border-right: 1px solid #e3e3e8; }
+    .booking__embed :global(.cal-mock__times) { border-top: 0; min-width: 200px; max-height: 420px; overflow-y: auto; }
+  }
   @media (max-width: 767px) {
     .booking { padding: var(--space-3) var(--space-2) 0; }
     .booking__options { grid-template-columns: 1fr; gap: var(--space-2); }

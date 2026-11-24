@@ -1,10 +1,13 @@
 import { parseBookingType } from '../lib/booking';
+import { renderCalendlyMock } from './calendly-mock';
 
 export type Embed = (url: string, container: HTMLElement) => void;
 
 /**
  * Booking box: four radio cards. Selecting one shows that option's Calendly
- * calendar, or the fallback message when no Calendly link is set yet.
+ * calendar, or the fallback message when no Calendly link is set yet. With
+ * data-mock="true" on the root (local and preview builds only), a missing
+ * link shows a stand-in calendar instead of the fallback.
  */
 export function initBookACall(root: HTMLElement, search: string, embed: Embed): void {
   const radios = [...root.querySelectorAll<HTMLElement>('[role="radio"]')];
@@ -20,10 +23,15 @@ export function initBookACall(root: HTMLElement, search: string, embed: Embed): 
     }
     if (focus) radio.focus();
     const url = radio.dataset.url?.trim() ?? '';
+    const mock = !url && root.dataset.mock === 'true';
     container.replaceChildren();
-    container.hidden = !url;
-    if (fallback) fallback.hidden = Boolean(url);
+    container.hidden = !url && !mock;
+    if (fallback) fallback.hidden = Boolean(url) || mock;
     if (url) embed(url, container);
+    else if (mock) {
+      const title = radio.querySelector('.option__label')?.textContent?.trim() || radio.textContent?.trim() || '';
+      renderCalendlyMock(container, { title });
+    }
   };
 
   for (const radio of radios) {

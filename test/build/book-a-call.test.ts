@@ -23,3 +23,10 @@ describe('book a call page', () => {
     expect(embeddedPool(main)).toHaveLength(10);
   });
 });
+
+describe('Calendly stand-in mockup', () => {
+  it('is switched off in the production build', () => {
+    expect(main).toContain('data-booking');
+    expect(main).not.toContain('data-mock="true"');
+  });
+});
