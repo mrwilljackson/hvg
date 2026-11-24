@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { page } from './helpers';
 
-const NAV = ['story', 'coaching', 'faq', 'reviews', 'consulting', 'blog', 'book a call'];
+const NAV = ['my story', 'coaching', 'faq', 'reviews', 'consulting', 'blog', 'book a call'];
 
 function navLinks(html: string) {
   const nav = html.match(/<nav[^>]*id="site-nav"[\s\S]*?<\/nav>/)?.[0] ?? '';

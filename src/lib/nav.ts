@@ -1,6 +1,6 @@
 /** Main menu. Fixed by the design; not editable content. */
 export const NAV = [
-  { key: 'story', label: 'story', href: '/story' },
+  { key: 'story', label: 'my story', href: '/story' },
   { key: 'coaching', label: 'coaching', href: '/coaching' },
   { key: 'faq', label: 'faq', href: '/faq' },
   { key: 'reviews', label: 'reviews', href: '/reviews' },
