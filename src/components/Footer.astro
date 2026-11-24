@@ -38,7 +38,7 @@ const { footer } = Astro.props.settings;
     pointer-events: none;
   }
   .site-footer__inner { position: relative; display: grid; justify-items: center; gap: var(--space-2); text-align: center; }
-  .site-footer__site { color: var(--teal); font-weight: 600; font-size: 1.125rem; text-decoration: none; }
+  .site-footer__site { display: inline-flex; align-items: center; min-height: 44px; color: var(--teal); font-weight: 600; font-size: 1.125rem; text-decoration: none; }
   .site-footer__links {
     list-style: none;
     margin: var(--space-4) 0 0;
