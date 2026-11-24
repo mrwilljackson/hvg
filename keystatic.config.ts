@@ -161,9 +161,7 @@ const richText = (label: string, folder: string, { faqBlock = true }: { faqBlock
     },
   });
 
-const placeholderBody = () => fields.text({ label: 'Text', multiline: true, defaultValue: 'Content TBA' });
-
-const placeholderPage = <B extends ReturnType<typeof placeholderBody> | ReturnType<typeof richText>>(
+const placeholderPage = <B extends ReturnType<typeof richText>>(
   label: string,
   slug: string,
   { body }: { body: B },
@@ -338,8 +336,8 @@ export default config({
     }),
     consulting: placeholderPage('Consulting', 'consulting', { body: richText('Text', 'consulting') }),
     facilitation: placeholderPage('Facilitation', 'facilitation', { body: richText('Text', 'facilitation') }),
-    privacy: placeholderPage('Privacy policy', 'privacy', { body: placeholderBody() }),
-    terms: placeholderPage('Terms of use', 'terms', { body: placeholderBody() }),
+    privacy: placeholderPage('Privacy policy', 'privacy', { body: richText('Text', 'privacy') }),
+    terms: placeholderPage('Terms of use', 'terms', { body: richText('Text', 'terms') }),
 
     reviews: page('Reviews', 'reviews', {
       seo: seo(),
