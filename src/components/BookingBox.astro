@@ -1,0 +1,112 @@
+---
+import type { BookingOption } from '../lib/booking';
+
+interface Props {
+  heading?: string | null;
+  optionsHeading?: string | null;
+  options: { option: BookingOption; label: string; sublabel?: string | null }[];
+  calendly: Partial<Record<BookingOption, string | null>>;
+  fallback?: string | null;
+  contactEmail?: string | null;
+}
+const { heading, optionsHeading, options, calendly, fallback, contactEmail } = Astro.props;
+
+// Line icons for each option (design, not content)
+const ICONS: Record<BookingOption, string> = {
+  coaching: '<path d="M4 24h10l6-5 6 5h10M14 24l5 5a2 2 0 0 0 3 0l1-1M22 28l2 2a2 2 0 0 0 3-3M25 27l1 1a2 2 0 0 0 3-3l-6-5"/>',
+  discovery: '<circle cx="24" cy="18" r="10"/><path d="M17 25 7 35M24 12v4M22 21h4M21 16a3 3 0 1 1 6 0c0 2-3 3-3 5"/>',
+  facilitation: '<circle cx="22" cy="22" r="7"/><path d="M22 8v4M22 32v4M8 22h4M32 22h4M12 12l3 3M29 29l3 3M12 32l3-3M29 15l3-3M20 36h4"/>',
+  consulting: '<rect x="10" y="8" width="20" height="28" rx="2"/><path d="M14 14h12M14 19h12M14 24h8M33 10v22l2 4 2-4V10z"/>',
+};
+---
+<div class="booking" data-booking id="booking">
+  {heading && <h2 class="booking__heading">{heading}</h2>}
+  {optionsHeading && <p class="booking__label" id="booking-options">{optionsHeading}</p>}
+  <div class="booking__options" role="radiogroup" aria-labelledby={optionsHeading ? 'booking-options' : undefined}>
+    {options.map(({ option, label, sublabel }) => (
+      <button
+        type="button"
+        role="radio"
+        aria-checked="false"
+        class="option"
+        data-option={option}
+        data-url={calendly[option] ?? ''}
+      >
+        <svg class="option__icon" viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS[option]} />
+        <span class="option__label">{label}</span>
+        {sublabel && <span class="option__sub">{sublabel}</span>}
+      </button>
+    ))}
+  </div>
+  <div class="booking__embed" data-embed></div>
+  <p class="booking__fallback" data-fallback hidden>
+    {fallback}
+    {contactEmail && <> <a href={`mailto:${contactEmail}`}>{contactEmail}</a></>}
+  </p>
+  <div class="booking__band fabric-band" aria-hidden="true"></div>
+</div>
+
+<script>
+  import { calendlyEmbed, initBookACall } from '../scripts/book-a-call';
+  const root = document.querySelector<HTMLElement>('[data-booking]');
+  if (root) initBookACall(root, window.location.search, calendlyEmbed);
+</script>
+
+<style>
+  .booking {
+    border: 2px solid var(--teal);
+    border-radius: var(--radius);
+    padding: var(--space-6) var(--space-6) 0;
+    background: var(--bg);
+    overflow: hidden;
+    scroll-margin-top: calc(var(--header-h) + var(--space-2));
+  }
+  .booking__heading { font-size: clamp(1.25rem, 2.6vw, 1.625rem); margin-bottom: var(--space-4); }
+  .booking__label { font-weight: 600; color: var(--navy); }
+  .booking__options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+  .option {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: var(--space-1);
+    min-height: 160px;
+    padding: var(--space-3);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--card-bg);
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .option:hover { border-color: var(--orange); }
+  .option:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+  .option[aria-checked='true'] { border: 2px solid var(--orange); background: #fdeee3; }
+  .option__icon { width: 48px; height: 48px; color: var(--ink); }
+  .option__label { font-size: 1.375rem; font-weight: 500; }
+  .option__sub { font-size: 0.875rem; }
+  .booking__embed { margin-top: var(--space-4); min-height: 700px; }
+  .booking__embed[hidden] { display: none; }
+  .booking__embed :global(.calendly-inline-widget),
+  .booking__embed :global(iframe) { width: 100%; min-height: 700px; border: 0; }
+  .booking__fallback {
+    margin: var(--space-4) 0;
+    padding: var(--space-3);
+    border-radius: var(--radius);
+    background: var(--card-bg);
+    text-align: center;
+  }
+  .booking__band { margin: var(--space-4) calc(-1 * var(--space-6)) 0; }
+  @media (max-width: 767px) {
+    .booking { padding: var(--space-3) var(--space-2) 0; }
+    .booking__options { grid-template-columns: 1fr; gap: var(--space-2); }
+    .option { min-height: 0; grid-template-columns: auto 1fr; justify-items: start; text-align: left; column-gap: var(--space-2); }
+    .option__icon { grid-row: span 2; width: 40px; height: 40px; }
+    .option__label { font-size: 1.125rem; }
+    .booking__band { margin-inline: calc(-1 * var(--space-2)); }
+  }
+</style>

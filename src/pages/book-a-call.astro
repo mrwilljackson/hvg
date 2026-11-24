@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import BookingBox from '../components/BookingBox.astro';
+import TestimonialPanel from '../components/TestimonialPanel.astro';
+import { getPage, getSettings, getTestimonials } from '../lib/content';
+import { testimonialPools } from '../lib/testimonials';
+
+const book = await getPage('bookACall');
+const settings = await getSettings();
+const pools = testimonialPools(await getTestimonials());
+---
+<BaseLayout seo={book.seo} fabric={book.fabric} current="book-a-call">
+  <Hero line1={book.heroHeading} />
+
+  <section class="section booking-section">
+    <div class="container">
+      <div class="grid">
+        <div class="center-10">
+          <BookingBox
+            heading={book.boxHeading}
+            optionsHeading={book.optionsHeading}
+            options={book.options}
+            calendly={settings.calendly}
+            fallback={settings.bookingFallback}
+            contactEmail={settings.contactEmail}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {book.showTestimonial && pools.other.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="grid">
+          <div class="center-10"><TestimonialPanel pool={pools.other} /></div>
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .booking-section { padding-top: 0; margin-top: calc(-1 * var(--space-6)); position: relative; }
+</style>
