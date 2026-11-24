@@ -87,13 +87,40 @@ const showTestimonial = (defaultValue: boolean) =>
 const page = <S extends Record<string, any>>(label: string, slug: string, schema: S) =>
   singleton({ label, path: `src/content/pages/${slug}`, format: { data: 'yaml' }, schema });
 
-const placeholderPage = (label: string, slug: string, withButton = false) =>
+/** Body copy with a formatting toolbar (headings, bold, italic, lists, links, quotes). */
+const richText = (label: string) =>
+  fields.markdoc.inline({
+    label,
+    options: {
+      heading: [2, 3],
+      bold: true,
+      italic: true,
+      link: true,
+      unorderedList: true,
+      orderedList: true,
+      blockquote: true,
+      divider: true,
+      strikethrough: false,
+      code: false,
+      codeBlock: false,
+      table: false,
+      image: false,
+    },
+  });
+
+const placeholderBody = () => fields.text({ label: 'Text', multiline: true, defaultValue: 'Content TBA' });
+
+const placeholderPage = <B extends ReturnType<typeof placeholderBody> | ReturnType<typeof richText>>(
+  label: string,
+  slug: string,
+  { withButton = false, body }: { withButton?: boolean; body: B },
+) =>
   page(label, slug, {
     seo: seo(),
     fabric: fabric(),
     showTestimonial: showTestimonial(false),
     heroHeading: fields.text({ label: 'Page heading', validation: { isRequired: true } }),
-    body: fields.text({ label: 'Text', multiline: true, defaultValue: 'Content TBA' }),
+    body,
     ...(withButton ? { button: button('Book a call button') } : {}),
   });
 
@@ -241,12 +268,12 @@ export default config({
       ),
     }),
 
-    story: placeholderPage('Story', 'story'),
-    faq: placeholderPage('FAQ', 'faq'),
-    consulting: placeholderPage('Consulting', 'consulting', true),
-    facilitation: placeholderPage('Facilitation', 'facilitation', true),
-    privacy: placeholderPage('Privacy policy', 'privacy'),
-    terms: placeholderPage('Terms of use', 'terms'),
+    story: placeholderPage('Story', 'story', { body: richText('Text') }),
+    faq: placeholderPage('FAQ', 'faq', { body: placeholderBody() }),
+    consulting: placeholderPage('Consulting', 'consulting', { withButton: true, body: placeholderBody() }),
+    facilitation: placeholderPage('Facilitation', 'facilitation', { withButton: true, body: placeholderBody() }),
+    privacy: placeholderPage('Privacy policy', 'privacy', { body: placeholderBody() }),
+    terms: placeholderPage('Terms of use', 'terms', { body: placeholderBody() }),
 
     reviews: page('Reviews', 'reviews', {
       seo: seo(),

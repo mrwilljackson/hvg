@@ -6,7 +6,6 @@ const main = (route: string) => page(route).match(/<main[\s\S]*<\/main>/)?.[0] ?
 
 describe('placeholder pages', () => {
   const cases: [string, string][] = [
-    ['/story', 'My story'],
     ['/faq', 'Frequently asked questions'],
     ['/consulting', 'Consulting'],
     ['/facilitation', 'Facilitation'],
@@ -43,5 +42,11 @@ describe('404 page', () => {
   it('exists and links home', () => {
     const html = readFileSync(distPath('404.html'), 'utf8');
     expect(html.match(/<main[\s\S]*<\/main>/)?.[0]).toContain('href="/"');
+  });
+});
+
+describe('story page rich text', () => {
+  it('renders the body inside the rich text container', () => {
+    expect(main('/story')).toMatch(/class="rich-text[^"]*"[^>]*>\s*<article>\s*<(p|h2|h3)>/);
   });
 });

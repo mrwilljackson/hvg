@@ -5,15 +5,17 @@ import type { BookingOption } from '../lib/booking';
 
 interface Props {
   body?: string | null;
+  /** Pre-rendered rich text (from Keystatic's formatting toolbar); used instead of `body` */
+  html?: string;
   button?: { label: string; href?: string | null; booking?: BookingOption | 'none' | null } | null;
 }
-const { body, button } = Astro.props;
+const { body, html, button } = Astro.props;
 ---
 <section class="section">
   <div class="container">
     <div class="grid">
       <div class="col-8">
-        <Paragraphs text={body} class="lead" />
+        {html ? <div class="rich-text" set:html={html} /> : <Paragraphs text={body} class="lead" />}
         {button && <p class="placeholder__action"><Button button={button} /></p>}
       </div>
     </div>
@@ -22,4 +24,19 @@ const { body, button } = Astro.props;
 
 <style>
   .placeholder__action { margin-top: var(--space-4); }
+  .rich-text { font-size: 1.0625rem; }
+  .rich-text :global(h2) { margin-top: var(--space-6); }
+  .rich-text :global(h3) { margin-top: var(--space-4); }
+  .rich-text :global(:first-child > :first-child) { margin-top: 0; }
+  .rich-text :global(ul), .rich-text :global(ol) { margin: 0 0 var(--space-2); padding-left: var(--space-3); }
+  .rich-text :global(li) { margin-bottom: var(--space-1); }
+  .rich-text :global(blockquote) {
+    margin: var(--space-4) 0;
+    padding-left: var(--space-3);
+    border-left: 4px solid var(--orange);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 1.25rem;
+  }
+  .rich-text :global(hr) { border: 0; border-top: 1px solid var(--divider); margin: var(--space-6) 0; }
 </style>

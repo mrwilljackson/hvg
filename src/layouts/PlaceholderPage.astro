@@ -5,6 +5,7 @@ import Placeholder from '../components/Placeholder.astro';
 import TestimonialPanel from '../components/TestimonialPanel.astro';
 import { getPage, getTestimonials } from '../lib/content';
 import { testimonialPools } from '../lib/testimonials';
+import { renderRichText } from '../lib/rich-text';
 import type { NavKey } from '../lib/nav';
 
 type PlaceholderKey = 'story' | 'faq' | 'consulting' | 'facilitation' | 'privacy' | 'terms';
@@ -15,11 +16,13 @@ interface Props {
 const { page: key, current } = Astro.props;
 const data = await getPage(key);
 const button = 'button' in data ? data.button : undefined;
+const body = typeof data.body === 'string' ? data.body : undefined;
+const html = typeof data.body === 'object' && data.body ? renderRichText(data.body.node) : undefined;
 const pools = data.showTestimonial ? testimonialPools(await getTestimonials()) : undefined;
 ---
 <BaseLayout seo={data.seo} fabric={data.fabric} current={current}>
   <Hero line1={data.heroHeading} />
-  <Placeholder body={data.body} button={button} />
+  <Placeholder body={body} html={html} button={button} />
   {pools && pools.other.length > 0 && (
     <section class="section">
       <div class="container">
