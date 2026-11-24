@@ -23,10 +23,11 @@ const href = button.href?.trim() || bookingHref(button.booking);
     font-size: 1rem;
     text-decoration: none;
     color: #fff;
-    box-shadow: var(--shadow);
+    border: var(--button-border);
+    box-shadow: var(--button-shadow);
     transition: transform 0.15s, box-shadow 0.15s;
   }
-  .button:hover, .button:focus-visible { transform: translateY(-1px); box-shadow: 0 4px 12px rgb(18 20 37 / 0.18); }
+  .button:hover, .button:focus-visible { transform: translateY(-1px); box-shadow: var(--button-shadow-hover); }
   .button--teal { background: var(--teal); }
   .button--orange { background: var(--orange); }
   @media (max-width: 767px) {
