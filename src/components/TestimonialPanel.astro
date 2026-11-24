@@ -1,0 +1,45 @@
+---
+import type { Testimonial } from '../lib/content';
+
+interface Props {
+  testimonial: Testimonial;
+}
+const { testimonial } = Astro.props;
+---
+<figure class="testimonial fabric-strip-left">
+  <blockquote class="testimonial__quote">“{testimonial.quote}”</blockquote>
+  <figcaption class="testimonial__cite">{testimonial.name}{testimonial.role && `, ${testimonial.role}`}</figcaption>
+</figure>
+
+<style>
+  .testimonial {
+    position: relative;
+    margin: 0;
+    padding: var(--space-5) var(--space-6) var(--space-5) calc(var(--space-6) + var(--quote-strip));
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--card-bg) 92%, transparent);
+    isolation: isolate;
+  }
+  .testimonial::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background:
+      linear-gradient(color-mix(in srgb, var(--bg) 90%, transparent), color-mix(in srgb, var(--bg) 90%, transparent)),
+      var(--fabric) center / var(--fabric-size) repeat;
+  }
+  .testimonial__quote {
+    margin: 0 0 var(--space-3);
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(1.25rem, 2.6vw, 1.625rem);
+    line-height: 1.45;
+    color: var(--ink);
+  }
+  .testimonial__cite { text-align: right; color: var(--orange); font-weight: 600; }
+  @media (max-width: 767px) {
+    .testimonial { padding: var(--space-4) var(--space-3) var(--space-4) calc(var(--space-3) + var(--quote-strip)); }
+  }
+</style>

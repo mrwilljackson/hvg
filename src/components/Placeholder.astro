@@ -1,0 +1,25 @@
+---
+import Button from './Button.astro';
+import Paragraphs from './Paragraphs.astro';
+import type { BookingOption } from '../lib/booking';
+
+interface Props {
+  body?: string | null;
+  button?: { label: string; href?: string | null; booking?: BookingOption | 'none' | null } | null;
+}
+const { body, button } = Astro.props;
+---
+<section class="section">
+  <div class="container">
+    <div class="grid">
+      <div class="col-8">
+        <Paragraphs text={body} class="lead" />
+        {button && <p class="placeholder__action"><Button button={button} /></p>}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .placeholder__action { margin-top: var(--space-4); }
+</style>

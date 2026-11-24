@@ -1,0 +1,10 @@
+---
+/** Renders multi-line text from Keystatic: blank lines separate paragraphs. */
+interface Props {
+  text?: string | null;
+  class?: string;
+}
+const { text, class: className } = Astro.props;
+const paragraphs = (text ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+---
+{paragraphs.map((p) => <p class={className}>{p}</p>)}

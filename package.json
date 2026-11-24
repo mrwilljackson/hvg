@@ -10,7 +10,8 @@
     "astro": "astro",
     "test:unit": "vitest run test/unit",
     "test:build": "astro build && vitest run test/build",
-    "test": "npm run test:unit && npm run test:build"
+    "test": "npm run test:unit && npm run test:build",
+    "check": "astro check"
   },
   "dependencies": {
     "@astrojs/markdoc": "^2.1.5",
@@ -25,9 +26,10 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@types/react": "^19.3.0",
     "happy-dom": "^21.0.4",
-    "typescript": "^7.0.2",
+    "typescript": "^6.0.3",
     "vitest": "^5.1.1"
   }
 }

@@ -1,0 +1,46 @@
+---
+import Photo from './Photo.astro';
+import Button from './Button.astro';
+import Paragraphs from './Paragraphs.astro';
+import type { BookingOption } from '../lib/booking';
+
+interface Props {
+  photo: { image: string; alt: string; focus?: string | null };
+  source: string;
+  side?: 'left' | 'right';
+  heading?: string | null;
+  lead?: string | null;
+  body?: string | null;
+  button?: { label: string; href?: string | null; booking?: BookingOption | 'none' | null } | null;
+  /** Card-style panel with a fabric strip down the left edge */
+  panel?: boolean;
+}
+const { photo, source, side = 'left', heading, lead, body, button, panel = false } = Astro.props;
+---
+<div class:list={['photo-text', `photo-text--${side}`, { 'photo-text--panel fabric-strip-left': panel }]}>
+  <div class="grid">
+    <div class="photo-text__photo col-5"><Photo photo={photo} source={source} /></div>
+    <div class="photo-text__text col-7">
+      {heading && <h2>{heading}</h2>}
+      <Paragraphs text={lead} class="lead" />
+      <Paragraphs text={body} />
+      {button && <p class="photo-text__action"><Button button={button} /></p>}
+    </div>
+  </div>
+</div>
+
+<style>
+  .photo-text__text { align-self: center; }
+  .photo-text__action { margin-top: var(--space-4); text-align: center; }
+  .photo-text--panel {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    border: 1px solid #f0f0f2;
+    padding: var(--card-pad) var(--card-pad) var(--card-pad) calc(var(--card-pad) + var(--quote-strip));
+  }
+  @media (min-width: 768px) {
+    .photo-text--right .photo-text__photo { order: 2; }
+    .photo-text--right .photo-text__text { order: 1; }
+    .photo-text__text { padding-inline: var(--space-2); }
+  }
+</style>

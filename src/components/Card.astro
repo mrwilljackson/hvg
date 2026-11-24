@@ -1,0 +1,50 @@
+---
+import Button from './Button.astro';
+import Paragraphs from './Paragraphs.astro';
+import type { BookingOption } from '../lib/booking';
+
+interface Props {
+  heading: string;
+  subheading?: string | null;
+  lead?: string | null;
+  body?: string | null;
+  price?: string | null;
+  button: { label: string; href?: string | null; booking?: BookingOption | 'none' | null };
+  variant?: 'teal' | 'orange';
+  /** Big heading, as on the home page Consulting and Facilitation cards */
+  large?: boolean;
+}
+const { heading, subheading, lead, body, price, button, variant = 'teal', large = false } = Astro.props;
+---
+<article class:list={['card fabric-strip-bottom', { 'card--large': large }]}>
+  <header class="card__header">
+    <h3>{heading}</h3>
+    {subheading && <p class="card__sub">{subheading}</p>}
+  </header>
+  <div class="card__body">
+    <Paragraphs text={lead} class="card__lead" />
+    <Paragraphs text={body} />
+    <Paragraphs text={price} />
+  </div>
+  <p class="card__action"><Button button={button} variant={variant} /></p>
+</article>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--card-bg);
+    border: 1px solid #f0f0f2;
+    border-radius: var(--radius);
+    padding: var(--card-pad) var(--card-pad) calc(var(--card-pad) + var(--card-strip));
+    font-size: 0.9375rem;
+  }
+  .card h3 { margin-bottom: var(--space-1); }
+  .card--large h3 { font-size: clamp(1.75rem, 4vw, 2.5rem); }
+  .card__sub { font-weight: 300; font-size: 1rem; color: var(--ink); }
+  .card__header { margin-bottom: var(--space-3); }
+  .card__body { flex: 1; }
+  .card__body :global(.card__lead) { font-weight: 600; }
+  .card__action { margin: var(--space-3) 0 0; text-align: center; }
+</style>

@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import { resolveImage } from '../lib/images';
+
+interface Props {
+  photo: { image: string; alt: string; focus?: string | null };
+  source: string;
+  sizes?: string;
+}
+const { photo, source, sizes = '(min-width: 1000px) 380px, 100vw' } = Astro.props;
+const img = resolveImage(photo.image, source);
+---
+<figure class="photo">
+  <Image
+    src={img}
+    alt={photo.alt}
+    widths={[400, 760, 1140]}
+    sizes={sizes}
+    style={`object-position: ${photo.focus || 'center'}`}
+  />
+</figure>
+
+<style>
+  .photo {
+    margin: 0;
+    background: #fff;
+    padding: 10px;
+    box-shadow: 0 4px 14px rgb(18 20 37 / 0.18);
+  }
+  .photo :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+</style>

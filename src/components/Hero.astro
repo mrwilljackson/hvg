@@ -1,0 +1,22 @@
+---
+interface Props {
+  line1: string;
+  line2?: string | null;
+}
+const { line1, line2 } = Astro.props;
+---
+<section class="hero fabric-wash">
+  <div class="container">
+    <h1>
+      <span class="hero__line1">{line1}</span>
+      {line2 && <span class="hero__line2">{line2}</span>}
+    </h1>
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: var(--space-6) var(--space-8); }
+  h1 { margin: 0; }
+  .hero__line1 { display: block; }
+  .hero__line2 { display: block; text-align: right; color: var(--navy); font-weight: 600; }
+</style>
