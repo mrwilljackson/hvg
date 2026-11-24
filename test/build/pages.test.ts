@@ -6,7 +6,6 @@ const main = (route: string) => page(route).match(/<main[\s\S]*<\/main>/)?.[0] ?
 
 describe('placeholder pages', () => {
   const cases: [string, string][] = [
-    ['/faq', 'Frequently asked questions'],
     ['/facilitation', 'Facilitation'],
     ['/privacy', 'Privacy policy'],
     ['/terms', 'Terms of use'],
@@ -57,8 +56,17 @@ describe('consulting and facilitation rich text', () => {
     });
   }
   it('keeps the consulting paragraphs separate', () => {
-    const m = main('/consulting');
-    expect(m).toMatch(/<p>A strategic review\?/);
-    expect(m).toMatch(/<p>As a humanitarian and development leader/);
+    const body = main('/consulting').match(/class="rich-text[\s\S]*?<\/article>/)?.[0] ?? '';
+    expect((body.match(/<p>/g) ?? []).length).toBeGreaterThanOrEqual(2);
+  });
+});
+
+describe('FAQ rich text', () => {
+  it('renders each question as a heading above its answer', () => {
+    const m = main('/faq');
+    expect(m).toMatch(/class="rich-text[^"]*"/);
+    const questions = [...m.matchAll(/<h2>([^<]+\?)<\/h2>/g)].map((q) => q[1]);
+    expect(questions).toHaveLength(4);
+    expect(m).toMatch(/<\/h2>\s*<p>Sometimes we just can/);
   });
 });

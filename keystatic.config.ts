@@ -281,7 +281,7 @@ export default config({
     }),
 
     story: placeholderPage('Story', 'story', { body: richText('Text', 'story') }),
-    faq: placeholderPage('FAQ', 'faq', { body: placeholderBody() }),
+    faq: placeholderPage('FAQ', 'faq', { body: richText('Text', 'faq') }),
     consulting: placeholderPage('Consulting', 'consulting', { withButton: true, body: richText('Text', 'consulting') }),
     facilitation: placeholderPage('Facilitation', 'facilitation', { withButton: true, body: richText('Text', 'facilitation') }),
     privacy: placeholderPage('Privacy policy', 'privacy', { body: placeholderBody() }),
