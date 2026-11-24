@@ -31,6 +31,8 @@
   --header-h: 64px;
   /* How far an intro photo rises into the faded hero on desktop */
   --hero-overlap: 96px;
+  /* Space between two cards side by side */
+  --pair-gap: 96px;
 }
 
 @media (max-width: 767px) {

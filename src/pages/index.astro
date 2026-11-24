@@ -47,9 +47,9 @@ const source = pageSource('home');
         {home.benefits.lines.map((line, i) => <li class={`benefits__line benefits__line--${i % 3}`}>{line}</li>)}
       </ul>
       <hr class="rule" />
-      <div class="grid cards">
+      <div class="pairs cards">
         {home.cards.map((card) => (
-          <div class="col-md-6"><Card {...card} variant="orange" /></div>
+          <div><Card {...card} variant="orange" /></div>
         ))}
       </div>
     </div>
@@ -76,9 +76,9 @@ const source = pageSource('home');
   <section class="section">
     <div class="container">
       <hr class="rule" />
-      <div class="grid cards">
+      <div class="pairs cards">
         {home.services.map((card) => (
-          <div class="col-md-6"><Card {...card} variant="orange" large /></div>
+          <div><Card {...card} variant="orange" large /></div>
         ))}
       </div>
     </div>

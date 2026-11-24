@@ -27,3 +27,16 @@
   .center-10 { grid-column: 2 / span 10; }
   .center-8 { grid-column: 3 / span 8; }
 }
+
+/* Two cards side by side, with a wider gap than the 12-column grid's gutter */
+.pairs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+@media (min-width: 768px) {
+  .pairs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: min(var(--pair-gap), 8vw);
+  }
+}

@@ -30,9 +30,9 @@ const pools = testimonialPools(await getTestimonials());
   <section class="section">
     <div class="container">
       <hr class="rule" />
-      <div class="grid packages">
+      <div class="pairs packages">
         {coaching.packages.map((pkg) => (
-          <div class="col-md-6"><Card {...pkg} /></div>
+          <div><Card {...pkg} /></div>
         ))}
       </div>
     </div>
