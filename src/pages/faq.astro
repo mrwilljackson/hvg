@@ -80,6 +80,11 @@ const pools = page.showTestimonial ? testimonialPools(await getTestimonials()) :
 
 <style>
   .faq__intro { margin-bottom: var(--space-6); }
-  .faq + .faq { margin-top: var(--space-6); }
+  /* Faint divider between FAQs, with equal space above and below it */
+  .faq + .faq {
+    margin-top: var(--space-5);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--divider);
+  }
   .faq__question { scroll-margin-top: calc(var(--header-h) + var(--space-3)); }
 </style>
