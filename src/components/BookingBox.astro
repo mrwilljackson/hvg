@@ -1,5 +1,10 @@
 ---
+import type { ImageMetadata } from 'astro';
 import { calendlyMockEnabled, type BookingOption } from '../lib/booking';
+import coachingIcon from '../assets/icons/coaching.png';
+import discoveryIcon from '../assets/icons/discovery.png';
+import facilitationIcon from '../assets/icons/facilitation.png';
+import consultingIcon from '../assets/icons/consulting.png';
 
 interface Props {
   heading?: string | null;
@@ -12,12 +17,13 @@ interface Props {
 const { heading, optionsHeading, options, calendly, fallback, contactEmail } = Astro.props;
 const mock = calendlyMockEnabled(import.meta.env);
 
-// Line icons for each option (design, not content)
-const ICONS: Record<BookingOption, string> = {
-  coaching: '<path d="M4 24h10l6-5 6 5h10M14 24l5 5a2 2 0 0 0 3 0l1-1M22 28l2 2a2 2 0 0 0 3-3M25 27l1 1a2 2 0 0 0 3-3l-6-5"/>',
-  discovery: '<circle cx="24" cy="18" r="10"/><path d="M17 25 7 35M24 12v4M22 21h4M21 16a3 3 0 1 1 6 0c0 2-3 3-3 5"/>',
-  facilitation: '<circle cx="22" cy="22" r="7"/><path d="M22 8v4M22 32v4M8 22h4M32 22h4M12 12l3 3M29 29l3 3M12 32l3-3M29 15l3-3M20 36h4"/>',
-  consulting: '<rect x="10" y="8" width="20" height="28" rx="2"/><path d="M14 14h12M14 19h12M14 24h8M33 10v22l2 4 2-4V10z"/>',
+// Icons supplied by the designer (source/icons/), trimmed to 192px squares.
+// Used as CSS masks so their colour follows the card's state.
+const ICONS: Record<BookingOption, ImageMetadata> = {
+  coaching: coachingIcon,
+  discovery: discoveryIcon,
+  facilitation: facilitationIcon,
+  consulting: consultingIcon,
 };
 ---
 <div class="booking" data-booking id="booking" data-mock={mock ? 'true' : undefined}>
@@ -33,7 +39,7 @@ const ICONS: Record<BookingOption, string> = {
         data-option={option}
         data-url={calendly[option] ?? ''}
       >
-        <svg class="option__icon" viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS[option]} />
+        <span class="option__icon" aria-hidden="true" style={`--icon: url(${ICONS[option].src})`}></span>
         <span class="option__label">{label}</span>
         {sublabel && <span class="option__sub">{sublabel}</span>}
       </button>
@@ -87,7 +93,14 @@ const ICONS: Record<BookingOption, string> = {
   .option:hover { border-color: var(--orange); }
   .option:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
   .option[aria-checked='true'] { border: 2px solid var(--orange); background: #fdeee3; }
-  .option__icon { width: 48px; height: 48px; color: var(--ink); }
+  .option__icon {
+    width: 56px;
+    height: 56px;
+    background: #6b6b75; /* mid grey, matching the 50% opacity in the supplied artwork */
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+  }
+  .option[aria-checked='true'] .option__icon { background: var(--ink); }
   .option__label { font-size: 1.375rem; font-weight: 500; }
   .option__sub { font-size: 0.875rem; }
   .booking__embed { margin-top: var(--space-4); }

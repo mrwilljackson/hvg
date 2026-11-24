@@ -30,3 +30,15 @@ describe('Calendly stand-in mockup', () => {
     expect(main).not.toContain('data-mock="true"');
   });
 });
+
+describe('booking option icons', () => {
+  it('uses the supplied icon for each option as a recolourable mask', () => {
+    for (const option of ['coaching', 'discovery', 'facilitation', 'consulting']) {
+      const card = main.match(new RegExp(`data-option="${option}"[\\s\\S]*?</button>`))?.[0] ?? '';
+      expect(card).toMatch(new RegExp(`class="option__icon[^"]*"[^>]*--icon:\\s*url\\(/_astro/${option}\\.[^)]*\\.png\\)`));
+    }
+  });
+  it('no longer draws the stand-in line icons', () => {
+    expect(main).not.toMatch(/<svg[^>]*class="option__icon/);
+  });
+});
