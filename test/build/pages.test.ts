@@ -7,7 +7,6 @@ const main = (route: string) => page(route).match(/<main[\s\S]*<\/main>/)?.[0] ?
 describe('placeholder pages', () => {
   const cases: [string, string][] = [
     ['/faq', 'Frequently asked questions'],
-    ['/consulting', 'Consulting'],
     ['/facilitation', 'Facilitation'],
     ['/privacy', 'Privacy policy'],
     ['/terms', 'Terms of use'],
@@ -48,5 +47,18 @@ describe('404 page', () => {
 describe('story page rich text', () => {
   it('renders the body inside the rich text container', () => {
     expect(main('/story')).toMatch(/class="rich-text[^"]*"[^>]*>\s*<article>\s*<(p|h2|h3)>/);
+  });
+});
+
+describe('consulting and facilitation rich text', () => {
+  for (const route of ['/consulting', '/facilitation']) {
+    it(`${route} renders its body as formatted text`, () => {
+      expect(main(route)).toMatch(/class="rich-text[^"]*"[^>]*>\s*<article>\s*<(p|h2|h3)>/);
+    });
+  }
+  it('keeps the consulting paragraphs separate', () => {
+    const m = main('/consulting');
+    expect(m).toMatch(/<p>A strategic review\?/);
+    expect(m).toMatch(/<p>As a humanitarian and development leader/);
   });
 });

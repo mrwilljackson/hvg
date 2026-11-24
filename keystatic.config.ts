@@ -282,8 +282,8 @@ export default config({
 
     story: placeholderPage('Story', 'story', { body: richText('Text', 'story') }),
     faq: placeholderPage('FAQ', 'faq', { body: placeholderBody() }),
-    consulting: placeholderPage('Consulting', 'consulting', { withButton: true, body: placeholderBody() }),
-    facilitation: placeholderPage('Facilitation', 'facilitation', { withButton: true, body: placeholderBody() }),
+    consulting: placeholderPage('Consulting', 'consulting', { withButton: true, body: richText('Text', 'consulting') }),
+    facilitation: placeholderPage('Facilitation', 'facilitation', { withButton: true, body: richText('Text', 'facilitation') }),
     privacy: placeholderPage('Privacy policy', 'privacy', { body: placeholderBody() }),
     terms: placeholderPage('Terms of use', 'terms', { body: placeholderBody() }),
 
