@@ -34,7 +34,7 @@ const { Content } = await render(post);
           </div>
           <aside class="post__cta fabric-strip-left">
             <p class="lead">Interested to journey together? Let's have a conversation to explore what working together might look like.</p>
-            <Button button={{ label: 'book a call here', booking: 'discovery' }} />
+            <p class="post__cta-action"><Button button={{ label: 'book a call here', booking: 'discovery' }} /></p>
           </aside>
         </div>
       </div>
@@ -58,6 +58,7 @@ const { Content } = await render(post);
     font-weight: 300;
     font-size: 1.25rem;
   }
+  .post__cta-action { margin: var(--space-3) 0 0; text-align: center; }
   .post__cta {
     margin-top: var(--space-8);
     padding: var(--space-4) var(--space-4) var(--space-4) calc(var(--space-4) + var(--quote-strip));
