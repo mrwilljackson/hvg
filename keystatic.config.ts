@@ -182,6 +182,7 @@ export default config({
         {
           photo: photo('Photo', 'home'),
           heading: fields.text({ label: 'Heading' }),
+          lead: fields.text({ label: 'Opening paragraph (bold)', multiline: true }),
           body: fields.text({ label: 'Text', multiline: true }),
           button: button(),
         },

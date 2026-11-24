@@ -1,0 +1,42 @@
+import { describe, expect, it } from 'vitest';
+import { getPage, getTestimonials, type PageKey } from '../../src/lib/content';
+
+describe('seeded content', () => {
+  it('has all 11 testimonials from the copy document', async () => {
+    expect(await getTestimonials()).toHaveLength(11);
+  });
+
+  it('features only Roseline\'s clarity quote on the home page', async () => {
+    const home = (await getTestimonials()).filter((t) => t.homeFeature);
+    expect(home).toHaveLength(1);
+    expect(home[0].quote.startsWith('I was really surprised by how much clarity')).toBe(true);
+  });
+
+  it('puts Anne and Violette on the reviews page', async () => {
+    const reviews = (await getTestimonials()).filter((t) => t.reviewsPage);
+    expect(reviews).toHaveLength(2);
+    const starts = ['It feels like my thoughts become more ordered', 'I did not expect coaching conversations'];
+    for (const start of starts) expect(reviews.some((t) => t.quote.startsWith(start))).toBe(true);
+  });
+
+  it('loads every page', async () => {
+    const keys: PageKey[] = ['home', 'coaching', 'bookACall', 'story', 'faq', 'reviews', 'consulting', 'facilitation', 'privacy', 'terms'];
+    for (const key of keys) await expect(getPage(key)).resolves.toBeTruthy();
+  });
+
+  it('has the four coaching packages with the right booking options', async () => {
+    const { packages } = await getPage('coaching');
+    expect(packages.map((p) => p.heading)).toEqual([
+      'Leadership coaching partnership',
+      '90-day leadership transition programme',
+      'One-off leadership breakthrough session',
+      'Not sure which path is right for you?',
+    ]);
+    expect(packages.map((p) => p.button.booking)).toEqual(['coaching', 'coaching', 'coaching', 'discovery']);
+  });
+
+  it('preselects consulting and facilitation from their pages', async () => {
+    expect((await getPage('consulting')).button?.booking).toBe('consulting');
+    expect((await getPage('facilitation')).button?.booking).toBe('facilitation');
+  });
+});

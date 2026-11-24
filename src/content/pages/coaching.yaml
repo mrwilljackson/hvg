@@ -1,0 +1,46 @@
+seo:
+  title: Leadership coaching
+  description: "Tailored coaching for sustainable leadership: partnerships, a 90-day transition programme and one-off breakthrough sessions for humanitarian leaders."
+fabric: fabric-04
+showTestimonial: true
+heroHeading: Tailored Coaching for Sustainable Leadership
+intro:
+  photo:
+    image: /src/assets/content/pages/coaching/intro/photo/image.jpg
+    alt: "Hannah seated in an armchair, smiling and gesturing as she talks"
+    focus: top
+  lead: "Every session starts with a safe space \u2014 room to explore what's on your mind, or what's holding you back, without judgment."
+  body: "From there, I listen closely, lead you through creative experimentation, and help you find your own way forward. Sessions are a rare chance to step back, think clearly, and get honest about what you should do next."
+packages:
+  - heading: "Leadership coaching partnership"
+    subheading: "6 or 12 months"
+    lead: "You want to make a lasting change in how you lead and work."
+    body: "Regular one-to-one coaching to help you navigate complex challenges, make the most of your skills, and find a more sustainable approach to leadership."
+    price: "Starts from 1,800 euros for 12, 60 minute sessions and the availability of support via whatsapp between sessions."
+    button:
+      label: "book a call here"
+      booking: coaching
+  - heading: "90-day leadership transition programme"
+    subheading: "3 months"
+    lead: "You're facing a significant personal or professional change."
+    body: "Focused coaching to help you manage uncertainty, build confidence and create a proactive, practical plan to navigate that change."
+    price: "Starts from 950 euros for 6, 60 minute sessions and the availability of support via whatsapp between sessions."
+    button:
+      label: "book a call here"
+      booking: coaching
+  - heading: "One-off leadership breakthrough session"
+    subheading: "One session"
+    lead: "You have an immediate leadership challenge you need to work through."
+    body: "A focused session to explore the issue, consider your options and identify practical next steps."
+    price: "Starts from 180 euros for a one-off, 60 minute session."
+    button:
+      label: "book a call here"
+      booking: coaching
+  - heading: "Not sure which path is right for you?"
+    subheading: "book a call now!"
+    lead: "Let's have a discovery call so we can figure this out together."
+    body: "We will discuss your challenges and tailor the right coaching package specifically for your needs and personal circumstances.\n\nIf you're interested in coaching but unsure how to fund it, we can discuss the options. I'm happy to provide information about the coaching programme and fees to help you"
+    price: ""
+    button:
+      label: "book a call here"
+      booking: discovery

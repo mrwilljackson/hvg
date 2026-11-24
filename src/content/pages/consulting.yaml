@@ -1,0 +1,9 @@
+seo:
+  title: "Consulting"
+  description: ''
+showTestimonial: false
+heroHeading: "Consulting"
+body: Content TBA
+button:
+  label: "book a call here"
+  booking: consulting
