@@ -9,28 +9,3 @@ const { button, variant = 'teal' } = Astro.props;
 const href = button.href?.trim() || bookingHref(button.booking);
 ---
 <a class:list={['button', `button--${variant}`]} href={href}>{button.label}</a>
-
-<style>
-  .button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    min-width: 200px;
-    padding: var(--space-1) var(--space-4);
-    border-radius: var(--radius);
-    font-weight: 600;
-    font-size: 1rem;
-    text-decoration: none;
-    color: #fff;
-    border: var(--button-border);
-    box-shadow: var(--button-shadow);
-    transition: transform 0.15s, box-shadow 0.15s;
-  }
-  .button:hover, .button:focus-visible { transform: translateY(-1px); box-shadow: var(--button-shadow-hover); }
-  .button--teal { background: var(--teal); }
-  .button--orange { background: var(--orange); }
-  @media (max-width: 767px) {
-    .button { width: 100%; }
-  }
-</style>

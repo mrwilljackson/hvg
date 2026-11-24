@@ -1,0 +1,16 @@
+---
+/** FAQ block inside a blog post (Astro's Markdoc). Same markup as in page text. */
+import { faqTag, tagHtml } from '../../lib/rich-text';
+import { richTextContext } from '../../lib/rich-text-context';
+
+interface Props {
+  faq: string;
+}
+const { faq } = Astro.props;
+const ctx = await richTextContext([]);
+const f = ctx.faqs?.[faq];
+if (!f) throw new Error(`FAQ block refers to FAQ "${faq}", which no longer exists. Pick another in Keystatic.`);
+// Images inside the FAQ's answer need optimising too
+const withImages = await richTextContext([{ node: f.answer, source: `faqs/${faq}.yaml` }]);
+---
+<Fragment set:html={tagHtml(faqTag(f, withImages))} />

@@ -1,4 +1,5 @@
 import { collection, config, fields, singleton } from '@keystatic/core';
+import { block } from '@keystatic/core/content-components';
 
 /*
  * Everything Hannah can edit is defined here. Pages read this content at
@@ -91,9 +92,49 @@ const page = <S extends Record<string, any>>(label: string, slug: string, schema
  * Body copy with a formatting toolbar (headings, bold, italic, lists, links,
  * quotes, dividers) and inline photos, stored in that page's photo folder.
  */
-const richText = (label: string, folder: string) =>
+/**
+ * Blocks Hannah can insert between paragraphs (like WordPress shortcodes).
+ * Quotes and FAQs are picked from the existing lists, never typed in.
+ * Saved as Markdoc tags, e.g. {% quote testimonial="roseline-clarity" /%},
+ * and drawn by src/lib/rich-text.ts.
+ */
+const insertBlocks = (withFaq: boolean) => ({
+  quote: block({
+    label: 'Quote',
+    description: 'One of the testimonials, shown in the quote panel style.',
+    schema: {
+      testimonial: fields.relationship({ label: 'Testimonial', collection: 'testimonials', validation: { isRequired: true } }),
+    },
+  }),
+  bookCall: block({
+    label: 'Book a call box',
+    description: 'A short line of text with a "book a call" button.',
+    schema: {
+      text: fields.text({ label: 'Text', multiline: true, defaultValue: 'Interested to journey together? Let’s have a conversation.' }),
+      buttonLabel: fields.text({ label: 'Button text', defaultValue: 'book a call here', validation: { isRequired: true } }),
+      booking: fields.select({
+        label: 'Booking option',
+        description: 'Which option is already selected on the Book a call page.',
+        options: [...BOOKING_SELECT_OPTIONS],
+        defaultValue: 'none',
+      }),
+    },
+  }),
+  ...(withFaq
+    ? {
+        faq: block({
+          label: 'FAQ',
+          description: 'One of the FAQs: its question and answer.',
+          schema: { faq: fields.relationship({ label: 'FAQ', collection: 'faqs', validation: { isRequired: true } }) },
+        }),
+      }
+    : {}),
+});
+
+const richText = (label: string, folder: string, { faqBlock = true }: { faqBlock?: boolean } = {}) =>
   fields.markdoc.inline({
     label,
+    components: insertBlocks(faqBlock),
     options: {
       heading: [2, 3],
       bold: true,
@@ -152,7 +193,7 @@ export default config({
     brand: { name: 'Hannah Gibbin' },
     navigation: {
       Pages: ['home', 'coaching', 'bookACall', 'story', 'faq', 'reviews', 'consulting', 'facilitation', 'privacy', 'terms'],
-      Content: ['posts', 'testimonials'],
+      Content: ['posts', 'testimonials', 'faqs'],
       Settings: ['settings', 'fabrics'],
     },
   },
@@ -281,7 +322,21 @@ export default config({
     }),
 
     story: placeholderPage('Story', 'story', { body: richText('Text', 'story') }),
-    faq: placeholderPage('FAQ', 'faq', { body: richText('Text', 'faq') }),
+    faq: page('FAQ', 'faq', {
+      seo: seo(),
+      fabric: fabric(),
+      showTestimonial: showTestimonial(false),
+      heroHeading: fields.text({ label: 'Page heading', validation: { isRequired: true } }),
+      intro: richText('Introduction (optional)', 'faq'),
+      questions: fields.array(
+        fields.relationship({ label: 'Question', collection: 'faqs', validation: { isRequired: true } }),
+        {
+          label: 'Questions on this page',
+          description: 'Pick from the FAQs list (Content → FAQs) and drag to reorder.',
+          itemLabel: (p) => p.value ?? 'Choose a question',
+        },
+      ),
+    }),
     consulting: placeholderPage('Consulting', 'consulting', { withButton: true, body: richText('Text', 'consulting') }),
     facilitation: placeholderPage('Facilitation', 'facilitation', { withButton: true, body: richText('Text', 'facilitation') }),
     privacy: placeholderPage('Privacy policy', 'privacy', { body: placeholderBody() }),
@@ -296,6 +351,20 @@ export default config({
   },
 
   collections: {
+    faqs: collection({
+      label: 'FAQs',
+      path: 'src/content/faqs/*',
+      slugField: 'question',
+      format: { data: 'yaml' },
+      schema: {
+        question: fields.slug({
+          name: { label: 'Question', validation: { isRequired: true } },
+          slug: { label: 'File name', description: 'Must be unique, e.g. "how-do-i-book".' },
+        }),
+        answer: richText('Answer', 'faqs', { faqBlock: false }),
+      },
+    }),
+
     testimonials: collection({
       label: 'Testimonials',
       path: 'src/content/testimonials/*',
@@ -371,6 +440,7 @@ export default config({
         }),
         content: fields.markdoc({
           label: 'Post',
+          components: insertBlocks(true),
           options: {
             image: { directory: 'src/assets/content/blog', publicPath: '../../assets/content/blog/' },
           },

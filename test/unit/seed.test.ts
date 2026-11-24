@@ -48,3 +48,18 @@ describe('seeded content', () => {
     }
   });
 });
+
+import { getFaqs } from '../../src/lib/content';
+describe('FAQs', () => {
+  it('has the four FAQs, shown on the FAQ page in order', async () => {
+    const faqs = await getFaqs();
+    expect(faqs).toHaveLength(4);
+    const page = await getPage('faq');
+    expect(page.questions.map((slug) => faqs.find((f) => f.slug === slug)?.question)).toEqual([
+      'What are the benefits of leadership coaching for NGO managers?',
+      'How much does executive coaching cost and is it worth the investment?',
+      'How do I choose the right coach for humanitarian work?',
+      'How do I book a leadership discovery call?',
+    ]);
+  });
+});

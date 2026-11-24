@@ -6,6 +6,7 @@
 @import '@fontsource/poppins/700.css';
 @import './tokens.css';
 @import './grid.css';
+@import './content.css';
 
 *, *::before, *::after { box-sizing: border-box; }
 

@@ -61,12 +61,23 @@ describe('consulting and facilitation rich text', () => {
   });
 });
 
-describe('FAQ rich text', () => {
-  it('renders each question as a heading above its answer', () => {
-    const m = main('/faq');
-    expect(m).toMatch(/class="rich-text[^"]*"/);
-    const questions = [...m.matchAll(/<h2>([^<]+\?)<\/h2>/g)].map((q) => q[1]);
-    expect(questions).toHaveLength(4);
-    expect(m).toMatch(/<\/h2>\s*<p>Sometimes we just can/);
+describe('FAQ page', () => {
+  const m = main('/faq');
+  const questions = [
+    'What are the benefits of leadership coaching for NGO managers?',
+    'How much does executive coaching cost and is it worth the investment?',
+    'How do I choose the right coach for humanitarian work?',
+    'How do I book a leadership discovery call?',
+  ];
+  it('shows each FAQ as a question heading with its answer, in the chosen order', () => {
+    expect([...m.matchAll(/<h2 class="faq__question"[^>]*>([^<]+)<\/h2>/g)].map((q) => q[1])).toEqual(questions);
+    expect(m).toMatch(/faq__question[^>]*>What are the benefits[\s\S]*?<div class="faq__answer[^>]*>\s*<p>Sometimes we just can/);
+  });
+  it('tells Google these are FAQs', () => {
+    const json = page('/faq').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? '{}';
+    const data = JSON.parse(json);
+    expect(data['@type']).toBe('FAQPage');
+    expect(data.mainEntity.map((q: { name: string }) => q.name)).toEqual(questions);
+    expect(data.mainEntity[0].acceptedAnswer.text).toMatch(/^Sometimes we just can/);
   });
 });

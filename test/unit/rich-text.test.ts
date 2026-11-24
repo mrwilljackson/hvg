@@ -36,14 +36,14 @@ describe('inline images in rich text', () => {
   });
 
   it('renders each image with its optimised version and description', () => {
-    const html = renderRichText(Markdoc.parse(src), {
+    const html = renderRichText(Markdoc.parse(src), { images: {
       '/src/assets/content/pages/story/dakar.jpg': {
         src: '/_astro/dakar.abc.webp',
         srcset: '/_astro/dakar.640.webp 640w, /_astro/dakar.1280.webp 1280w',
         width: 1280,
         height: 853,
       },
-    });
+    } });
     expect(html).toContain('src="/_astro/dakar.abc.webp"');
     expect(html).toContain('srcset="/_astro/dakar.640.webp 640w, /_astro/dakar.1280.webp 1280w"');
     expect(html).toContain('alt="Hannah in Dakar"');

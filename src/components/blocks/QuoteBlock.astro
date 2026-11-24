@@ -1,0 +1,13 @@
+---
+/** Quote block inside a blog post (Astro's Markdoc). Same markup as in page text. */
+import { getTestimonials } from '../../lib/content';
+import { quoteTag, tagHtml } from '../../lib/rich-text';
+
+interface Props {
+  testimonial: string;
+}
+const { testimonial } = Astro.props;
+const t = (await getTestimonials()).find((x) => x.slug === testimonial);
+if (!t) throw new Error(`Quote block refers to testimonial "${testimonial}", which no longer exists. Pick another in Keystatic.`);
+---
+<Fragment set:html={tagHtml(quoteTag(t))} />

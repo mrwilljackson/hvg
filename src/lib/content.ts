@@ -12,6 +12,7 @@ export type PageData = { [K in PageKey]: Entry<Singletons[K]> };
 export type Settings = Entry<Singletons['settings']>;
 export type Testimonial = Entry<Collections['testimonials']> & { slug: string };
 export type Fabric = Entry<Collections['fabrics']> & { slug: string };
+export type Faq = Entry<Collections['faqs']> & { slug: string };
 
 const PAGE_FILES: Record<PageKey, string> = {
   home: 'home',
@@ -53,4 +54,9 @@ export async function getFabric(slug?: string | null): Promise<Fabric> {
   const fabric = await reader.collections.fabrics.read(wanted);
   if (!fabric) throw new Error(`Missing fabric "${wanted}" (src/content/fabrics/${wanted}.yaml)`);
   return { ...fabric, slug: wanted };
+}
+
+export async function getFaqs(): Promise<Faq[]> {
+  const all = await reader.collections.faqs.all();
+  return all.map(({ slug, entry }) => ({ ...entry, slug })).sort((a, b) => a.slug.localeCompare(b.slug));
 }
