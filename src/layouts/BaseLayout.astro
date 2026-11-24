@@ -1,0 +1,39 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import FabricBand from '../components/FabricBand.astro';
+import Seo from '../components/Seo.astro';
+import { getFabric, getSettings } from '../lib/content';
+import { fabricStyle } from '../lib/fabric';
+import type { NavKey } from '../lib/nav';
+
+interface Props {
+  seo?: { title?: string | null; description?: string | null };
+  fabric?: string | null;
+  current?: NavKey;
+}
+const { seo, fabric, current } = Astro.props;
+const settings = await getSettings();
+const style = await fabricStyle(await getFabric(fabric));
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Hannah Gibbin blog" href="/rss.xml" />
+    <Seo settings={settings} title={seo?.title} description={seo?.description} />
+  </head>
+  <body style={style}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header current={current} />
+    <FabricBand />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer settings={settings} />
+  </body>
+</html>

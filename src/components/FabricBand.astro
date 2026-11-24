@@ -1,0 +1,7 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+<div class:list={['fabric-band', className]} aria-hidden="true"></div>

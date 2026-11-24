@@ -1,0 +1,33 @@
+---
+import { getImage } from 'astro:assets';
+import type { Settings } from '../lib/content';
+import { resolveImage } from '../lib/images';
+
+interface Props {
+  settings: Settings;
+  title?: string | null;
+  description?: string | null;
+}
+const { settings, title, description } = Astro.props;
+
+const siteTitle = 'Hannah Gibbin';
+const fullTitle = title ? `${title} | ${siteTitle}` : settings.seo.title || siteTitle;
+const metaDescription = description || settings.seo.description || '';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const og = await getImage({
+  src: resolveImage(settings.ogImage.image, 'settings.yaml'),
+  width: 1200,
+  format: 'jpg',
+});
+const ogUrl = new URL(og.src, Astro.site);
+---
+<title>{fullTitle}</title>
+{metaDescription && <meta name="description" content={metaDescription} />}
+<link rel="canonical" href={canonical} />
+<meta property="og:type" content="website" />
+<meta property="og:title" content={fullTitle} />
+{metaDescription && <meta property="og:description" content={metaDescription} />}
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogUrl} />
+<meta property="og:image:alt" content={settings.ogImage.alt} />
+<meta name="twitter:card" content="summary_large_image" />

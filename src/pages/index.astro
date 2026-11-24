@@ -1,7 +1,8 @@
 ---
-import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPage } from '../lib/content';
+const home = await getPage('home');
 ---
-<html lang="en">
-  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Hannah Gibbin</title></head>
-  <body><main class="container"><h1>Hannah Gibbin</h1></main></body>
-</html>
+<BaseLayout seo={home.seo} fabric={home.fabric}>
+  <div class="container"><h1>{home.heroLine1}</h1></div>
+</BaseLayout>

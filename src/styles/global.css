@@ -37,3 +37,41 @@ a { color: var(--teal); }
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
+
+/* Fabric: one tile per page, set as --fabric on <body> */
+.fabric-band {
+  height: var(--band);
+  background: var(--fabric) center / var(--fabric-size) repeat-x;
+}
+.fabric-strip-bottom { position: relative; overflow: hidden; }
+.fabric-strip-bottom::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: var(--card-strip);
+  background: var(--fabric) center / var(--fabric-size) repeat;
+}
+.fabric-strip-left { position: relative; overflow: hidden; }
+.fabric-strip-left::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: var(--quote-strip);
+  background: var(--fabric) center / var(--fabric-size) repeat;
+}
+.fabric-wash { position: relative; isolation: isolate; }
+.fabric-wash::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(color-mix(in srgb, var(--bg) 88%, transparent), color-mix(in srgb, var(--bg) 88%, transparent)),
+    var(--fabric) center / var(--fabric-size) repeat;
+}
+
+.skip-link {
+  position: absolute; left: var(--space-2); top: -100px; z-index: 100;
+  background: var(--navy); color: #fff; padding: var(--space-1) var(--space-2); border-radius: var(--radius);
+}
+.skip-link:focus { top: var(--space-1); }

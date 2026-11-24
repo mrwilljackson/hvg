@@ -1,0 +1,42 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { page } from './helpers';
+
+const NAV = ['story', 'coaching', 'faq', 'reviews', 'consulting', 'blog', 'book a call'];
+
+function navLinks(html: string) {
+  const nav = html.match(/<nav[^>]*id="site-nav"[\s\S]*?<\/nav>/)?.[0] ?? '';
+  return [...nav.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].map((m) => ({ attrs: m[1], text: m[2].replace(/<[^>]+>/g, '').trim() }));
+}
+
+describe('site shell', () => {
+  const html = page('/');
+
+  it('lists the menu links in the agreed order', () => {
+    expect(navLinks(html).map((l) => l.text)).toEqual(NAV);
+  });
+
+  it('marks no menu link as current on the home page', () => {
+    expect(navLinks(html).some((l) => l.attrs.includes('aria-current'))).toBe(false);
+  });
+
+  it('links the wordmark home', () => {
+    expect(html).toMatch(/<a[^>]*href="\/"[^>]*>\s*hannah gibbin\s*<\/a>/);
+  });
+
+  it('has a sticky header', () => {
+    expect(html).toContain('class="site-header');
+    const css = readFileSync('src/styles/global.css', 'utf8') + readFileSync('src/components/Header.astro', 'utf8');
+    expect(css).toMatch(/\.site-header\s*\{[^}]*position:\s*sticky/);
+  });
+
+  it('sets the page fabric as a CSS custom property', () => {
+    expect(html).toMatch(/--fabric:\s*url\(/);
+  });
+
+  it('links to privacy and terms in the footer', () => {
+    const footer = html.match(/<footer[\s\S]*<\/footer>/)?.[0] ?? '';
+    expect(footer).toContain('href="/privacy"');
+    expect(footer).toContain('href="/terms"');
+  });
+});
