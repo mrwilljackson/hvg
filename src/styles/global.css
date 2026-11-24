@@ -27,12 +27,22 @@ h1 { font-weight: 500; color: var(--teal); font-size: clamp(2.25rem, 6vw, 3.75re
 h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); }
 h3 { font-size: clamp(1.25rem, 2.5vw, 1.4rem); }
 p { margin: 0 0 var(--space-2); }
+p:last-child { margin-bottom: 0; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--teal); }
 
 .lead { font-weight: 600; color: var(--navy); font-size: 1.125rem; }
 .section { padding-block: var(--section-gap); }
 .rule { border: 0; border-top: 1px solid var(--rule); margin: 0; }
+
+/*
+ * Dividers own the space around them: one section gap above and below.
+ * A section that opens with a divider drops its top padding, so the gap
+ * above is the previous section's bottom padding (also one section gap).
+ */
+.section:has(> .container > .rule:first-child) { padding-top: 0; }
+.rule { margin-bottom: var(--section-gap); }
+.rule:not(:first-child) { margin-top: var(--section-gap); }
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
