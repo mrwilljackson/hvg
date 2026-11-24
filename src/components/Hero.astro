@@ -2,10 +2,12 @@
 interface Props {
   line1: string;
   line2?: string | null;
+  /** Leave room at the bottom for a photo that rises into the hero (desktop) */
+  overlap?: boolean;
 }
-const { line1, line2 } = Astro.props;
+const { line1, line2, overlap = false } = Astro.props;
 ---
-<section class="hero fabric-wash">
+<section class:list={['hero fabric-wash', { 'hero--overlap': overlap }]}>
   <div class="container">
     <h1>
       <span class="hero__line1">{line1}</span>
@@ -16,6 +18,9 @@ const { line1, line2 } = Astro.props;
 
 <style>
   .hero { padding-block: var(--space-6) var(--space-8); }
+  @media (min-width: 768px) {
+    .hero--overlap { padding-bottom: calc(var(--hero-overlap) + var(--space-4)); }
+  }
   h1 { margin: 0; }
   .hero__line1 { display: block; }
   .hero__line2 { display: block; text-align: right; color: var(--navy); font-weight: 600; }

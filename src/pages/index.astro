@@ -12,7 +12,7 @@ const pools = testimonialPools(await getTestimonials());
 const source = pageSource('home');
 ---
 <BaseLayout seo={home.seo} fabric={home.fabric}>
-  <Hero line1={home.heroLine1} line2={home.heroLine2} />
+  <Hero line1={home.heroLine1} line2={home.heroLine2} overlap />
 
   <section class="section home-intro">
     <div class="container">
@@ -23,6 +23,7 @@ const source = pageSource('home');
         body={home.intro.body}
         button={home.intro.button}
         eager
+        overlap
       />
     </div>
   </section>

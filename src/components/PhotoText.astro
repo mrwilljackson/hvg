@@ -15,10 +15,12 @@ interface Props {
   /** Card-style panel with a fabric strip down the left edge */
   panel?: boolean;
   eager?: boolean;
+  /** Desktop: the photo rises into the faded hero above it (pair with <Hero overlap />) */
+  overlap?: boolean;
 }
-const { photo, source, side = 'left', heading, lead, body, button, panel = false, eager = false } = Astro.props;
+const { photo, source, side = 'left', heading, lead, body, button, panel = false, eager = false, overlap = false } = Astro.props;
 ---
-<div class:list={['photo-text', `photo-text--${side}`, { 'photo-text--panel fabric-strip-left': panel }]}>
+<div class:list={['photo-text', `photo-text--${side}`, { 'photo-text--panel fabric-strip-left': panel, 'photo-text--overlap': overlap }]}>
   <div class="grid">
     <div class="photo-text__photo col-5"><Photo photo={photo} source={source} eager={eager} /></div>
     <div class="photo-text__text col-7">
@@ -43,5 +45,10 @@ const { photo, source, side = 'left', heading, lead, body, button, panel = false
     .photo-text--right .photo-text__photo { order: 2; }
     .photo-text--right .photo-text__text { order: 1; }
     .photo-text__text { padding-inline: var(--space-2); }
+    .photo-text--overlap .photo-text__photo {
+      position: relative;
+      z-index: 1;
+      margin-top: calc(-1 * var(--hero-overlap));
+    }
   }
 </style>

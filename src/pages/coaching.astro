@@ -11,7 +11,7 @@ const coaching = await getPage('coaching');
 const pools = testimonialPools(await getTestimonials());
 ---
 <BaseLayout seo={coaching.seo} fabric={coaching.fabric} current="coaching">
-  <Hero line1={coaching.heroHeading} />
+  <Hero line1={coaching.heroHeading} overlap />
 
   <section class="section coaching-intro">
     <div class="container">
@@ -22,6 +22,7 @@ const pools = testimonialPools(await getTestimonials());
         lead={coaching.intro.lead}
         body={coaching.intro.body}
         eager
+        overlap
       />
     </div>
   </section>
