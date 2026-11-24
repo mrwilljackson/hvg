@@ -33,7 +33,7 @@ a { color: var(--teal); }
 
 .lead { font-weight: 600; color: var(--navy); font-size: 1.125rem; }
 .section { padding-block: var(--section-gap); }
-.rule { border: 0; border-top: 1px solid var(--rule); margin: 0; }
+.rule { border: 0; border-top: 1px solid var(--divider); margin: 0; }
 
 /*
  * Dividers own the space around them: one section gap above and below.
