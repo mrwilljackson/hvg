@@ -1,0 +1,24 @@
+seo:
+showTestimonial: true
+heroLine1: Your work matters…
+heroLine2: So do you.
+intro:
+  photo:
+    image: /src/assets/content/pages/home/intro/photo/image.jpg
+    alt: Hannah Gibbin
+    focus: center
+  button:
+    label: book a call here
+    booking: none
+benefits:
+  lines: []
+cards: []
+experience:
+  photo:
+    image: /src/assets/content/pages/home/experience/photo/image.jpg
+    alt: Hannah Gibbin
+    focus: center
+  button:
+    label: book a call here
+    booking: none
+services: []
