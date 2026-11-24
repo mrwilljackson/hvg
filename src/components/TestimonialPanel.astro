@@ -35,7 +35,7 @@ const poolJson = random
   .testimonial {
     position: relative;
     margin: 0;
-    padding: var(--space-5) var(--space-6) var(--space-5) calc(var(--space-6) + var(--quote-strip));
+    padding: var(--space-5) var(--quote-inset-end) var(--space-5) var(--quote-inset-start);
     border-radius: var(--radius);
     background: color-mix(in srgb, var(--card-bg) 92%, transparent);
     isolation: isolate;
@@ -60,6 +60,6 @@ const poolJson = random
   }
   .testimonial__cite { text-align: right; color: var(--orange); font-weight: 600; }
   @media (max-width: 767px) {
-    .testimonial { padding: var(--space-4) var(--space-3) var(--space-4) calc(var(--space-3) + var(--quote-strip)); }
+    .testimonial { padding-block: var(--space-4); }
   }
 </style>

@@ -14,7 +14,7 @@ const { body, html, button } = Astro.props;
 <section class="section">
   <div class="container">
     <div class="grid">
-      <div class="col-8">
+      <div class="center-10 placeholder__text">
         {html ? <div class="rich-text" set:html={html} /> : <Paragraphs text={body} class="lead" />}
         {button && <p class="placeholder__action"><Button button={button} /></p>}
       </div>
@@ -24,6 +24,10 @@ const { body, html, button } = Astro.props;
 
 <style>
   .placeholder__action { margin-top: var(--space-4); }
+  /* Same column as the quote panel below, inset so the text lines up with the quote's text */
+  @media (min-width: 768px) {
+    .placeholder__text { padding-inline: var(--quote-inset-start) var(--quote-inset-end); }
+  }
   .rich-text { font-size: 1.0625rem; }
   .rich-text :global(h2) { margin-top: var(--space-6); }
   .rich-text :global(h3) { margin-top: var(--space-4); }
