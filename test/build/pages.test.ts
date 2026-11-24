@@ -5,7 +5,7 @@ import { distPath, hrefs, page } from './helpers';
 const main = (route: string) => page(route).match(/<main[\s\S]*<\/main>/)?.[0] ?? '';
 
 describe('placeholder pages', () => {
-  const cases: [string, string][] = [['/privacy', 'Privacy policy']];
+  const cases: [string, string][] = [];
   for (const [route, heading] of cases) {
     it(`${route} shows its heading and "Content TBA"`, () => {
       const m = main(route);
@@ -81,7 +81,7 @@ describe('FAQ page', () => {
 describe('terms of use', () => {
   const m = main('/terms');
   it('uses the formatted editor, with each section title as a heading', () => {
-    const headings = [...m.matchAll(/<h2>([^<]+)<\/h2>/g)].map((h) => h[1]);
+    const headings = [...m.matchAll(/<h[23]>([^<]+)<\/h[23]>/g)].map((h) => h[1]);
     expect(headings[0]).toBe('About these terms');
     expect(headings).toContain('Governing law');
     expect(headings).toHaveLength(13);
@@ -92,7 +92,14 @@ describe('terms of use', () => {
 });
 
 describe('privacy policy', () => {
-  it('uses the formatted editor', () => {
-    expect(main('/privacy')).toMatch(/class="rich-text[^"]*"[^>]*>\s*<article>\s*<p>Content TBA/);
+  const m = main('/privacy');
+  it('has the policy sections as headings', () => {
+    const headings = [...m.matchAll(/<h[23]>([^<]+)<\/h[23]>/g)].map((h) => h[1]);
+    expect(headings[0]).toBe('Who I am');
+    expect(headings).toContain('Cookies');
+    expect(headings).toContain('Your rights');
+  });
+  it('links to the terms of use', () => {
+    expect(m).toMatch(/<a href="\/terms">Terms of use<\/a>/);
   });
 });
