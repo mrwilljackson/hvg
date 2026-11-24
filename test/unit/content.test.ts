@@ -11,7 +11,7 @@ describe('content helpers', () => {
     const settings = await getSettings();
     const fabric = await getFabric();
     expect(fabric.slug).toBe(settings.defaultFabric);
-    expect(fabric.tile).toMatch(/fabric-05-temp\.jpeg$/);
+    expect(fabric.tile).toBe((await getFabric(settings.defaultFabric)).tile);
   });
 
   it('returns testimonials with their slugs', async () => {

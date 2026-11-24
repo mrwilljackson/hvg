@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { getPage, getTestimonials, type PageKey } from '../../src/lib/content';
+import { getFabric, getPage, getTestimonials, type PageKey } from '../../src/lib/content';
+import { resolveImage } from '../../src/lib/images';
 
 describe('seeded content', () => {
   it('has all 11 testimonials from the copy document', async () => {
@@ -38,5 +39,12 @@ describe('seeded content', () => {
   it('preselects consulting and facilitation from their pages', async () => {
     expect((await getPage('consulting')).button?.booking).toBe('consulting');
     expect((await getPage('facilitation')).button?.booking).toBe('facilitation');
+  });
+
+  it('has all seven fabrics, each with a tile image', async () => {
+    for (const n of ['01', '02', '03', '04', '05', '06', '07']) {
+      const fabric = await getFabric(`fabric-${n}`);
+      expect(resolveImage(fabric.tile, `fabrics/fabric-${n}.yaml`).width).toBeGreaterThan(0);
+    }
   });
 });

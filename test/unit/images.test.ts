@@ -3,7 +3,7 @@ import { resolveImage } from '../../src/lib/images';
 
 describe('resolveImage', () => {
   it('returns image metadata for a stored photo path', () => {
-    const img = resolveImage('/src/assets/fabrics/fabric-02-temp.jpeg', 'pages/home.yaml');
+    const img = resolveImage('/src/assets/fabrics/fabric-02/tile.jpeg', 'pages/home.yaml');
     expect(typeof img.width).toBe('number');
     expect(img.width).toBeGreaterThan(0);
   });
