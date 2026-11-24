@@ -1,0 +1,41 @@
+/* Design tokens from source/sketch/hannah sketch 1.2.sketch */
+:root {
+  --ink: #121425;
+  --navy: #303879;
+  --teal: #01b5b8;
+  --orange: #fb7923;
+  --nav-link: #85b4c8;
+  --card-bg: #fafafb;
+  --rule: #d7d7d7;
+  --bg: #ffffff;
+
+  --font: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+
+  /* 8px spacing scale */
+  --space-1: 8px;  --space-2: 16px; --space-3: 24px; --space-4: 32px;
+  --space-5: 40px; --space-6: 48px; --space-7: 56px; --space-8: 64px;
+  --space-9: 72px; --space-10: 80px; --space-11: 88px; --space-12: 96px;
+
+  --container: 960px;
+  --gutter: 24px;
+  --side: 20px;
+  --section-gap: var(--space-10);
+  --card-pad: var(--space-4);
+  --radius: 8px;
+  --shadow: 0 2px 6px rgb(18 20 37 / 0.12);
+
+  --band: 48px;
+  --card-strip: 12px;
+  --quote-strip: 16px;
+  --fabric-size: 600px;
+  --header-h: 64px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --band: 32px;
+    --section-gap: var(--space-8);
+    --card-pad: var(--space-3);
+    --header-h: 56px;
+  }
+}
