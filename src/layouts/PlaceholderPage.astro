@@ -16,7 +16,6 @@ interface Props {
 }
 const { page: key, current } = Astro.props;
 const data = await getPage(key);
-const button = 'button' in data ? data.button : undefined;
 const body = typeof data.body === 'string' ? data.body : undefined;
 const rich = typeof data.body === 'object' && data.body ? data.body.node : undefined;
 const html = rich ? renderRichText(rich, await richTextContext([{ node: rich, source: pageSource(key) }])) : undefined;
@@ -24,7 +23,7 @@ const pools = data.showTestimonial ? testimonialPools(await getTestimonials()) :
 ---
 <BaseLayout seo={data.seo} fabric={data.fabric} current={current}>
   <Hero line1={data.heroHeading} />
-  <Placeholder body={body} html={html} button={button} />
+  <Placeholder body={body} html={html} />
   {pools && pools.other.length > 0 && (
     <section class="section">
       <div class="container">

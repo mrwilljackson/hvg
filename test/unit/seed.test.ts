@@ -36,9 +36,9 @@ describe('seeded content', () => {
     expect(packages.map((p) => p.button.booking)).toEqual(['coaching', 'coaching', 'coaching', 'discovery']);
   });
 
-  it('preselects consulting and facilitation from their pages', async () => {
-    expect((await getPage('consulting')).button?.booking).toBe('consulting');
-    expect((await getPage('facilitation')).button?.booking).toBe('facilitation');
+  it('has no fixed book a call button on consulting and facilitation (they use the Book a call box)', async () => {
+    expect('button' in (await getPage('consulting'))).toBe(false);
+    expect('button' in (await getPage('facilitation'))).toBe(false);
   });
 
   it('has all seven fabrics, each with a tile image', async () => {

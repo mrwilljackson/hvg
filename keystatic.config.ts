@@ -166,7 +166,7 @@ const placeholderBody = () => fields.text({ label: 'Text', multiline: true, defa
 const placeholderPage = <B extends ReturnType<typeof placeholderBody> | ReturnType<typeof richText>>(
   label: string,
   slug: string,
-  { withButton = false, body }: { withButton?: boolean; body: B },
+  { body }: { body: B },
 ) =>
   page(label, slug, {
     seo: seo(),
@@ -174,7 +174,6 @@ const placeholderPage = <B extends ReturnType<typeof placeholderBody> | ReturnTy
     showTestimonial: showTestimonial(false),
     heroHeading: fields.text({ label: 'Page heading', validation: { isRequired: true } }),
     body,
-    ...(withButton ? { button: button('Book a call button') } : {}),
   });
 
 const card = (label: string) =>
@@ -337,8 +336,8 @@ export default config({
         },
       ),
     }),
-    consulting: placeholderPage('Consulting', 'consulting', { withButton: true, body: richText('Text', 'consulting') }),
-    facilitation: placeholderPage('Facilitation', 'facilitation', { withButton: true, body: richText('Text', 'facilitation') }),
+    consulting: placeholderPage('Consulting', 'consulting', { body: richText('Text', 'consulting') }),
+    facilitation: placeholderPage('Facilitation', 'facilitation', { body: richText('Text', 'facilitation') }),
     privacy: placeholderPage('Privacy policy', 'privacy', { body: placeholderBody() }),
     terms: placeholderPage('Terms of use', 'terms', { body: placeholderBody() }),
 

@@ -6,7 +6,6 @@ const main = (route: string) => page(route).match(/<main[\s\S]*<\/main>/)?.[0] ?
 
 describe('placeholder pages', () => {
   const cases: [string, string][] = [
-    ['/facilitation', 'Facilitation'],
     ['/privacy', 'Privacy policy'],
     ['/terms', 'Terms of use'],
   ];
@@ -18,9 +17,9 @@ describe('placeholder pages', () => {
     });
   }
 
-  it('consulting and facilitation preselect their own booking option', () => {
-    expect(hrefs(main('/consulting'))).toContain('/book-a-call?type=consulting');
-    expect(hrefs(main('/facilitation'))).toContain('/book-a-call?type=facilitation');
+  it('consulting and facilitation have no fixed book a call button', () => {
+    expect(main('/consulting')).not.toContain('placeholder__action');
+    expect(main('/facilitation')).not.toContain('placeholder__action');
   });
 });
 
