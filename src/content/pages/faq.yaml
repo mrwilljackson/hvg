@@ -1,8 +1,16 @@
 seo:
   title: Frequently asked questions
-showTestimonial: false
+  description: >
+    Perhaps you've never experienced coaching from a humanitarian senior
+    executive before or have some initial questions? Here's a few of the most
+    frequently asked questions and answers. Please reach out to me if you have
+    something you'd like to ask!
+showTestimonial: true
 heroHeading: Frequently asked questions
-intro: ""
+intro: >
+  Perhaps you've never experienced coaching before or have some initial
+  questions? Here's a few of the most frequently asked questions and answers.
+  Please reach out to me if you have something you'd like to ask!
 questions:
   - what-are-the-benefits-of-leadership-coaching-for-ngo-managers
   - how-much-does-executive-coaching-cost-and-is-it-worth-the-investment

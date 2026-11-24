@@ -1,9 +1,28 @@
 seo:
-  title: "Consulting"
-  description: ''
+  title: Consulting
 showTestimonial: false
-heroHeading: "Consulting"
-body: Content TBA
-button:
-  label: "book a call here"
-  booking: consulting
+heroHeading: Consulting
+body: >
+  ## Purpose-driven consulting and facilitation
+
+
+  ### A strategic review? A change management process? Your next strategic
+  roundtable?
+
+
+  As a humanitarian and development leader with 20 years’ experience working
+  with multi-cultural teams across countries from Bolivia to Senegal, and a deep
+  expertise in West and Central Africa, I bring proven operational know-how and
+  senior management expertise to drive strategic impact in your organisation.
+
+
+  As an independent consultant and facilitator I translate your institutional
+  needs into an actionable roadmap.
+
+  I'm based in Senegal and I work with clients globally.
+
+
+  {% bookCall
+     text="Interested to journey together? Let’s have a conversation."
+     buttonLabel="book a call here"
+     booking="none" /%}
