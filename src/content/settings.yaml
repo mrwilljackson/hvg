@@ -1,11 +1,6 @@
-defaultFabric: fabric-05
-calendly:
-  coaching: ''
-  discovery: ''
-  facilitation: ''
-  consulting: ''
+defaultFabric: fabric-01
+calendly: {}
 bookingFallback: Online booking is opening soon. In the meantime, please email Hannah.
-contactEmail: ''
 footer:
   websiteLabel: www.hannahgibbin.com
   privacyLabel: privacy policy
@@ -13,7 +8,9 @@ footer:
   companyDetails: registered company
 seo:
   title: Hannah Gibbin — coach & mentor for humanitarian leaders
-  description: Coaching for humanitarian and non-profit leaders navigating professional and personal change.
+  description: >-
+    Coaching for humanitarian and non-profit leaders navigating professional and
+    personal change.
 ogImage:
   image: /src/assets/content/pages/settings/ogImage/image.jpg
   alt: Hannah Gibbin
