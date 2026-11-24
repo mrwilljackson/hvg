@@ -1,15 +1,35 @@
 ---
 import type { Testimonial } from '../lib/content';
 
+/**
+ * Pass `testimonial` for a fixed quote, or `pool` to show one chosen at random
+ * in the browser (the first in the pool is rendered for no-JS visitors).
+ * Renders nothing when there is no quote to show.
+ */
 interface Props {
-  testimonial: Testimonial;
+  testimonial?: Testimonial;
+  pool?: Testimonial[];
 }
-const { testimonial } = Astro.props;
+const { testimonial, pool } = Astro.props;
+const shown = testimonial ?? pool?.[0];
+const random = !testimonial && pool && pool.length > 1;
+// Escape "<" so a quote can never close the <script> tag it is embedded in.
+const poolJson = random
+  ? JSON.stringify(pool.map(({ quote, name, role }) => ({ quote, name, role }))).replace(/</g, '\\u003c')
+  : '';
 ---
-<figure class="testimonial fabric-strip-left">
-  <blockquote class="testimonial__quote">“{testimonial.quote}”</blockquote>
-  <figcaption class="testimonial__cite">{testimonial.name}{testimonial.role && `, ${testimonial.role}`}</figcaption>
-</figure>
+{shown && (
+  <figure class="testimonial fabric-strip-left" data-random-testimonial={random ? '' : undefined}>
+    <blockquote class="testimonial__quote" data-quote>“{shown.quote}”</blockquote>
+    <figcaption class="testimonial__cite" data-cite>{shown.role ? `${shown.name}, ${shown.role}` : shown.name}</figcaption>
+    {random && <script type="application/json" set:html={poolJson} />}
+  </figure>
+)}
+
+<script>
+  import { initRandomTestimonial } from '../scripts/random-testimonial';
+  document.querySelectorAll<HTMLElement>('[data-random-testimonial]').forEach((el) => initRandomTestimonial(el));
+</script>
 
 <style>
   .testimonial {
