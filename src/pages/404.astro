@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+---
+<BaseLayout seo={{ title: 'Page not found' }}>
+  <Hero line1="Page not found" />
+  <section class="section">
+    <div class="container">
+      <p class="lead">Sorry, that page doesn't exist or has moved.</p>
+      <p><a href="/">Go to the home page</a></p>
+    </div>
+  </section>
+</BaseLayout>

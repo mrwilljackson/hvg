@@ -1,0 +1,47 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { distPath, hrefs, page } from './helpers';
+
+const main = (route: string) => page(route).match(/<main[\s\S]*<\/main>/)?.[0] ?? '';
+
+describe('placeholder pages', () => {
+  const cases: [string, string][] = [
+    ['/story', 'My story'],
+    ['/faq', 'Frequently asked questions'],
+    ['/consulting', 'Consulting'],
+    ['/facilitation', 'Facilitation'],
+    ['/privacy', 'Privacy policy'],
+    ['/terms', 'Terms of use'],
+  ];
+  for (const [route, heading] of cases) {
+    it(`${route} shows its heading and "Content TBA"`, () => {
+      const m = main(route);
+      expect(m).toContain(heading);
+      expect(m).toContain('Content TBA');
+    });
+  }
+
+  it('consulting and facilitation preselect their own booking option', () => {
+    expect(hrefs(main('/consulting'))).toContain('/book-a-call?type=consulting');
+    expect(hrefs(main('/facilitation'))).toContain('/book-a-call?type=facilitation');
+  });
+});
+
+describe('reviews page', () => {
+  const m = main('/reviews');
+  it('lists the quotes ticked for the reviews page', () => {
+    expect(m).toContain('It feels like my thoughts become more ordered');
+    expect(m).toContain('I did not expect coaching conversations');
+  });
+  it('does not list quotes that are not ticked for reviews', () => {
+    expect(m).not.toContain('I was really surprised by how much clarity');
+    expect(m).not.toContain('From the first meeting');
+  });
+});
+
+describe('404 page', () => {
+  it('exists and links home', () => {
+    const html = readFileSync(distPath('404.html'), 'utf8');
+    expect(html.match(/<main[\s\S]*<\/main>/)?.[0]).toContain('href="/"');
+  });
+});

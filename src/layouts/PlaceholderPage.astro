@@ -1,0 +1,30 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Placeholder from '../components/Placeholder.astro';
+import TestimonialPanel from '../components/TestimonialPanel.astro';
+import { getPage, getTestimonials } from '../lib/content';
+import { testimonialPools } from '../lib/testimonials';
+import type { NavKey } from '../lib/nav';
+
+type PlaceholderKey = 'story' | 'faq' | 'consulting' | 'facilitation' | 'privacy' | 'terms';
+interface Props {
+  page: PlaceholderKey;
+  current?: NavKey;
+}
+const { page: key, current } = Astro.props;
+const data = await getPage(key);
+const button = 'button' in data ? data.button : undefined;
+const pools = data.showTestimonial ? testimonialPools(await getTestimonials()) : undefined;
+---
+<BaseLayout seo={data.seo} fabric={data.fabric} current={current}>
+  <Hero line1={data.heroHeading} />
+  <Placeholder body={data.body} button={button} />
+  {pools && pools.other.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="grid"><div class="center-10"><TestimonialPanel pool={pools.other} /></div></div>
+      </div>
+    </section>
+  )}
+</BaseLayout>
