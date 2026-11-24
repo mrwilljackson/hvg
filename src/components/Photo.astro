@@ -6,8 +6,10 @@ interface Props {
   photo: { image: string; alt: string; focus?: string | null };
   source: string;
   sizes?: string;
+  /** Load immediately (photos visible when the page opens) */
+  eager?: boolean;
 }
-const { photo, source, sizes = '(min-width: 1000px) 380px, 100vw' } = Astro.props;
+const { photo, source, sizes = '(min-width: 1000px) 380px, 100vw', eager = false } = Astro.props;
 const img = resolveImage(photo.image, source);
 ---
 <figure class="photo">
@@ -17,6 +19,8 @@ const img = resolveImage(photo.image, source);
     widths={[400, 760, 1140]}
     sizes={sizes}
     style={`object-position: ${photo.focus || 'center'}`}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
   />
 </figure>
 

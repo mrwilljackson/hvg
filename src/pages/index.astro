@@ -1,8 +1,108 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getPage } from '../lib/content';
+import Hero from '../components/Hero.astro';
+import PhotoText from '../components/PhotoText.astro';
+import Card from '../components/Card.astro';
+import TestimonialPanel from '../components/TestimonialPanel.astro';
+import { getPage, getTestimonials, pageSource } from '../lib/content';
+import { testimonialPools } from '../lib/testimonials';
+
 const home = await getPage('home');
+const pools = testimonialPools(await getTestimonials());
+const source = pageSource('home');
 ---
 <BaseLayout seo={home.seo} fabric={home.fabric}>
-  <div class="container"><h1>{home.heroLine1}</h1></div>
+  <Hero line1={home.heroLine1} line2={home.heroLine2} />
+
+  <section class="section home-intro">
+    <div class="container">
+      <PhotoText
+        photo={home.intro.photo}
+        source={source}
+        lead={home.intro.lead}
+        body={home.intro.body}
+        button={home.intro.button}
+        eager
+      />
+    </div>
+  </section>
+
+  {home.showTestimonial && pools.home.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <hr class="rule" />
+        <div class="grid home-quote">
+          <div class="center-10"><TestimonialPanel pool={pools.home} /></div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="container">
+      <hr class="rule" />
+      {home.benefits.heading && <h2 class="benefits__heading">{home.benefits.heading}</h2>}
+      <ul class="benefits__lines">
+        {home.benefits.lines.map((line, i) => <li class={`benefits__line benefits__line--${i % 3}`}>{line}</li>)}
+      </ul>
+      <hr class="rule" />
+      <div class="grid cards">
+        {home.cards.map((card) => (
+          <div class="col-md-6"><Card {...card} variant="orange" /></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <hr class="rule" />
+      <div class="home-experience">
+        <PhotoText
+          photo={home.experience.photo}
+          source={source}
+          side="right"
+          heading={home.experience.heading}
+          lead={home.experience.lead}
+          body={home.experience.body}
+          button={home.experience.button}
+          panel
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <hr class="rule" />
+      <div class="grid cards">
+        {home.services.map((card) => (
+          <div class="col-md-6"><Card {...card} variant="orange" large /></div>
+        ))}
+      </div>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .home-intro { padding-top: 0; }
+  .home-quote, .cards, .home-experience { margin-top: var(--section-gap); }
+  .benefits__heading {
+    text-align: center;
+    margin-top: var(--section-gap);
+    font-weight: 500;
+    font-size: clamp(1.5rem, 3.5vw, 2rem);
+  }
+  .benefits__lines {
+    list-style: none;
+    margin: var(--space-3) 0 var(--section-gap);
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+    text-align: center;
+    color: var(--teal);
+  }
+  .benefits__line--0 { font-size: 1rem; }
+  .benefits__line--1 { font-size: clamp(1.375rem, 3vw, 1.75rem); font-weight: 500; }
+  .benefits__line--2 { font-size: clamp(1.125rem, 2.4vw, 1.375rem); font-weight: 500; }
+</style>

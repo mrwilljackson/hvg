@@ -8,3 +8,10 @@ export const page = (route: string) => {
   return readFileSync(file, 'utf8');
 };
 export const exists = (...p: string[]) => existsSync(distPath(...p));
+
+/** Parse the random-testimonial pool embedded on a page (empty if none). */
+export const embeddedPool = (html: string): { quote: string }[] => {
+  const m = html.match(/data-random-testimonial[\s\S]*?<script type="application\/json"[^>]*>([\s\S]*?)<\/script>/);
+  return m ? JSON.parse(m[1]) : [];
+};
+export const hrefs = (html: string) => [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
