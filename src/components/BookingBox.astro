@@ -61,9 +61,11 @@ const ICONS: Record<BookingOption, ImageMetadata> = {
 
 <style>
   .booking {
+    /* Box spans the page width; side padding keeps the form inset on desktop */
+    --booking-pad: var(--space-6);
     border: 2px solid var(--teal);
     border-radius: var(--radius);
-    padding: var(--space-6) var(--space-6) 0;
+    padding: var(--space-6) var(--booking-pad) 0;
     background: var(--bg);
     overflow: hidden;
     scroll-margin-top: calc(var(--header-h) + var(--space-2));
@@ -115,7 +117,7 @@ const ICONS: Record<BookingOption, ImageMetadata> = {
     background: var(--card-bg);
     text-align: center;
   }
-  .booking__band { margin: var(--space-4) calc(-1 * var(--space-6)) 0; }
+  .booking__band { margin: var(--space-4) calc(-1 * var(--booking-pad)) 0; }
 
   /* Stand-in Calendly calendar (local/preview only). Built by a script, so :global. */
   .booking__embed :global(.cal-mock) {
@@ -183,12 +185,15 @@ const ICONS: Record<BookingOption, ImageMetadata> = {
     .booking__embed :global(.cal-mock__details) { border-bottom: 0; border-right: 1px solid #e3e3e8; }
     .booking__embed :global(.cal-mock__times) { border-top: 0; min-width: 200px; max-height: 420px; overflow-y: auto; }
   }
+  @media (min-width: 1000px) {
+    /* One grid column + gutter, plus the usual padding (130px at full width) */
+    .booking { --booking-pad: calc((var(--container) - 11 * var(--gutter)) / 12 + var(--gutter) + var(--space-6)); }
+  }
   @media (max-width: 767px) {
-    .booking { padding: var(--space-3) var(--space-2) 0; }
+    .booking { --booking-pad: var(--space-2); padding: var(--space-3) var(--booking-pad) 0; }
     .booking__options { grid-template-columns: 1fr; gap: var(--space-2); }
     .option { min-height: 0; grid-template-columns: auto 1fr; justify-items: start; text-align: left; column-gap: var(--space-2); }
     .option__icon { grid-row: span 2; width: 40px; height: 40px; }
     .option__label { font-size: 1.125rem; }
-    .booking__band { margin-inline: calc(-1 * var(--space-2)); }
   }
 </style>
