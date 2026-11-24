@@ -25,3 +25,33 @@ describe('Story page body', () => {
     expect(renderRichText(story.body.node)).toMatch(/<p>\S/);
   });
 });
+
+import { imageSources } from '../../src/lib/rich-text';
+
+describe('inline images in rich text', () => {
+  const src = 'Before\n\n![Hannah in Dakar](/src/assets/content/pages/story/dakar.jpg)\n\nAfter';
+
+  it('finds the images in the text', () => {
+    expect(imageSources(Markdoc.parse(src))).toEqual(['/src/assets/content/pages/story/dakar.jpg']);
+  });
+
+  it('renders each image with its optimised version and description', () => {
+    const html = renderRichText(Markdoc.parse(src), {
+      '/src/assets/content/pages/story/dakar.jpg': {
+        src: '/_astro/dakar.abc.webp',
+        srcset: '/_astro/dakar.640.webp 640w, /_astro/dakar.1280.webp 1280w',
+        width: 1280,
+        height: 853,
+      },
+    });
+    expect(html).toContain('src="/_astro/dakar.abc.webp"');
+    expect(html).toContain('srcset="/_astro/dakar.640.webp 640w, /_astro/dakar.1280.webp 1280w"');
+    expect(html).toContain('alt="Hannah in Dakar"');
+    expect(html).toContain('loading="lazy"');
+    expect(html).not.toContain('/src/assets/');
+  });
+
+  it('refuses to output an image that has no optimised version, naming the file', () => {
+    expect(() => renderRichText(Markdoc.parse(src), {})).toThrow(/dakar\.jpg/);
+  });
+});

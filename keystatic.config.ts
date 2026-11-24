@@ -87,8 +87,11 @@ const showTestimonial = (defaultValue: boolean) =>
 const page = <S extends Record<string, any>>(label: string, slug: string, schema: S) =>
   singleton({ label, path: `src/content/pages/${slug}`, format: { data: 'yaml' }, schema });
 
-/** Body copy with a formatting toolbar (headings, bold, italic, lists, links, quotes). */
-const richText = (label: string) =>
+/**
+ * Body copy with a formatting toolbar (headings, bold, italic, lists, links,
+ * quotes, dividers) and inline photos, stored in that page's photo folder.
+ */
+const richText = (label: string, folder: string) =>
   fields.markdoc.inline({
     label,
     options: {
@@ -104,7 +107,16 @@ const richText = (label: string) =>
       code: false,
       codeBlock: false,
       table: false,
-      image: false,
+      image: {
+        ...photoDir(folder),
+        schema: {
+          alt: fields.text({
+            label: 'Description of the photo',
+            description: 'Describe the photo for people who cannot see it.',
+            validation: { isRequired: true },
+          }),
+        },
+      },
     },
   });
 
@@ -268,7 +280,7 @@ export default config({
       ),
     }),
 
-    story: placeholderPage('Story', 'story', { body: richText('Text') }),
+    story: placeholderPage('Story', 'story', { body: richText('Text', 'story') }),
     faq: placeholderPage('FAQ', 'faq', { body: placeholderBody() }),
     consulting: placeholderPage('Consulting', 'consulting', { withButton: true, body: placeholderBody() }),
     facilitation: placeholderPage('Facilitation', 'facilitation', { withButton: true, body: placeholderBody() }),

@@ -3,9 +3,10 @@ import BaseLayout from './BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Placeholder from '../components/Placeholder.astro';
 import TestimonialPanel from '../components/TestimonialPanel.astro';
-import { getPage, getTestimonials } from '../lib/content';
+import { getPage, getTestimonials, pageSource } from '../lib/content';
 import { testimonialPools } from '../lib/testimonials';
 import { renderRichText } from '../lib/rich-text';
+import { richTextImages } from '../lib/rich-text-images';
 import type { NavKey } from '../lib/nav';
 
 type PlaceholderKey = 'story' | 'faq' | 'consulting' | 'facilitation' | 'privacy' | 'terms';
@@ -17,7 +18,8 @@ const { page: key, current } = Astro.props;
 const data = await getPage(key);
 const button = 'button' in data ? data.button : undefined;
 const body = typeof data.body === 'string' ? data.body : undefined;
-const html = typeof data.body === 'object' && data.body ? renderRichText(data.body.node) : undefined;
+const rich = typeof data.body === 'object' && data.body ? data.body.node : undefined;
+const html = rich ? renderRichText(rich, await richTextImages(rich, pageSource(key))) : undefined;
 const pools = data.showTestimonial ? testimonialPools(await getTestimonials()) : undefined;
 ---
 <BaseLayout seo={data.seo} fabric={data.fabric} current={current}>

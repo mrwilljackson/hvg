@@ -38,5 +38,15 @@ const { body, html, button } = Astro.props;
     font-weight: 300;
     font-size: 1.25rem;
   }
+  /* Full text width, but tall (portrait) photos are capped so they fit on screen */
+  .rich-text :global(img) {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 80vh;
+    margin: var(--space-4) auto;
+    border-radius: var(--radius);
+  }
   .rich-text :global(hr) { border: 0; border-top: 1px solid var(--divider); margin: var(--space-6) 0; }
 </style>
