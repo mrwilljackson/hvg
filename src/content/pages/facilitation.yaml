@@ -45,6 +45,9 @@ body: >
   from the day carries into the weeks that follow.
 
 
+  {% quote testimonial="roseline-safe-space" /%}
+
+
   ### Why humanitarian experience makes a difference
 
 
@@ -118,4 +121,4 @@ body: >
   {% bookCall
      text="Interested to journey together? Let’s have a conversation."
      buttonLabel="book a call here"
-     booking="none" /%}
+     booking="facilitation" /%}
