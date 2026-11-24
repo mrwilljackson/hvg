@@ -78,3 +78,46 @@ describe('book a call', () => {
     expect(document.activeElement).toBe(root.querySelector('[data-option="discovery"]'));
   });
 });
+
+import { createCalendlyEmbed } from '../../src/scripts/book-a-call';
+
+function deferred() {
+  let resolve!: () => void;
+  let reject!: (e: Error) => void;
+  const promise = new Promise<void>((res, rej) => { resolve = res; reject = rej; });
+  return { promise, resolve, reject };
+}
+const flush = () => new Promise((r) => setTimeout(r, 0));
+
+describe('Calendly embed', () => {
+  it('only shows the most recently chosen calendar when cards change while loading', async () => {
+    const load = deferred();
+    const init = vi.fn();
+    (window as any).Calendly = { initInlineWidget: init };
+    const embed = createCalendlyEmbed(() => load.promise);
+    const box = document.createElement('div');
+    embed('https://calendly.com/x/coaching', box);
+    embed('https://calendly.com/x/discovery', box);
+    load.resolve();
+    await flush();
+    expect(init).toHaveBeenCalledTimes(1);
+    expect(init).toHaveBeenCalledWith({ url: 'https://calendly.com/x/discovery', parentElement: box });
+  });
+
+  it('shows a link to Calendly when the widget is unavailable after loading', async () => {
+    delete (window as any).Calendly;
+    const embed = createCalendlyEmbed(() => Promise.resolve());
+    const box = document.createElement('div');
+    embed('https://calendly.com/x/coaching', box);
+    await flush();
+    expect(box.querySelector('a')?.getAttribute('href')).toBe('https://calendly.com/x/coaching');
+  });
+
+  it('shows a link to Calendly when the script fails to load', async () => {
+    const embed = createCalendlyEmbed(() => Promise.reject(new Error('blocked')));
+    const box = document.createElement('div');
+    embed('https://calendly.com/x/coaching', box);
+    await flush();
+    expect(box.querySelector('a')?.getAttribute('href')).toBe('https://calendly.com/x/coaching');
+  });
+});

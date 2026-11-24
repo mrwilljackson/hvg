@@ -48,11 +48,8 @@ declare global {
   }
 }
 
-let calendlyScript: Promise<void> | undefined;
-
-/** Load Calendly's widget script once, then render an inline calendar. */
-export const calendlyEmbed: Embed = (url, container) => {
-  calendlyScript ??= new Promise((resolve, reject) => {
+const loadCalendlyScript = (): Promise<void> =>
+  new Promise((resolve, reject) => {
     const script = document.createElement('script');
     script.src = 'https://assets.calendly.com/assets/external/widget.js';
     script.async = true;
@@ -60,9 +57,38 @@ export const calendlyEmbed: Embed = (url, container) => {
     script.onerror = () => reject(new Error('Calendly failed to load'));
     document.head.append(script);
   });
-  calendlyScript
-    .then(() => window.Calendly?.initInlineWidget({ url, parentElement: container }))
-    .catch(() => {
-      container.innerHTML = `<p>The booking calendar didn't load. <a href="${encodeURI(url)}">Open it on Calendly</a>.</p>`;
-    });
-};
+
+/** A link to open the calendar on Calendly, for when the widget can't be shown. */
+function showCalendlyLink(url: string, container: HTMLElement): void {
+  const p = document.createElement('p');
+  const a = document.createElement('a');
+  a.href = url;
+  a.textContent = 'Open it on Calendly';
+  p.append("The booking calendar didn't load. ", a, '.');
+  container.replaceChildren(p);
+}
+
+/**
+ * Loads Calendly's widget script once, then renders an inline calendar.
+ * If the visitor picks another card while the script is loading, only the
+ * latest choice is rendered.
+ */
+export function createCalendlyEmbed(load: () => Promise<void> = loadCalendlyScript): Embed {
+  let script: Promise<void> | undefined;
+  let latest = 0;
+  return (url, container) => {
+    const request = ++latest;
+    script ??= load();
+    script
+      .then(() => {
+        if (request !== latest) return;
+        if (!window.Calendly) throw new Error('Calendly unavailable');
+        window.Calendly.initInlineWidget({ url, parentElement: container });
+      })
+      .catch(() => {
+        if (request === latest) showCalendlyLink(url, container);
+      });
+  };
+}
+
+export const calendlyEmbed: Embed = createCalendlyEmbed();

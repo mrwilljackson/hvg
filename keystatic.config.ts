@@ -306,7 +306,12 @@ export default config({
       columns: ['date'],
       schema: {
         title: fields.slug({ name: { label: 'Title', validation: { isRequired: true } } }),
-        date: fields.date({ label: 'Date', defaultValue: { kind: 'today' }, validation: { isRequired: true } }),
+        date: fields.date({
+          label: 'Date',
+          description: 'Posts dated in the future appear the next time the site is rebuilt, not automatically on that date.',
+          defaultValue: { kind: 'today' },
+          validation: { isRequired: true },
+        }),
         summary: fields.text({ label: 'Summary (shown on the blog page)', multiline: true }),
         cover: fields.object(
           {

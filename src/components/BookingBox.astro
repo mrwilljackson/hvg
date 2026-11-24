@@ -4,7 +4,7 @@ import type { BookingOption } from '../lib/booking';
 interface Props {
   heading?: string | null;
   optionsHeading?: string | null;
-  options: { option: BookingOption; label: string; sublabel?: string | null }[];
+  options: readonly { option: BookingOption; label: string; sublabel?: string | null }[];
   calendly: Partial<Record<BookingOption, string | null>>;
   fallback?: string | null;
   contactEmail?: string | null;
