@@ -50,5 +50,13 @@ const { photo, source, side = 'left', heading, lead, body, button, panel = false
       z-index: 1;
       margin-top: calc(-1 * var(--hero-overlap));
     }
+    /* Hero intro: copy is 5 columns with an empty column between it and the photo */
+    .photo-text--overlap .photo-text__photo,
+    .photo-text--overlap .photo-text__text { grid-row: 1; }
+    .photo-text--overlap .photo-text__text { padding-inline: 0; }
+    .photo-text--overlap.photo-text--left .photo-text__photo { grid-column: 1 / span 5; }
+    .photo-text--overlap.photo-text--left .photo-text__text { grid-column: 7 / span 5; }
+    .photo-text--overlap.photo-text--right .photo-text__text { grid-column: 2 / span 5; }
+    .photo-text--overlap.photo-text--right .photo-text__photo { grid-column: 8 / span 5; }
   }
 </style>
