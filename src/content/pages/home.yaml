@@ -11,7 +11,7 @@ intro:
   photo:
     image: /src/assets/content/pages/home/intro/photo/image.jpg
     alt: Hannah smiling at her desk, writing in a notebook
-    focus: top
+    focus: center
   lead: >-
     I'm Hannah, I work with humanitarian leaders to help them navigate through
     professional and personal change so that they can (re)find their balance and
