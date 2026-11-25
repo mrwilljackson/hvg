@@ -1,16 +1,17 @@
 seo:
-  title: Frequently asked questions
+  title: Questions fréquentes
   description: >
-    Perhaps you've never experienced coaching from a humanitarian senior
-    executive before or have some initial questions? Here's a few of the most
-    frequently asked questions and answers. Please reach out to me if you have
-    something you'd like to ask!
+    Vous n'avez peut-être jamais été accompagné·e par une ancienne cadre
+    dirigeante de l'humanitaire, ou vous avez quelques premières questions ?
+    Voici quelques-unes des questions les plus fréquentes et leurs réponses.
+    N'hésitez pas à me contacter si vous souhaitez me demander quelque chose !
 showTestimonial: true
-heroHeading: 'Frequently asked:'
+heroHeading: 'Questions fréquentes :'
 intro: >
-  Perhaps you've never experienced coaching before or have some initial
-  questions? Here's a few of the most frequently asked questions and answers.
-  Please reach out to me if you have something you'd like to ask!
+  Vous n'avez peut-être jamais fait de coaching, ou vous avez quelques
+  premières questions ? Voici quelques-unes des questions les plus fréquentes
+  et leurs réponses. N'hésitez pas à me contacter si vous souhaitez me demander
+  quelque chose !
 questions:
   - what-are-the-benefits-of-leadership-coaching-for-ngo-managers
   - how-much-does-executive-coaching-cost-and-is-it-worth-the-investment

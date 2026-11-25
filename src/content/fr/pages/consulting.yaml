@@ -1,28 +1,29 @@
 seo:
-  title: Consulting
+  title: Conseil
 showTestimonial: false
-heroHeading: Consulting
+heroHeading: Conseil
 body: >
-  ## Purpose-driven consulting and facilitation
+  ## Un conseil et une facilitation porteurs de sens
 
 
-  ### A strategic review? A change management process? Your next strategic
-  roundtable?
+  ### Une revue stratégique ? Une conduite du changement ? Votre prochaine
+  table ronde stratégique ?
 
 
-  As a humanitarian and development leader with 20 years’ experience working
-  with multi-cultural teams across countries from Bolivia to Senegal, and a deep
-  expertise in West and Central Africa, I bring proven operational know-how and
-  senior management expertise to drive strategic impact in your organisation.
+  Leader dans l'humanitaire et le développement, avec 20 ans d'expérience
+  auprès d'équipes multiculturelles dans des pays allant de la Bolivie au
+  Sénégal, et une connaissance approfondie de l'Afrique de l'Ouest et du
+  Centre, j'apporte un savoir-faire opérationnel éprouvé et une expertise de
+  direction pour renforcer l'impact stratégique de votre organisation.
 
 
-  As an independent consultant and facilitator I translate your institutional
-  needs into an actionable roadmap.
+  En tant que consultante et facilitatrice indépendante, je traduis les besoins
+  de votre institution en une feuille de route concrète.
 
-  I'm based in Senegal and I work with clients globally.
+  Je suis basée au Sénégal et je travaille avec des clients du monde entier.
 
 
   {% bookCall
-     text="Interested to journey together? Let’s have a conversation."
-     buttonLabel="book a call here"
+     text="Envie de faire route ensemble ? Parlons-en."
+     buttonLabel="prendre rendez-vous"
      booking="consulting" /%}

@@ -1,21 +1,21 @@
 seo:
-  title: Book a call
-  description: "Book a discovery call, coaching, facilitation or consulting with Hannah Gibbin."
+  title: Prendre rendez-vous
+  description: "Prenez rendez-vous avec Hannah Gibbin pour un appel découverte, du coaching, de la facilitation ou du conseil."
 fabric: fabric-06
 showTestimonial: true
-heroHeading: 'Book your call:'
-boxHeading: 'Use this form to get in touch with Hannah:'
-optionsHeading: "I'm interested in booking:"
+heroHeading: 'Prenez rendez-vous :'
+boxHeading: 'Utilisez ce formulaire pour contacter Hannah :'
+optionsHeading: "Je souhaite réserver :"
 options:
   - option: coaching
     label: Coaching
     sublabel: ''
   - option: discovery
-    label: Discovery call
-    sublabel: work out what I need
+    label: Appel découverte
+    sublabel: définir ce dont j'ai besoin
   - option: facilitation
     label: Facilitation
     sublabel: ''
   - option: consulting
-    label: Consulting
+    label: Conseil
     sublabel: ''

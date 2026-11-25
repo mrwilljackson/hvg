@@ -1,46 +1,46 @@
 seo:
-  title: Leadership coaching
-  description: "Tailored coaching for sustainable leadership: partnerships, a 90-day transition programme and one-off breakthrough sessions for humanitarian leaders."
+  title: Coaching en leadership
+  description: "Un coaching sur mesure pour un leadership durable : partenariats, programme de transition de 90 jours et séances ponctuelles pour les leaders humanitaires."
 fabric: fabric-04
 showTestimonial: true
-heroHeading: Tailored Coaching for Sustainable Leadership
+heroHeading: Un coaching sur mesure pour un leadership durable
 intro:
   photo:
     image: /src/assets/content/fr/pages/coaching/intro/photo/image.jpg
-    alt: "Hannah seated in an armchair, smiling and gesturing as she talks"
+    alt: "Hannah assise dans un fauteuil, souriante, qui parle en faisant des gestes"
     focus: top
-  lead: "Every session starts with a safe space \u2014 room to explore what's on your mind, or what's holding you back, without judgment."
-  body: "From there, I listen closely, lead you through creative experimentation, and help you find your own way forward. Sessions are a rare chance to step back, think clearly, and get honest about what you should do next."
+  lead: "Chaque séance commence par un espace sûr — un lieu pour explorer ce qui vous préoccupe, ou ce qui vous retient, sans jugement."
+  body: "À partir de là, je vous écoute attentivement, je vous guide dans une démarche d'expérimentation créative et je vous aide à trouver votre propre voie. Les séances sont une occasion rare de prendre du recul, de penser clairement et d'être honnête sur ce que vous devriez faire ensuite."
 packages:
-  - heading: "Leadership coaching partnership"
-    subheading: "6 or 12 months"
-    lead: "You want to make a lasting change in how you lead and work."
-    body: "Regular one-to-one coaching to help you navigate complex challenges, make the most of your skills, and find a more sustainable approach to leadership."
-    price: "Starts from 1,800 euros for 12, 60 minute sessions and the availability of support via whatsapp between sessions."
+  - heading: "Partenariat de coaching en leadership"
+    subheading: "6 ou 12 mois"
+    lead: "Vous voulez changer durablement votre manière de diriger et de travailler."
+    body: "Un coaching individuel régulier pour vous aider à relever des défis complexes, tirer le meilleur de vos compétences et trouver une approche du leadership plus durable."
+    price: "À partir de 1 800 euros pour 12 séances de 60 minutes, avec un soutien possible par WhatsApp entre les séances."
     button:
-      label: "book a call here"
+      label: "prendre rendez-vous"
       booking: coaching
-  - heading: "90-day leadership transition programme"
-    subheading: "3 months"
-    lead: "You're facing a significant personal or professional change."
-    body: "Focused coaching to help you manage uncertainty, build confidence and create a proactive, practical plan to navigate that change."
-    price: "Starts from 950 euros for 6, 60 minute sessions and the availability of support via whatsapp between sessions."
+  - heading: "Programme de transition en leadership de 90 jours"
+    subheading: "3 mois"
+    lead: "Vous faites face à un changement personnel ou professionnel important."
+    body: "Un coaching ciblé pour vous aider à gérer l'incertitude, renforcer votre confiance et bâtir un plan concret et proactif pour traverser ce changement."
+    price: "À partir de 950 euros pour 6 séances de 60 minutes, avec un soutien possible par WhatsApp entre les séances."
     button:
-      label: "book a call here"
+      label: "prendre rendez-vous"
       booking: coaching
-  - heading: "One-off leadership breakthrough session"
-    subheading: "One session"
-    lead: "You have an immediate leadership challenge you need to work through."
-    body: "A focused session to explore the issue, consider your options and identify practical next steps."
-    price: "Starts from 180 euros for a one-off, 60 minute session."
+  - heading: "Séance ponctuelle de déblocage en leadership"
+    subheading: "Une séance"
+    lead: "Vous avez un défi de leadership immédiat à résoudre."
+    body: "Une séance ciblée pour explorer la question, envisager vos options et définir des prochaines étapes concrètes."
+    price: "À partir de 180 euros pour une séance unique de 60 minutes."
     button:
-      label: "book a call here"
+      label: "prendre rendez-vous"
       booking: coaching
-  - heading: "Not sure which path is right for you?"
-    subheading: "book a call now!"
-    lead: "Let's have a discovery call so we can figure this out together."
-    body: "We will discuss your challenges and tailor the right coaching package specifically for your needs and personal circumstances.\n\nIf you're interested in coaching but unsure how to fund it, we can discuss the options. I'm happy to provide information about the coaching programme and fees to help you"
+  - heading: "Vous ne savez pas quelle formule vous convient ?"
+    subheading: "prenez rendez-vous !"
+    lead: "Faisons un appel découverte pour y voir clair ensemble."
+    body: "Nous parlerons de vos défis et adapterons la formule de coaching à vos besoins et à votre situation personnelle.\n\nSi le coaching vous intéresse mais que vous ne savez pas comment le financer, nous pouvons en discuter. Je vous fournirai volontiers des informations sur le programme de coaching et ses tarifs pour vous aider"
     price: ""
     button:
-      label: "book a call here"
+      label: "prendre rendez-vous"
       booking: discovery

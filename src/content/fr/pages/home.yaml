@@ -1,87 +1,92 @@
 seo:
-  title: Coach and mentor for humanitarian leaders
+  title: Coach et mentor pour les leaders humanitaires
   description: >-
-    I work with humanitarian leaders to help them navigate through professional
-    and personal change so that they can (re)find their balance and thrive.
+    J'accompagne les leaders humanitaires à traverser les changements
+    professionnels et personnels, pour qu'ils puissent (re)trouver leur
+    équilibre et s'épanouir.
 fabric: fabric-01
 showTestimonial: true
-heroLine1: Your work matters…
-heroLine2: So do you.
+heroLine1: Votre travail compte…
+heroLine2: Vous aussi.
 intro:
   photo:
     image: /src/assets/content/fr/pages/home/intro/photo/image.jpg
-    alt: Hannah smiling at her desk, writing in a notebook
+    alt: Hannah souriante à son bureau, en train d'écrire dans un carnet
     focus: center
   lead: >-
-    I'm Hannah, I work with humanitarian leaders to help them navigate through
-    professional and personal change so that they can (re)find their balance and
-    thrive.
+    Je suis Hannah. J'accompagne les leaders humanitaires à traverser les
+    changements professionnels et personnels, pour qu'ils puissent (re)trouver
+    leur équilibre et s'épanouir.
   body: >-
-    I'm a certified coach and mentor, with 20 years' experience as a
-    humanitarian and development leader across countries from Bolivia to
-    Senegal.
+    Je suis coach et mentor certifiée, avec 20 ans d'expérience comme leader
+    dans l'humanitaire et le développement, dans des pays allant de la Bolivie
+    au Sénégal.
   button:
-    label: book a call here
+    label: prendre rendez-vous
     booking: none
 benefits:
-  heading: 'Benefit from my experiences:'
+  heading: 'Profitez de mon expérience :'
   lines:
     - >-
-      Navigating the field: from frontline emergency response to certified
-      coaching
-    - The reality of leading in the aid sector
-    - Bringing field experience to your leadership journey
+      Du terrain au coaching : de la réponse d'urgence en première ligne au
+      coaching certifié
+    - La réalité du leadership dans le secteur humanitaire
+    - Mettre l'expérience du terrain au service de votre parcours de leader
 cards:
-  - heading: How do I choose the right coach for me?
+  - heading: Comment choisir le coach qui me convient ?
     body: >-
-      Successful leadership development relies heavily on trust, psychological
-      safety, and chemistry. When choosing a coach, look for someone who
-      understands the realities of your field - the pressures of crisis …
+      Un accompagnement en leadership réussi repose avant tout sur la
+      confiance, la sécurité psychologique et l'entente. Pour choisir votre
+      coach, cherchez quelqu'un qui comprend les réalités de votre secteur : la
+      pression des crises …
     button:
-      label: read more …
-      href: /faq
+      label: lire la suite …
+      href: /fr/faq
       booking: none
-  - heading: Benefits of leadership coaching.
+  - heading: Les bienfaits du coaching en leadership.
     body: >-
-      Sometimes we just can't find our way forward alone when navigating the
-      unique pressures of the aid sector. While talking to peers or friends
-      helps, professional leadership coaching for NGO managers provides …
+      Face aux pressions propres au secteur humanitaire, il arrive qu'on ne
+      trouve pas seul le chemin à suivre. Parler à des collègues ou à des amis
+      aide, mais un coaching professionnel en leadership pour les managers
+      d'ONG offre …
     button:
-      label: read more …
-      href: /faq
+      label: lire la suite …
+      href: /fr/faq
       booking: none
 experience:
   photo:
     image: /src/assets/content/fr/pages/home/experience/photo/image.jpg
-    alt: Hannah standing in front of a green hedge
+    alt: Hannah debout devant une haie verte
     focus: top
-  heading: Bringing field experience to your leadership journey
+  heading: Mettre l'expérience du terrain au service de votre parcours de leader
   lead: >-
-    Today, I combine my 20-years of real-world field experience with proven,
-    certified coaching frameworks.
+    Aujourd'hui, j'associe mes 20 ans d'expérience concrète du terrain à des
+    méthodes de coaching certifiées et éprouvées.
   body: >-
-    As an EMCC Senior Practitioner Coach and Mentor, I don't offer generic
-    professional advice. I offer a deeply empathetic, judgement-free space…
+    En tant que coach et mentor certifiée EMCC Senior Practitioner, je ne donne
+    pas de conseils professionnels génériques. Je vous offre un espace
+    profondément bienveillant, sans jugement…
   button:
-    label: book a call here
+    label: prendre rendez-vous
     booking: none
 services:
-  - heading: Consulting
+  - heading: Conseil
     body: >-
-      What if a crisis is not a catastrophe, but the best opportunity for
-      transformation? A crisis creates something that is otherwise difficult to
-      manufacture: urgency. However, during a crisis, few resources are
-      available to implement …
+      Et si une crise n'était pas une catastrophe, mais la meilleure occasion
+      de se transformer ? Une crise crée ce qu'il est autrement difficile de
+      provoquer : l'urgence. Pourtant, en pleine crise, peu de ressources sont
+      disponibles pour mettre en œuvre …
     button:
-      label: read more …
-      href: /consulting
+      label: lire la suite …
+      href: /fr/conseil
       booking: none
   - heading: Facilitation
     body: >-
-      In any collaborative setting, like a business meeting, workshop, or team
-      discussion, effective Facilitation is key to achieving successful
-      outcomes. Facilitation is the art of guiding groups towards their goals …
+      Dans tout cadre collaboratif, qu'il s'agisse d'une réunion, d'un atelier
+      ou d'une discussion d'équipe, une bonne facilitation est la clé de
+      résultats réussis. La facilitation est l'art de guider les groupes vers
+      leurs objectifs …
     button:
-      label: read more …
-      href: /facilitation
+      label: lire la suite …
+      href: /fr/facilitation
       booking: none

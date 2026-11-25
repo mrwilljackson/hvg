@@ -1,69 +1,73 @@
 seo:
-  title: My story
+  title: Mon parcours
   description: >+
-    Hannah explains how she has navigated the field: from frontline emergency
-    response to certified coaching. Experience in the reality of leading in the
-    aid sector and bringing field experience to your leadership journey.
+    Hannah raconte son parcours sur le terrain : de la réponse d'urgence en
+    première ligne au coaching certifié. Une expérience concrète du leadership
+    dans le secteur humanitaire, mise au service de votre parcours de leader.
 
 
 showTestimonial: false
-heroHeading: My story
+heroHeading: Mon parcours
 body: >
-  ## **Navigating the field:**
+  ## **Du terrain au coaching :**
 
 
-  ### **From frontline emergency response to certified coaching**
+  ### **De la réponse d'urgence en première ligne au coaching certifié**
 
 
-  From Bolivia to Ecuador, Spain to the UK, Democratic Republic of Congo to
-  Sierra Leone, Cameroon to Senegal — I've built my career, and my life, across
-  countries and cultures very different from one another and, often, from my
-  own.
+  De la Bolivie à l'Équateur, de l'Espagne au Royaume-Uni, de la République
+  démocratique du Congo à la Sierra Leone, du Cameroun au Sénégal — j'ai bâti ma
+  carrière, et ma vie, dans des pays et des cultures très différents les uns des
+  autres et, souvent, de la mienne.
 
 
-  ![Map of where Hannah has worked: Bolivia to Ecuador, Spain to the United
-  Kingdom, DR Congo to Sierra Leone, and Cameroon to
-  Senegal](/src/assets/content/fr/pages/story/work-map.svg)
+  ![Carte des pays où Hannah a travaillé : de la Bolivie à l'Équateur, de
+  l'Espagne au Royaume-Uni, de la RD Congo à la Sierra Leone, et du Cameroun au
+  Sénégal](/src/assets/content/fr/pages/story/work-map.svg)
 
 
-  Twenty years of leadership in the humanitarian and development sector taught
-  me to make high-stakes decisions with incomplete information, to earn trust
-  quickly across cultural lines, and to keep moving forward even when there is
-  no single solution. But it also taught me how easy it is to lose yourself in
-  the mission.
+  Vingt ans de leadership dans l'humanitaire et le développement m'ont appris à
+  prendre des décisions lourdes de conséquences avec des informations
+  incomplètes, à gagner rapidement la confiance au-delà des différences
+  culturelles, et à continuer d'avancer même quand il n'existe pas de solution
+  unique. Mais ils m'ont aussi appris à quel point il est facile de se perdre
+  dans la mission.
 
 
-  ### The reality of leading in the aid sector
+  ### La réalité du leadership dans le secteur humanitaire
 
 
-  I know first-hand what it is like to navigate intense organisational
-  complexity, lead teams through gruelling crises, and doubt yourself right at
-  the moment you most need clarity.  I've managed many life transitions of my
-  own — relocating to unfamiliar environments, shifting career directions, and
-  starting over more than once.
+  Je sais d'expérience ce que c'est que de composer avec une complexité
+  organisationnelle intense, de mener des équipes à travers des crises
+  éprouvantes, et de douter de soi au moment même où l'on a le plus besoin de
+  clarté. J'ai moi-même traversé de nombreuses transitions — m'installer dans des
+  environnements inconnus, changer d'orientation professionnelle, et repartir de
+  zéro plus d'une fois.
 
 
-  When you give absolutely everything to your teams, the mission, and your
-  family, there is often nothing left for yourself. This isn’t sustainable.
-  Something needs to change, but when you are deeply entrenched in the work,
-  seeing the next step clearly feels impossible.
+  Quand on donne absolument tout à ses équipes, à la mission et à sa famille, il
+  ne reste souvent rien pour soi. Ce n'est pas tenable. Quelque chose doit
+  changer, mais quand on est profondément pris par le travail, voir clairement
+  la prochaine étape semble impossible.
 
 
-  ### Bringing field experience to your leadership journey
+  ### Mettre l'expérience du terrain au service de votre parcours de leader
 
 
-  Today, I combine my 20-years of real-world field experience with proven,
-  certified coaching frameworks. As an EMCC Senior Practitioner Coach and
-  Mentor, I don’t offer generic professional advice. I offer a deeply
-  empathetic, judgement-free space to help you manage the overwhelm, protect
-  your time, and strategise effectively.
+  Aujourd'hui, j'associe mes 20 ans d'expérience concrète du terrain à des
+  méthodes de coaching certifiées et éprouvées. En tant que coach et mentor
+  certifiée EMCC Senior Practitioner, je ne donne pas de conseils
+  professionnels génériques. Je vous offre un espace profondément bienveillant,
+  sans jugement, pour vous aider à faire face à la surcharge, protéger votre
+  temps et définir une stratégie efficace.
 
 
-  Together, we will make your role manageable again so you can stay in the game,
-  make an impact, and thrive without sacrificing your well-being.
+  Ensemble, nous rendrons votre rôle à nouveau gérable, pour que vous puissiez
+  rester dans la course, avoir de l'impact et vous épanouir sans sacrifier votre
+  bien-être.
 
 
   {% bookCall
-     text="Interested to journey together? Let’s have a conversation."
-     buttonLabel="book a call here"
+     text="Envie de faire route ensemble ? Parlons-en."
+     buttonLabel="prendre rendez-vous"
      booking="none" /%}
