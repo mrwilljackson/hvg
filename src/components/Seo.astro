@@ -3,7 +3,7 @@ import { getImage } from 'astro:assets';
 import type { Settings } from '../lib/content';
 import { resolveImage } from '../lib/images';
 import { getTextSettings } from '../lib/content';
-import { LANGS, type Lang } from '../lib/i18n';
+import { LANGS, canonicalPath, type Lang } from '../lib/i18n';
 
 interface Props {
   settings: Settings;
@@ -19,7 +19,7 @@ const siteTitle = 'Hannah Gibbin';
 const fullTitle = title ? `${title} | ${siteTitle}` : defaults.title || siteTitle;
 const metaDescription = description || defaults.description || '';
 // Each language version of this page, for search engines (English is the default)
-const versions = LANGS.flatMap((l) => (alternates[l] ? [{ hreflang: l, href: new URL(alternates[l]!, Astro.site) }] : []));
+const versions = LANGS.flatMap((l) => (alternates[l] ? [{ hreflang: l, href: new URL(canonicalPath(alternates[l]!), Astro.site) }] : []));
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = await getImage({
   src: resolveImage(settings.ogImage.image, 'settings.yaml'),
@@ -32,7 +32,7 @@ const ogUrl = new URL(og.src, Astro.site);
 {metaDescription && <meta name="description" content={metaDescription} />}
 <link rel="canonical" href={canonical} />
 {versions.map((v) => <link rel="alternate" hreflang={v.hreflang} href={v.href} />)}
-{alternates.en && versions.length > 1 && <link rel="alternate" hreflang="x-default" href={new URL(alternates.en, Astro.site)} />}
+{alternates.en && versions.length > 1 && <link rel="alternate" hreflang="x-default" href={new URL(canonicalPath(alternates.en), Astro.site)} />}
 <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_GB'} />
 <meta property="og:type" content="website" />
 <meta property="og:title" content={fullTitle} />

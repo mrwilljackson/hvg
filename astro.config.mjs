@@ -4,7 +4,7 @@ import markdoc from '@astrojs/markdoc';
 import sitemap from '@astrojs/sitemap';
 import react from '@astrojs/react';
 import keystatic from '@keystatic/astro';
-import { ROUTES } from './src/lib/i18n.ts';
+import { ROUTES, canonicalPath } from './src/lib/i18n.ts';
 
 // Keystatic (local mode) only runs under `astro dev`. Production builds are
 // fully static with no /keystatic admin route.
@@ -18,8 +18,8 @@ const trim = (path) => path.replace(/\/$/, '') || '/';
 const ALTERNATES = new Map();
 for (const route of Object.values(ROUTES)) {
   const links = [
-    { lang: 'en', url: new URL(route.en, SITE).href },
-    { lang: 'fr', url: new URL(route.fr, SITE).href },
+    { lang: 'en', url: new URL(canonicalPath(route.en), SITE).href },
+    { lang: 'fr', url: new URL(canonicalPath(route.fr), SITE).href },
   ];
   ALTERNATES.set(trim(route.en), links);
   ALTERNATES.set(trim(route.fr), links);

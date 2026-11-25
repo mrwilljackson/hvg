@@ -5,6 +5,9 @@ import { distPath, exists, page } from './helpers';
 import { ROUTES, pathFor, t, type RouteKey } from '../../src/lib/i18n';
 
 const KEYS = Object.keys(ROUTES) as RouteKey[];
+// Pages are built as folders, so their canonical addresses end in a slash
+const slash = (p: string) => (p.endsWith('/') ? p : `${p}/`);
+const canonical = (html: string) => html.match(/<link rel="canonical" href="https?:\/\/[^/]+([^"]*)"/)?.[1];
 const switchHref = (html: string) => {
   const sw = html.match(/<li class="lang-switch[\s\S]*?<\/li>/)?.[0] ?? '';
   return sw.match(/href="([^"]+)"/)?.[1];
@@ -23,11 +26,13 @@ describe('every page in both languages', () => {
       const fr = page(pathFor(key, 'fr'));
       expect(fr).toMatch(/<html lang="fr"/);
       expect(switchHref(fr)).toBe(pathFor(key, 'en'));
-      expect(hreflang(fr, 'en')).toBe(pathFor(key, 'en'));
-      expect(hreflang(fr, 'fr')).toBe(pathFor(key, 'fr'));
+      expect(hreflang(fr, 'en')).toBe(slash(pathFor(key, 'en')));
+      expect(hreflang(fr, 'fr')).toBe(slash(pathFor(key, 'fr')));
+      expect(hreflang(fr, 'fr'), 'matches the canonical address').toBe(canonical(fr));
       const en = page(pathFor(key, 'en'));
       expect(switchHref(en)).toBe(pathFor(key, 'fr'));
-      expect(hreflang(en, 'x-default')).toBe(pathFor(key, 'en'));
+      expect(hreflang(en, 'x-default')).toBe(slash(pathFor(key, 'en')));
+      expect(hreflang(en, 'en'), 'matches the canonical address').toBe(canonical(en));
     });
   }
 
@@ -79,7 +84,7 @@ describe('French blog', () => {
       const target = switchHref(html)!;
       expect(target === '/blog' || target.startsWith('/blog/')).toBe(true);
       if (target === '/blog') expect(hreflang(html, 'en')).toBeUndefined();
-      else expect(hreflang(html, 'en')).toBe(target);
+      else expect(hreflang(html, 'en')).toBe(slash(target));
     }
   });
 });
@@ -98,6 +103,7 @@ describe('sitemap', () => {
   it('lists French pages with their English alternates', () => {
     const xml = readFileSync(distPath('sitemap-0.xml'), 'utf8');
     const entry = xml.match(/<url><loc>[^<]*\/fr\/accompagnement\/?<\/loc>[\s\S]*?<\/url>/)?.[0] ?? '';
-    expect(entry).toMatch(/hreflang="en" href="[^"]*\/coaching"/);
+    expect(entry).toMatch(/hreflang="en" href="[^"]*\/coaching\/"/);
+    expect(entry).toMatch(/hreflang="fr" href="[^"]*\/fr\/accompagnement\/"/);
   });
 });

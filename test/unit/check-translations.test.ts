@@ -2,7 +2,6 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-// @ts-expect-error plain JavaScript script
 import { missingTranslations } from '../../scripts/check-translations.mjs';
 
 function fixture(files: Record<string, string>) {

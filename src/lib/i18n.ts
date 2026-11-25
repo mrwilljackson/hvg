@@ -36,6 +36,8 @@ export const ROUTES: Record<RouteKey, Record<Lang, string>> = {
 export const pathFor = (key: RouteKey, lang: Lang): string => ROUTES[key][lang];
 export const postPath = (slug: string, lang: Lang): string => `${pathFor('blog', lang)}/${slug}`;
 export const langFromPath = (pathname: string): Lang => (/^\/fr(\/|$)/.test(pathname) ? 'fr' : 'en');
+/** A page's canonical address: pages are built as folders, so it ends in a slash (/fr/conseil/). */
+export const canonicalPath = (path: string): string => (path.endsWith('/') ? path : `${path}/`);
 export const otherLang = (lang: Lang): Lang => (lang === 'en' ? 'fr' : 'en');
 
 const en = {
