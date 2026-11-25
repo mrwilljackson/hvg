@@ -49,6 +49,16 @@ describe('story page rich text', () => {
   });
 });
 
+describe('story page map', () => {
+  it('shows the work map as a crisp SVG straight after the first paragraph', () => {
+    const article = main('/story').match(/<article>[\s\S]*?<\/article>/)?.[0] ?? '';
+    const firstParagraph = article.match(/<p>(?:(?!<\/p>)[\s\S])*From Bolivia to Ecuador[\s\S]*?<\/p>/)?.[0] ?? '';
+    expect(firstParagraph).not.toBe('');
+    const after = article.slice(article.indexOf(firstParagraph) + firstParagraph.length);
+    expect(after).toMatch(/^\s*<p><img[^>]*src="[^"]*work-map[^"]*\.svg"[^>]*alt="Map of [^"]+"/);
+  });
+});
+
 describe('consulting and facilitation rich text', () => {
   for (const route of ['/consulting', '/facilitation']) {
     it(`${route} renders its body as formatted text`, () => {

@@ -1,6 +1,6 @@
 import type { ImageMetadata } from 'astro';
 
-const images = import.meta.glob<ImageMetadata>('/src/assets/**/*.{jpg,jpeg,png,webp,avif}', {
+const images = import.meta.glob<ImageMetadata>('/src/assets/**/*.{jpg,jpeg,png,webp,avif,svg}', {
   eager: true,
   import: 'default',
 });

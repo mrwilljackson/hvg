@@ -6,7 +6,7 @@ seo:
     aid sector and bringing field experience to your leadership journey.
 
 
-showTestimonial: true
+showTestimonial: false
 heroHeading: My story
 body: >
   ## **Navigating the field:**
@@ -19,6 +19,11 @@ body: >
   Sierra Leone, Cameroon to Senegal — I've built my career, and my life, across
   countries and cultures very different from one another and, often, from my
   own.
+
+
+  ![Map of where Hannah has worked: Bolivia to Ecuador, Spain to the United
+  Kingdom, DR Congo to Sierra Leone, and Cameroon to
+  Senegal](/src/assets/content/pages/story/work-map.svg)
 
 
   Twenty years of leadership in the humanitarian and development sector taught

@@ -10,6 +10,8 @@ export async function richTextImages(node: { type: string }, source: string): Pr
   const entries = await Promise.all(
     imageSources(node).map(async (path) => {
       const meta = resolveImage(path, source);
+      // A drawing (SVG) stays as it is: sharp at every size, with nothing to optimise
+      if (meta.format === 'svg') return [path, { src: meta.src, width: meta.width, height: meta.height }] as const;
       const img = await getImage({ src: meta, widths: [640, 960, 1280], format: 'webp' });
       const width = Number(img.attributes.width ?? meta.width);
       const height = Number(img.attributes.height ?? meta.height);

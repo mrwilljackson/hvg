@@ -22,7 +22,9 @@ describe('renderRichText', () => {
 describe('Story page body', () => {
   it('is rich text that renders to paragraphs', async () => {
     const story = await getPage('story');
-    expect(renderRichText(story.body.node)).toMatch(/<p>\S/);
+    // Stand-ins for any images in the text (the real versions come from the build)
+    const images = Object.fromEntries(imageSources(story.body.node).map((p) => [p, { src: p, width: 1, height: 1 }]));
+    expect(renderRichText(story.body.node, { images })).toMatch(/<p>\S/);
   });
 });
 
