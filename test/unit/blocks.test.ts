@@ -38,6 +38,11 @@ describe('book a call block', () => {
     expect(html).toContain('Ready to talk?');
     expect(html).toMatch(/<a class="button button--teal" href="\/book-a-call\?type=coaching">book a call here<\/a>/);
   });
+  it('puts each sentence on its own line, with only the last one bold', () => {
+    const html = render('{% bookCall text="Interested to journey together? Let’s have a conversation." buttonLabel="book" booking="none" /%}');
+    expect(html).toContain('<span class="rt-cta__line">Interested to journey together?</span>');
+    expect(html).toContain('<span class="rt-cta__line rt-cta__line--last">Let’s have a conversation.</span>');
+  });
   it('links plainly when no option is chosen', () => {
     expect(render('{% bookCall text="Hi" buttonLabel="book" booking="none" /%}')).toContain('href="/book-a-call"');
   });

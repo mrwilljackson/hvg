@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
+import BookCallBlock from '../../components/blocks/BookCallBlock.astro';
 import { formatDate, publishedPosts } from '../../lib/posts';
 
 const posts = publishedPosts(await getCollection('posts'));
@@ -36,12 +37,20 @@ const posts = publishedPosts(await getCollection('posts'));
           </li>
         ))}
       </ul>
+      <div class="blog-cta">
+        <BookCallBlock
+          text="Interested to journey together? Let’s have a conversation."
+          buttonLabel="book a call here"
+          booking="discovery"
+        />
+      </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
   .posts { list-style: none; margin: 0; padding: 0; row-gap: var(--space-6); }
+  .blog-cta :global(.rt-cta) { margin-bottom: 0; }
   /* Cards start where the headline starts, with the matching inset on the right */
   @media (min-width: 768px) {
     .blog-list .container > * {

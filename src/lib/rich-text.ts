@@ -57,11 +57,19 @@ export function quoteTag(t: Testimonial) {
   ]);
 }
 
+/** One line per sentence; the last sentence (the invitation) is bold. */
+function ctaLines(text: string) {
+  const sentences = text.trim().split(/(?<=[.?!])\s+/);
+  return sentences.map((s, i) =>
+    new Tag('span', { class: i === sentences.length - 1 ? 'rt-cta__line rt-cta__line--last' : 'rt-cta__line' }, [s]),
+  );
+}
+
 /** Book-a-call box markup (shared by page text and blog posts). */
 export function bookCallTag({ text, buttonLabel, booking }: { text?: string; buttonLabel?: string; booking?: string }) {
   const option = (booking ?? 'none') as BookingOption | 'none';
   return new Tag('aside', { class: 'rt-cta fabric-strip-left' }, [
-    ...(text ? [new Tag('p', { class: 'rt-cta__text' }, [String(text)])] : []),
+    ...(text ? [new Tag('p', { class: 'rt-cta__text' }, ctaLines(String(text)))] : []),
     new Tag('p', { class: 'rt-cta__action' }, [
       new Tag('a', { class: 'button button--teal', href: bookingHref(option) }, [String(buttonLabel || 'book a call here')]),
     ]),

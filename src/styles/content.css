@@ -94,7 +94,10 @@
   color: var(--ink);
 }
 .rt-quote__cite { text-align: right; color: var(--orange); font-weight: 600; }
-.rt-cta__text { font-weight: 600; color: var(--navy); font-size: 1.125rem; }
+.rt-cta__text { color: var(--navy); font-size: 1.125rem; text-align: center; }
+/* Each sentence on its own line; only the last (the invitation) is bold */
+.rt-cta__line { display: block; }
+.rt-cta__line--last { font-weight: 600; }
 .rt-cta__action { margin: var(--space-3) 0 0; text-align: center; }
 .rt-faq { margin-block: var(--space-5); }
 .rich-text .rt-faq__question { margin: 0 0 var(--space-1); }
