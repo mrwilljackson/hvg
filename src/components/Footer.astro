@@ -35,7 +35,8 @@ const words = t(lang).footer;
   .site-footer__wash::before {
     content: '';
     position: absolute;
-    inset: 0;
+    /* The faded fabric rises from the bottom and stops halfway up the logo (76px tall) */
+    inset: calc(var(--space-6) + 76px / 2) 0 0 0;
     background: var(--fabric) center / var(--fabric-size) repeat;
     opacity: 0.08;
     pointer-events: none;
