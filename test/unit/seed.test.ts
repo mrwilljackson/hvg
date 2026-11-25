@@ -13,11 +13,12 @@ describe('seeded content', () => {
     expect(home[0].quote.startsWith('I was really surprised by how much clarity')).toBe(true);
   });
 
-  it('puts Anne and Violette on the reviews page', async () => {
+  // Hannah chooses which testimonials appear on the reviews page in Keystatic,
+  // so this checks there is something to show rather than which ones.
+  it('has at least one testimonial on the reviews page', async () => {
     const reviews = (await getTestimonials()).filter((t) => t.reviewsPage);
-    expect(reviews).toHaveLength(2);
-    const starts = ['It feels like my thoughts become more ordered', 'I did not expect coaching conversations'];
-    for (const start of starts) expect(reviews.some((t) => t.quote.startsWith(start))).toBe(true);
+    expect(reviews.length).toBeGreaterThan(0);
+    for (const t of reviews) expect(t.quote.trim()).not.toBe('');
   });
 
   it('loads every page', async () => {

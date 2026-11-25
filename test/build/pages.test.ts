@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { distPath, hrefs, page } from './helpers';
+import { getTestimonials } from '../../src/lib/content';
 
 const main = (route: string) => page(route).match(/<main[\s\S]*<\/main>/)?.[0] ?? '';
 
@@ -21,14 +22,17 @@ describe('placeholder pages', () => {
 });
 
 describe('reviews page', () => {
+  // Follows whatever Hannah ticks in Keystatic rather than fixed quotes
   const m = main('/reviews');
-  it('lists the quotes ticked for the reviews page', () => {
-    expect(m).toContain('It feels like my thoughts become more ordered');
-    expect(m).toContain('I did not expect coaching conversations');
+  const opening = (quote: string) => quote.trim().split(/\s+/).slice(0, 6).join(' ');
+  it('lists every quote ticked for the reviews page', async () => {
+    const ticked = (await getTestimonials()).filter((t) => t.reviewsPage);
+    expect(ticked.length).toBeGreaterThan(0);
+    for (const t of ticked) expect(m).toContain(opening(t.quote));
   });
-  it('does not list quotes that are not ticked for reviews', () => {
-    expect(m).not.toContain('I was really surprised by how much clarity');
-    expect(m).not.toContain('From the first meeting');
+  it('does not list quotes that are not ticked for reviews', async () => {
+    const unticked = (await getTestimonials()).filter((t) => !t.reviewsPage);
+    for (const t of unticked) expect(m).not.toContain(opening(t.quote));
   });
 });
 
