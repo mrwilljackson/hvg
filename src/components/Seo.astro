@@ -13,7 +13,8 @@ interface Props {
   alternates?: Partial<Record<Lang, string>>;
 }
 const { settings, title, description, lang = 'en', alternates = {} } = Astro.props;
-const defaults = (await getTextSettings(lang)).seo;
+const text = await getTextSettings(lang);
+const defaults = text.seo;
 
 const siteTitle = 'Hannah Gibbin';
 const fullTitle = title ? `${title} | ${siteTitle}` : defaults.title || siteTitle;
@@ -39,5 +40,5 @@ const ogUrl = new URL(og.src, Astro.site);
 {metaDescription && <meta property="og:description" content={metaDescription} />}
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={ogUrl} />
-<meta property="og:image:alt" content={settings.ogImage.alt} />
+<meta property="og:image:alt" content={text.ogImageAlt} />
 <meta name="twitter:card" content="summary_large_image" />

@@ -74,12 +74,19 @@ export async function getTextSettings(lang: Lang = 'en') {
   const settings = await getSettings();
   if (lang === 'en') {
     const { bookingFallback, footer, seo, blogCta } = settings;
-    return { bookingFallback, footer, seo, blogCta, calendly: mergeCalendly(settings.calendly, null) };
+    return { bookingFallback, footer, seo, blogCta, ogImageAlt: settings.ogImage.alt, calendly: mergeCalendly(settings.calendly, null) };
   }
   const french = await reader.singletons.settingsFr.read();
   if (!french) throw new Error('Missing content: src/content/fr/settings.yaml');
   const { bookingFallback, footer, seo, blogCta } = french;
-  return { bookingFallback, footer, seo, blogCta, calendly: mergeCalendly(settings.calendly, french.calendly) };
+  return {
+    bookingFallback,
+    footer,
+    seo,
+    blogCta,
+    ogImageAlt: french.ogImageAlt || settings.ogImage.alt,
+    calendly: mergeCalendly(settings.calendly, french.calendly),
+  };
 }
 
 export async function getTestimonials(lang: Lang = 'en'): Promise<Testimonial[]> {

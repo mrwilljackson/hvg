@@ -36,6 +36,16 @@ describe('every page in both languages', () => {
     });
   }
 
+  it('labels the menu, feed and sharing image in French on French pages', () => {
+    const fr = page(pathFor('coaching', 'fr'));
+    expect(fr).toMatch(/<nav[^>]*aria-label="Menu principal"/);
+    expect(fr).toMatch(/<link rel="alternate" type="application\/rss\+xml" title="Blog de Hannah Gibbin"/);
+    const alt = fr.match(/<meta property="og:image:alt" content="([^"]*)"/)?.[1];
+    const enAlt = page(pathFor('coaching', 'en')).match(/<meta property="og:image:alt" content="([^"]*)"/)?.[1];
+    expect(alt).toBeTruthy();
+    expect(alt).not.toBe(enAlt);
+  });
+
   it('shows no English fixed wording on French pages', () => {
     const en = flat(t('en')).filter((w) => !flat(t('fr')).includes(w) && w.length > 3);
     for (const key of KEYS) {

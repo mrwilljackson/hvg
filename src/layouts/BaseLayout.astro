@@ -36,7 +36,7 @@ const style = await fabricStyle(await getFabric(fabric));
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="alternate" type="application/rss+xml" title="Hannah Gibbin blog" href={lang === 'fr' ? '/fr/rss.xml' : '/rss.xml'} />
+    <link rel="alternate" type="application/rss+xml" title={t(lang).rssTitle} href={lang === 'fr' ? '/fr/rss.xml' : '/rss.xml'} />
     <Seo settings={settings} title={seo?.title} description={seo?.description} lang={lang} alternates={alternates} />
   </head>
   <body style={style}>

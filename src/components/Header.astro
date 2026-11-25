@@ -17,7 +17,7 @@ const { current, lang = 'en', switchHref } = Astro.props;
       <span class="visually-hidden">{t(lang).menu}</span>
       <span class="menu-toggle__bars" aria-hidden="true"></span>
     </button>
-    <nav id="site-nav" class="site-nav" data-menu aria-label="Main">
+    <nav id="site-nav" class="site-nav" data-menu aria-label={t(lang).mainMenu}>
       <ul>
         {navItems(lang).map((item) => (
           <>

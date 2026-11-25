@@ -43,7 +43,10 @@ export const otherLang = (lang: Lang): Lang => (lang === 'en' ? 'fr' : 'en');
 const en = {
   skipLink: 'Skip to content',
   menu: 'Menu',
+  mainMenu: 'Main',
+  rssTitle: 'Hannah Gibbin blog',
   bookACall: 'book a call',
+  bookACallButton: 'book a call here',
   blogDescription: 'Updates and reflections from Hannah Gibbin.',
   noPosts: 'New posts are coming soon.',
   notFound: {
@@ -63,7 +66,10 @@ export type Dictionary = typeof en;
 const fr: Dictionary = {
   skipLink: 'Aller au contenu',
   menu: 'Menu',
+  mainMenu: 'Menu principal',
+  rssTitle: 'Blog de Hannah Gibbin',
   bookACall: 'prendre rendez-vous',
+  bookACallButton: 'prendre rendez-vous',
   blogDescription: 'Actualités et réflexions de Hannah Gibbin.',
   noPosts: 'De nouveaux articles arrivent bientôt.',
   notFound: {

@@ -539,6 +539,10 @@ export default config({
         ),
         blogCta: blogCta(),
         seo: seo(),
+        ogImageAlt: fields.text({
+          label: 'Description of the sharing image',
+          description: 'The image itself is chosen in Site settings; this describes it in French.',
+        }),
       },
     }),
 

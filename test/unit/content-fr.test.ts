@@ -53,10 +53,14 @@ describe('reading French content', () => {
     expect(pageSource('coaching', 'fr')).toBe('fr/pages/coaching.yaml');
   });
 
-  it('has a French twin, with the same file name, for every FAQ and testimonial', async () => {
-    const slugs = (list: { slug: string }[]) => list.map((x) => x.slug).sort();
-    expect(slugs(await getFaqs('fr'))).toEqual(slugs(await getFaqs()));
-    expect(slugs(await getTestimonials('fr'))).toEqual(slugs(await getTestimonials()));
+  // Hannah may add an English FAQ or testimonial first, so only the French side is checked:
+  // a French entry whose file name has no English twin would never be found by a block
+  it('names every French FAQ and testimonial after its English twin', async () => {
+    const slugs = async (get: typeof getFaqs | typeof getTestimonials, lang: 'en' | 'fr') => new Set((await get(lang)).map((x) => x.slug));
+    for (const get of [getFaqs, getTestimonials]) {
+      const english = await slugs(get, 'en');
+      for (const slug of await slugs(get, 'fr')) expect(english.has(slug), slug).toBe(true);
+    }
   });
 
   it('reads the French text settings', async () => {

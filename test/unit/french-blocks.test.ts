@@ -22,6 +22,12 @@ describe('blocks in French text', () => {
     expect(html).toContain('href="/fr/prendre-rendez-vous?type=coaching"');
   });
 
+  it('falls back to French button wording when the label is empty', () => {
+    const html = tagHtml(bookCallTag({ text: 'Parlons-en.', buttonLabel: '', booking: 'none' }, 'fr'));
+    expect(html).toContain('>prendre rendez-vous</a>');
+    expect(tagHtml(bookCallTag({ text: 'Hi', buttonLabel: '', booking: 'none' }))).toContain('>book a call here</a>');
+  });
+
   it('notes a translated quote, and only a translated one', () => {
     expect(tagHtml(quoteTag(anne, 'fr'))).toContain('Traduit de l’anglais'.replace('’', "'"));
     expect(tagHtml(quoteTag({ ...anne, translated: false }, 'fr'))).not.toContain('Traduit');

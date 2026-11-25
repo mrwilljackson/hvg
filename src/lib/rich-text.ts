@@ -79,7 +79,7 @@ export function bookCallTag(
   return new Tag('aside', { class: 'rt-cta fabric-strip-left' }, [
     ...(text ? [new Tag('p', { class: 'rt-cta__text' }, ctaLines(String(text)))] : []),
     new Tag('p', { class: 'rt-cta__action' }, [
-      new Tag('a', { class: 'button button--teal', href: bookingHref(option, lang) }, [String(buttonLabel || 'book a call here')]),
+      new Tag('a', { class: 'button button--teal', href: bookingHref(option, lang) }, [String(buttonLabel || i18n(lang).bookACallButton)]),
     ]),
   ]);
 }
