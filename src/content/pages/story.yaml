@@ -58,5 +58,7 @@ body: >
   make an impact, and thrive without sacrificing your well-being.
 
 
-  Interested to journey together? Let's have a conversation to explore what
-  working together might look like.
+  {% bookCall
+     text="Interested to journey together? Let’s have a conversation."
+     buttonLabel="book a call here"
+     booking="none" /%}
