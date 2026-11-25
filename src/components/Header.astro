@@ -123,6 +123,9 @@ const { current, lang = 'en', switchHref } = Astro.props;
      Below 1000px the full menu doesn't fit on one line, so the menu button takes over. */
   @media (min-width: 1000px) {
     .site-nav li:has(+ .lang-switch) { margin-right: 50px; }
+    /* French menu words are longer: slightly tighter spacing keeps it on one line */
+    :global(html[lang='fr']) .site-nav ul { gap: var(--space-2); }
+    :global(html[lang='fr']) .site-nav li:has(+ .lang-switch) { margin-right: 32px; }
   }
 
   .menu-toggle {

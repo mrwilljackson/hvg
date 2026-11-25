@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import TestimonialPanel from '../components/TestimonialPanel.astro';
+import { getFaqs, getPage, getTestimonials, pageSource } from '../lib/content';
+import { renderFaqAnswer, renderRichText } from '../lib/rich-text';
+import { richTextContext } from '../lib/rich-text-context';
+import { testimonialPools } from '../lib/testimonials';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const page = await getPage('faq', lang);
+const allFaqs = await getFaqs(lang);
+
+// The FAQs picked for this page, in the order chosen in Keystatic
+const faqs = page.questions.map((slug) => {
+  const faq = allFaqs.find((f) => f.slug === slug);
+  if (!faq) throw new Error(`The FAQ page lists "${slug}", which no longer exists. Remove it in Keystatic (${lang === 'fr' ? 'FAQ (French)' : 'FAQ'} → Questions on this page).`);
+  return faq;
+});
+
+const introNode = page.intro?.node;
+const ctx = await richTextContext(
+  [
+  ...(introNode ? [{ node: introNode, source: pageSource('faq', lang) }] : []),
+  ...faqs.map((f) => ({ node: f.answer.node, source: `${lang === 'fr' ? 'fr/' : ''}faqs/${f.slug}.yaml` })),
+  ],
+  lang,
+);
+const introHtml = introNode ? renderRichText(introNode, ctx) : '';
+const hasIntro = /<(p|h2|h3|ul|ol|figure|aside|section|img)\b/.test(introHtml);
+const items = faqs.map((f) => ({ slug: f.slug, question: f.question, html: renderFaqAnswer(f.answer.node, ctx) }));
+
+// FAQ markup for Google: plain-text answers
+const plain = (html: string) =>
+  html
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+const structuredData = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((i) => ({
+    '@type': 'Question',
+    name: i.question,
+    acceptedAnswer: { '@type': 'Answer', text: plain(i.html) },
+  })),
+}).replace(/</g, '\\u003c');
+
+const pools = page.showTestimonial ? testimonialPools(await getTestimonials(lang)) : undefined;
+---
+<BaseLayout seo={page.seo} fabric={page.fabric} current="faq" lang={lang} route="faq">
+  <Hero line1={page.heroHeading} />
+  <section class="section">
+    <div class="container">
+      <div class="grid">
+        <div class="center-10 text-column">
+          {hasIntro && <div class="rich-text faq__intro" set:html={introHtml} />}
+          {items.map((item) => (
+            <section class="faq" id={item.slug}>
+              <h2 class="faq__question">{item.question}</h2>
+              <div class="faq__answer rich-text" set:html={item.html} />
+            </section>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {pools && pools.other.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="grid"><div class="center-10"><TestimonialPanel lang={lang} pool={pools.other} /></div></div>
+      </div>
+    </section>
+  )}
+
+  <script type="application/ld+json" set:html={structuredData} />
+</BaseLayout>
+
+<style>
+  .faq__intro { margin-bottom: var(--space-6); }
+  /* Faint divider between FAQs, with equal space above and below it */
+  .faq + .faq {
+    margin-top: var(--space-5);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--divider);
+  }
+  .faq__question { scroll-margin-top: calc(var(--header-h) + var(--space-3)); }
+</style>

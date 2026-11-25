@@ -18,12 +18,14 @@ interface Props {
   alternates?: Partial<Record<Lang, string>>;
   /** A fixed page: its addresses come from the route table */
   route?: RouteKey;
+  /** Where the language switch goes, when not this page's twin (a post with no translation) */
+  switchTo?: string;
 }
-const { seo, fabric, current, lang = 'en', route } = Astro.props;
+const { seo, fabric, current, lang = 'en', route, switchTo } = Astro.props;
 const alternates: Partial<Record<Lang, string>> = Astro.props.alternates ?? (route ? ROUTES[route] : {});
 // The switch goes to this page in the other language, or that language's home page
 const other = otherLang(lang);
-const switchHref = alternates[other] ?? pathFor('home', other);
+const switchHref = switchTo ?? alternates[other] ?? pathFor('home', other);
 const settings = await getSettings();
 const style = await fabricStyle(await getFabric(fabric));
 ---

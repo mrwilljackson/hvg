@@ -69,7 +69,7 @@ describe('menu, booking links and dates in French', () => {
   it('lists the French menu in order, linking to French pages', () => {
     const items = navItems('fr');
     expect(items.map((i) => i.label)).toEqual([
-      'mon parcours', 'accompagnement', 'faq', 'témoignages', 'conseil', 'facilitation', 'blog', 'prendre rendez-vous',
+      'parcours', 'accompagnement', 'faq', 'témoignages', 'conseil', 'facilitation', 'blog', 'rendez-vous',
     ]);
     expect(items.map((i) => i.href)).toEqual([
       '/fr/mon-parcours', '/fr/accompagnement', '/fr/faq', '/fr/temoignages', '/fr/conseil', '/fr/facilitation', '/fr/blog', '/fr/prendre-rendez-vous',

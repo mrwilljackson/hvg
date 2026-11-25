@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Paragraphs from '../components/Paragraphs.astro';
+import TestimonialPanel from '../components/TestimonialPanel.astro';
+import { getPage, getTestimonials } from '../lib/content';
+import { testimonialPools } from '../lib/testimonials';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const reviews = await getPage('reviews', lang);
+const { reviews: quotes } = testimonialPools(await getTestimonials(lang));
+---
+<BaseLayout seo={reviews.seo} fabric={reviews.fabric} current="reviews" lang={lang} route="reviews">
+  <Hero line1={reviews.heroHeading} />
+  <section class="section reviews">
+    <div class="container">
+      <div class="grid">
+        <div class="center-10">
+          <Paragraphs text={reviews.intro} class="lead" />
+          <ul class="reviews__list">
+            {quotes.map((t) => <li><TestimonialPanel lang={lang} testimonial={t} /></li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .reviews__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+</style>

@@ -1,0 +1,80 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import { formatDate } from '../lib/posts';
+import { getTextSettings } from '../lib/content';
+import { pathFor, postPath, t, type Lang } from '../lib/i18n';
+import { switchTarget } from '../lib/post-twins';
+
+interface Props {
+  post: CollectionEntry<'posts'> | CollectionEntry<'postsFr'>;
+  lang: Lang;
+  /** The address of this post in the other language, if it has a published twin */
+  twin: string | null;
+}
+const { post, lang, twin } = Astro.props;
+const cta = (await getTextSettings(lang)).blogCta;
+// This post's own address, plus its twin's when there is one (for the switch and search engines)
+const alternates: Partial<Record<Lang, string>> = { [lang]: postPath(post.id, lang) };
+if (twin) alternates[lang === 'en' ? 'fr' : 'en'] = twin;
+else alternates[lang === 'en' ? 'fr' : 'en'] = undefined;
+const switchTo = switchTarget(twin, lang);
+const { Content } = await render(post);
+---
+<BaseLayout seo={{ title: post.data.title, description: post.data.summary }} current="blog" lang={lang} alternates={alternates} switchTo={switchTo}>
+  <article class="post section">
+    <div class="container">
+      <div class="grid">
+        <div class="center-8">
+          <p class="post__meta"><a href={pathFor('blog', lang)}>blog</a> · <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date, lang)}</time></p>
+          <h1 class="post__title">{post.data.title}</h1>
+          {post.data.cover && (
+            <Image
+              class="post__cover"
+              src={post.data.cover.image}
+              alt={post.data.cover.alt}
+              widths={[640, 1280]}
+              sizes="(min-width: 1000px) 632px, 100vw"
+              loading="eager"
+              fetchpriority="high"
+            />
+          )}
+          <div class="post__body">
+            <Content />
+          </div>
+          <aside class="post__cta fabric-strip-left">
+            {cta?.text && <p class="lead">{cta.text}</p>}
+            <p class="post__cta-action"><Button button={{ label: cta?.buttonLabel || t(lang).bookACall, booking: 'discovery' }} /></p>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .post__meta { font-size: 0.875rem; color: var(--teal); }
+  .post__meta a { color: inherit; }
+  .post__title { margin-bottom: var(--space-4); }
+  .post :global(.post__cover) { width: 100%; height: auto; border-radius: var(--radius); margin-bottom: var(--space-4); }
+  .post__body { font-size: 1.0625rem; }
+  .post__body :global(h2) { margin-top: var(--space-5); }
+  .post__body :global(img) { border-radius: var(--radius); margin-block: var(--space-3); width: 100%; height: auto; }
+  .post__body :global(blockquote) {
+    margin: var(--space-4) 0;
+    padding-left: var(--space-3);
+    border-left: 4px solid var(--orange);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 1.25rem;
+  }
+  .post__cta-action { margin: var(--space-3) 0 0; text-align: center; }
+  .post__cta {
+    margin-top: var(--space-8);
+    padding: var(--space-4) var(--space-4) var(--space-4) calc(var(--space-4) + var(--quote-strip));
+    background: var(--card-bg);
+    border-radius: var(--radius);
+  }
+</style>

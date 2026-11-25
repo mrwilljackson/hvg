@@ -1,5 +1,5 @@
 ---
-import BaseLayout from './BaseLayout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Placeholder from '../components/Placeholder.astro';
 import TestimonialPanel from '../components/TestimonialPanel.astro';
@@ -8,26 +8,29 @@ import { testimonialPools } from '../lib/testimonials';
 import { renderRichText } from '../lib/rich-text';
 import { richTextContext } from '../lib/rich-text-context';
 import type { NavKey } from '../lib/nav';
+import type { Lang, RouteKey } from '../lib/i18n';
 
 type PlaceholderKey = 'story' | 'consulting' | 'facilitation' | 'privacy' | 'terms';
 interface Props {
   page: PlaceholderKey;
   current?: NavKey;
+  lang: Lang;
+  route: RouteKey;
 }
-const { page: key, current } = Astro.props;
-const data = await getPage(key);
+const { page: key, current, lang, route } = Astro.props;
+const data = await getPage(key, lang);
 const body = typeof data.body === 'string' ? data.body : undefined;
 const rich = typeof data.body === 'object' && data.body ? data.body.node : undefined;
-const html = rich ? renderRichText(rich, await richTextContext([{ node: rich, source: pageSource(key) }])) : undefined;
-const pools = data.showTestimonial ? testimonialPools(await getTestimonials()) : undefined;
+const html = rich ? renderRichText(rich, await richTextContext([{ node: rich, source: pageSource(key, lang) }], lang)) : undefined;
+const pools = data.showTestimonial ? testimonialPools(await getTestimonials(lang)) : undefined;
 ---
-<BaseLayout seo={data.seo} fabric={data.fabric} current={current}>
+<BaseLayout seo={data.seo} fabric={data.fabric} current={current} lang={lang} route={route}>
   <Hero line1={data.heroHeading} />
   <Placeholder body={body} html={html} />
   {pools && pools.other.length > 0 && (
     <section class="section">
       <div class="container">
-        <div class="grid"><div class="center-10"><TestimonialPanel pool={pools.other} /></div></div>
+        <div class="grid"><div class="center-10"><TestimonialPanel lang={lang} pool={pools.other} /></div></div>
       </div>
     </section>
   )}

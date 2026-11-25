@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import BookingBox from '../components/BookingBox.astro';
+import TestimonialPanel from '../components/TestimonialPanel.astro';
+import { getPage, getSettings, getTestimonials, getTextSettings } from '../lib/content';
+import { testimonialPools } from '../lib/testimonials';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const book = await getPage('bookACall', lang);
+const settings = await getSettings();
+const text = await getTextSettings(lang);
+const pools = testimonialPools(await getTestimonials(lang));
+---
+<BaseLayout seo={book.seo} fabric={book.fabric} current="book-a-call" lang={lang} route="bookACall">
+  <Hero line1={book.heroHeading} />
+
+  <section class="section booking-section">
+    <div class="container">
+      <BookingBox
+        lang={lang}
+        heading={book.boxHeading}
+        optionsHeading={book.optionsHeading}
+        options={book.options}
+        calendly={text.calendly}
+        fallback={text.bookingFallback}
+        contactEmail={settings.contactEmail}
+      />
+    </div>
+  </section>
+
+  {book.showTestimonial && pools.other.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="grid">
+          <div class="center-10"><TestimonialPanel lang={lang} pool={pools.other} /></div>
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .booking-section { padding-top: 0; margin-top: calc(-1 * var(--space-6)); position: relative; }
+</style>

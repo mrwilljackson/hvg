@@ -42,6 +42,8 @@ const en = {
   skipLink: 'Skip to content',
   menu: 'Menu',
   bookACall: 'book a call',
+  blogDescription: 'Updates and reflections from Hannah Gibbin.',
+  noPosts: 'New posts are coming soon.',
   notFound: {
     title: 'Page not found',
     message: "Sorry, that page doesn't exist or has moved.",
@@ -60,6 +62,8 @@ const fr: Dictionary = {
   skipLink: 'Aller au contenu',
   menu: 'Menu',
   bookACall: 'prendre rendez-vous',
+  blogDescription: 'Actualités et réflexions de Hannah Gibbin.',
+  noPosts: 'De nouveaux articles arrivent bientôt.',
   notFound: {
     title: 'Page introuvable',
     message: "Désolée, cette page n'existe pas ou a été déplacée.",

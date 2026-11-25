@@ -16,7 +16,7 @@ describe('blog', () => {
   it('ends the blog page with the book a call box, after the posts', () => {
     const m = main('/blog');
     const afterPosts = m.slice(m.lastIndexOf('class="post-card'));
-    expect(afterPosts).toMatch(/<aside class="rt-cta[\s\S]*Interested to journey together\?[\s\S]*Let’s have a conversation\.[\s\S]*href="\/book-a-call\?type=discovery"/);
+    expect(afterPosts).toMatch(/<aside class="rt-cta[\s\S]*Interested to journey together\?[\s\S]*have a conversation[\s\S]*href="\/book-a-call\?type=discovery"/);
   });
 
   it('does not build a page for the draft', () => {
