@@ -1,0 +1,87 @@
+seo:
+  title: Coach and mentor for humanitarian leaders
+  description: >-
+    I work with humanitarian leaders to help them navigate through professional
+    and personal change so that they can (re)find their balance and thrive.
+fabric: fabric-01
+showTestimonial: true
+heroLine1: Your work matters…
+heroLine2: So do you.
+intro:
+  photo:
+    image: /src/assets/content/fr/pages/home/intro/photo/image.jpg
+    alt: Hannah smiling at her desk, writing in a notebook
+    focus: center
+  lead: >-
+    I'm Hannah, I work with humanitarian leaders to help them navigate through
+    professional and personal change so that they can (re)find their balance and
+    thrive.
+  body: >-
+    I'm a certified coach and mentor, with 20 years' experience as a
+    humanitarian and development leader across countries from Bolivia to
+    Senegal.
+  button:
+    label: book a call here
+    booking: none
+benefits:
+  heading: 'Benefit from my experiences:'
+  lines:
+    - >-
+      Navigating the field: from frontline emergency response to certified
+      coaching
+    - The reality of leading in the aid sector
+    - Bringing field experience to your leadership journey
+cards:
+  - heading: How do I choose the right coach for me?
+    body: >-
+      Successful leadership development relies heavily on trust, psychological
+      safety, and chemistry. When choosing a coach, look for someone who
+      understands the realities of your field - the pressures of crisis …
+    button:
+      label: read more …
+      href: /faq
+      booking: none
+  - heading: Benefits of leadership coaching.
+    body: >-
+      Sometimes we just can't find our way forward alone when navigating the
+      unique pressures of the aid sector. While talking to peers or friends
+      helps, professional leadership coaching for NGO managers provides …
+    button:
+      label: read more …
+      href: /faq
+      booking: none
+experience:
+  photo:
+    image: /src/assets/content/fr/pages/home/experience/photo/image.jpg
+    alt: Hannah standing in front of a green hedge
+    focus: top
+  heading: Bringing field experience to your leadership journey
+  lead: >-
+    Today, I combine my 20-years of real-world field experience with proven,
+    certified coaching frameworks.
+  body: >-
+    As an EMCC Senior Practitioner Coach and Mentor, I don't offer generic
+    professional advice. I offer a deeply empathetic, judgement-free space…
+  button:
+    label: book a call here
+    booking: none
+services:
+  - heading: Consulting
+    body: >-
+      What if a crisis is not a catastrophe, but the best opportunity for
+      transformation? A crisis creates something that is otherwise difficult to
+      manufacture: urgency. However, during a crisis, few resources are
+      available to implement …
+    button:
+      label: read more …
+      href: /consulting
+      booking: none
+  - heading: Facilitation
+    body: >-
+      In any collaborative setting, like a business meeting, workshop, or team
+      discussion, effective Facilitation is key to achieving successful
+      outcomes. Facilitation is the art of guiding groups towards their goals …
+    button:
+      label: read more …
+      href: /facilitation
+      booking: none

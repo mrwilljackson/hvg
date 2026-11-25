@@ -5,7 +5,12 @@ footer:
   websiteLabel: www.hannahgibbin.com
   privacyLabel: privacy policy
   termsLabel: terms of use
-  companyDetails: registered company
+  companyDetails: company details here?
+blogCta:
+  text: >-
+    Interested to journey together? Let's have a conversation to explore what
+    working together might look like.
+  buttonLabel: book a call here
 seo:
   title: Hannah Gibbin — coach & mentor for humanitarian leaders
   description: >-

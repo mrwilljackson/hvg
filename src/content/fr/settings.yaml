@@ -1,0 +1,21 @@
+calendly:
+  coaching: null
+  discovery: null
+  facilitation: null
+  consulting: null
+bookingFallback: Online booking is opening soon. In the meantime, please email Hannah.
+footer:
+  websiteLabel: www.hannahgibbin.com
+  privacyLabel: privacy policy
+  termsLabel: terms of use
+  companyDetails: company details here?
+blogCta:
+  text: >-
+    Interested to journey together? Let's have a conversation to explore what
+    working together might look like.
+  buttonLabel: book a call here
+seo:
+  title: Hannah Gibbin — coach & mentor for humanitarian leaders
+  description: >-
+    Coaching for humanitarian and non-profit leaders navigating professional and
+    personal change.

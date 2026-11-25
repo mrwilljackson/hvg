@@ -1,5 +1,6 @@
 import { collection, config, fields, singleton } from '@keystatic/core';
 import { block } from '@keystatic/core/content-components';
+import type { Lang } from './src/lib/i18n';
 
 /*
  * Everything Hannah can edit is defined here. Pages read this content at
@@ -10,9 +11,30 @@ import { block } from '@keystatic/core/content-components';
 // Each page gets its own photo folder; Keystatic names files after the field
 // (e.g. intro/photo/image.jpg), so a shared folder would let pages overwrite
 // each other's photos.
+/*
+ * English and French are defined once and registered twice. While pagesFor()
+ * or textCollections() builds its definitions (synchronously, as this file
+ * loads), `building` says which language they are for: French entries are
+ * stored under src/content/fr/, upload photos to French folders, and their
+ * quote and FAQ blocks pick from the French lists.
+ */
+let building: Lang = 'en';
+export const inLang = <T>(lang: Lang, make: () => T): T => {
+  const previous = building;
+  building = lang;
+  try {
+    return make();
+  } finally {
+    building = previous;
+  }
+};
+const frFolder = () => (building === 'fr' ? 'fr/' : '');
+export const frKey = <K extends string>(name: K) => (building === 'fr' ? (`${name}Fr` as const) : name);
+const frLabel = (label: string) => (building === 'fr' ? `${label} (French)` : label);
+
 const photoDir = (folder: string) => ({
-  directory: `src/assets/content/pages/${folder}`,
-  publicPath: `/src/assets/content/pages/${folder}/`,
+  directory: `src/assets/content/${frFolder()}pages/${folder}`,
+  publicPath: `/src/assets/content/${frFolder()}pages/${folder}/`,
 });
 
 export const BOOKING_SELECT_OPTIONS = [
@@ -86,7 +108,7 @@ const showTestimonial = (defaultValue: boolean) =>
   fields.checkbox({ label: 'Show a testimonial on this page', defaultValue });
 
 const page = <S extends Record<string, any>>(label: string, slug: string, schema: S) =>
-  singleton({ label, path: `src/content/pages/${slug}`, format: { data: 'yaml' }, schema });
+  singleton({ label: frLabel(label), path: `src/content/${frFolder()}pages/${slug}`, format: { data: 'yaml' }, schema });
 
 /**
  * Body copy with a formatting toolbar (headings, bold, italic, lists, links,
@@ -103,15 +125,23 @@ const insertBlocks = (withFaq: boolean) => ({
     label: 'Quote',
     description: 'One of the testimonials, shown in the quote panel style.',
     schema: {
-      testimonial: fields.relationship({ label: 'Testimonial', collection: 'testimonials', validation: { isRequired: true } }),
+      testimonial: fields.relationship({ label: 'Testimonial', collection: frKey('testimonials'), validation: { isRequired: true } }),
     },
   }),
   bookCall: block({
     label: 'Book a call box',
     description: 'A short line of text with a "book a call" button.',
     schema: {
-      text: fields.text({ label: 'Text', multiline: true, defaultValue: 'Interested to journey together? Let’s have a conversation.' }),
-      buttonLabel: fields.text({ label: 'Button text', defaultValue: 'book a call here', validation: { isRequired: true } }),
+      text: fields.text({
+        label: 'Text',
+        multiline: true,
+        defaultValue: building === 'fr' ? 'Envie de cheminer ensemble ? Parlons-en.' : 'Interested to journey together? Let’s have a conversation.',
+      }),
+      buttonLabel: fields.text({
+        label: 'Button text',
+        defaultValue: building === 'fr' ? 'prendre rendez-vous' : 'book a call here',
+        validation: { isRequired: true },
+      }),
       booking: fields.select({
         label: 'Booking option',
         description: 'Which option is already selected on the Book a call page.',
@@ -125,7 +155,7 @@ const insertBlocks = (withFaq: boolean) => ({
         faq: block({
           label: 'FAQ',
           description: 'One of the FAQs: its question and answer.',
-          schema: { faq: fields.relationship({ label: 'FAQ', collection: 'faqs', validation: { isRequired: true } }) },
+          schema: { faq: fields.relationship({ label: 'FAQ', collection: frKey('faqs'), validation: { isRequired: true } }) },
         }),
       }
     : {}),
@@ -174,6 +204,16 @@ const placeholderPage = <B extends ReturnType<typeof richText>>(
     body,
   });
 
+/** The box at the end of each blog post and the blog page. */
+const blogCta = () =>
+  fields.object(
+    {
+      text: fields.text({ label: 'Text', multiline: true }),
+      buttonLabel: fields.text({ label: 'Button text' }),
+    },
+    { label: 'Book a call box on the blog' },
+  );
+
 const card = (label: string) =>
   fields.object(
     {
@@ -184,51 +224,19 @@ const card = (label: string) =>
     { label },
   );
 
-export default config({
-  storage: { kind: 'local' },
-  ui: {
-    brand: { name: 'Hannah Gibbin' },
-    navigation: {
-      Pages: ['home', 'coaching', 'bookACall', 'story', 'faq', 'reviews', 'consulting', 'facilitation', 'privacy', 'terms'],
-      Content: ['posts', 'testimonials', 'faqs'],
-      Settings: ['settings', 'fabrics'],
-    },
-  },
-  singletons: {
-    settings: singleton({
-      label: 'Site settings',
-      path: 'src/content/settings',
-      format: { data: 'yaml' },
-      schema: {
-        defaultFabric: fields.relationship({ label: 'Default fabric', collection: 'fabrics', validation: { isRequired: true } }),
-        calendly: fields.object(
-          {
-            coaching: fields.url({ label: 'Coaching' }),
-            discovery: fields.url({ label: 'Discovery call' }),
-            facilitation: fields.url({ label: 'Facilitation' }),
-            consulting: fields.url({ label: 'Consulting' }),
-          },
-          { label: 'Calendly booking links', description: 'The Calendly link for each booking option.' },
-        ),
-        bookingFallback: fields.text({
-          label: 'Message when a booking link is missing',
-          multiline: true,
-        }),
-        contactEmail: fields.text({ label: 'Contact email' }),
-        footer: fields.object(
-          {
-            websiteLabel: fields.text({ label: 'Website address shown in the footer' }),
-            privacyLabel: fields.text({ label: 'Privacy link text' }),
-            termsLabel: fields.text({ label: 'Terms link text' }),
-            companyDetails: fields.text({ label: 'Registered company details', multiline: true }),
-          },
-          { label: 'Footer' },
-        ),
-        seo: seo(),
-        ogImage: photo('Image shown when the site is shared on social media', 'settings'),
-      },
-    }),
+export const SLUG_NOTE = (example: string) =>
+  building === 'fr'
+    ? `Must be exactly the English version's file name, e.g. "${example}", so quote and FAQ blocks find it in both languages. Do not change it.`
+    : `Must be unique, e.g. "${example}". Do not change it later: quote and FAQ blocks find it by this name.`;
 
+// French posts sit one folder deeper (src/content/fr/posts), so their photo paths go up one more level
+const postImages = () =>
+  building === 'fr'
+    ? { directory: 'src/assets/content/fr/blog', publicPath: '../../../assets/content/fr/blog/' }
+    : { directory: 'src/assets/content/blog', publicPath: '../../assets/content/blog/' };
+
+/** Every page, in the language being built. */
+const pagesFor = () => ({
     home: page('Home', 'home', {
       seo: seo(),
       fabric: fabric(),
@@ -326,7 +334,7 @@ export default config({
       heroHeading: fields.text({ label: 'Page heading', validation: { isRequired: true } }),
       intro: richText('Introduction (optional)', 'faq'),
       questions: fields.array(
-        fields.relationship({ label: 'Question', collection: 'faqs', validation: { isRequired: true } }),
+        fields.relationship({ label: 'Question', collection: frKey('faqs'), validation: { isRequired: true } }),
         {
           label: 'Questions on this page',
           description: 'Pick from the FAQs list (Content → FAQs) and drag to reorder.',
@@ -345,33 +353,34 @@ export default config({
       heroHeading: fields.text({ label: 'Page heading', validation: { isRequired: true } }),
       intro: fields.text({ label: 'Introduction', multiline: true }),
     }),
-  },
+});
 
-  collections: {
+/** FAQs, testimonials and posts: the same in both languages, apart from two French-only fields. */
+const textCollections = () => ({
     faqs: collection({
-      label: 'FAQs',
-      path: 'src/content/faqs/*',
+      label: frLabel('FAQs'),
+      path: `src/content/${frFolder()}faqs/*`,
       slugField: 'question',
       format: { data: 'yaml' },
       schema: {
         question: fields.slug({
           name: { label: 'Question', validation: { isRequired: true } },
-          slug: { label: 'File name', description: 'Must be unique, e.g. "how-do-i-book".' },
+          slug: { label: 'File name', description: SLUG_NOTE('how-do-i-book') },
         }),
         answer: richText('Answer', 'faqs', { faqBlock: false }),
       },
     }),
 
     testimonials: collection({
-      label: 'Testimonials',
-      path: 'src/content/testimonials/*',
+      label: frLabel('Testimonials'),
+      path: `src/content/${frFolder()}testimonials/*`,
       slugField: 'name',
       format: { data: 'yaml' },
       columns: ['quote'],
       schema: {
         name: fields.slug({
           name: { label: 'Name', validation: { isRequired: true } },
-          slug: { label: 'File name', description: 'Must be unique, e.g. "roseline-clarity".' },
+          slug: { label: 'File name', description: SLUG_NOTE('roseline-clarity') },
         }),
         role: fields.text({ label: 'Role and organisation' }),
         quote: fields.text({ label: 'Quote', multiline: true, validation: { isRequired: true } }),
@@ -383,28 +392,20 @@ export default config({
           label: 'Reviews page',
           description: 'Ticked quotes are listed on the Reviews page.',
         }),
-      },
-    }),
-
-    fabrics: collection({
-      label: 'Fabrics',
-      path: 'src/content/fabrics/*',
-      slugField: 'name',
-      format: { data: 'yaml' },
-      schema: {
-        name: fields.slug({ name: { label: 'Name', validation: { isRequired: true } } }),
-        tile: fields.image({
-          label: 'Seamless tile (PNG, about 1200 × 1200)',
-          directory: 'src/assets/fabrics',
-          publicPath: '/src/assets/fabrics/',
-          validation: { isRequired: true },
-        }),
+        ...(building === 'fr'
+          ? {
+              translated: fields.checkbox({
+                label: 'Translated from English (not yet checked with the client)',
+                description: 'While ticked, the quote shows "Traduit de l\'anglais". Untick once the client has seen the French wording.',
+              }),
+            }
+          : {}),
       },
     }),
 
     posts: collection({
-      label: 'Blog posts',
-      path: 'src/content/posts/*',
+      label: frLabel('Blog posts'),
+      path: `src/content/${frFolder()}posts/*`,
       slugField: 'title',
       entryLayout: 'content',
       format: { contentField: 'content' },
@@ -417,13 +418,21 @@ export default config({
           defaultValue: { kind: 'today' },
           validation: { isRequired: true },
         }),
+        ...(building === 'fr'
+          ? {
+              translationOf: fields.relationship({
+                label: 'English version of this post',
+                description: 'The language switch on this post goes to its English version, and back.',
+                collection: 'posts',
+              }),
+            }
+          : {}),
         summary: fields.text({ label: 'Summary (shown on the blog page)', multiline: true }),
         cover: fields.object(
           {
             image: fields.image({
               label: 'Cover photo',
-              directory: 'src/assets/content/blog',
-              publicPath: '../../assets/content/blog/',
+              ...postImages(),
             }),
             alt: fields.text({
               label: 'Description of the photo',
@@ -444,10 +453,130 @@ export default config({
           label: 'Post',
           components: insertBlocks(true),
           options: {
-            image: { directory: 'src/assets/content/blog', publicPath: '../../assets/content/blog/' },
+            image: postImages(),
           },
         }),
       },
     }),
+});
+
+const en = { pages: pagesFor(), text: textCollections() };
+const fr = inLang('fr', () => ({ pages: pagesFor(), text: textCollections() }));
+
+export default config({
+  storage: { kind: 'local' },
+  ui: {
+    brand: { name: 'Hannah Gibbin' },
+    navigation: {
+      'English pages': ['home', 'coaching', 'bookACall', 'story', 'faq', 'reviews', 'consulting', 'facilitation', 'privacy', 'terms'],
+      'English content': ['posts', 'testimonials', 'faqs'],
+      'French pages': ['homeFr', 'coachingFr', 'bookACallFr', 'storyFr', 'faqFr', 'reviewsFr', 'consultingFr', 'facilitationFr', 'privacyFr', 'termsFr'],
+      'French content': ['postsFr', 'testimonialsFr', 'faqsFr'],
+      Settings: ['settings', 'settingsFr', 'fabrics'],
+    },
+  },
+  singletons: {
+    settings: singleton({
+      label: 'Site settings',
+      path: 'src/content/settings',
+      format: { data: 'yaml' },
+      schema: {
+        defaultFabric: fields.relationship({ label: 'Default fabric', collection: 'fabrics', validation: { isRequired: true } }),
+        calendly: fields.object(
+          {
+            coaching: fields.url({ label: 'Coaching' }),
+            discovery: fields.url({ label: 'Discovery call' }),
+            facilitation: fields.url({ label: 'Facilitation' }),
+            consulting: fields.url({ label: 'Consulting' }),
+          },
+          { label: 'Calendly booking links', description: 'The Calendly link for each booking option.' },
+        ),
+        bookingFallback: fields.text({
+          label: 'Message when a booking link is missing',
+          multiline: true,
+        }),
+        contactEmail: fields.text({ label: 'Contact email' }),
+        footer: fields.object(
+          {
+            websiteLabel: fields.text({ label: 'Website address shown in the footer' }),
+            privacyLabel: fields.text({ label: 'Privacy link text' }),
+            termsLabel: fields.text({ label: 'Terms link text' }),
+            companyDetails: fields.text({ label: 'Registered company details', multiline: true }),
+          },
+          { label: 'Footer' },
+        ),
+        blogCta: blogCta(),
+        seo: seo(),
+        ogImage: photo('Image shown when the site is shared on social media', 'settings'),
+      },
+    }),
+    settingsFr: singleton({
+      label: 'French settings',
+      path: 'src/content/fr/settings',
+      format: { data: 'yaml' },
+      schema: {
+        calendly: fields.object(
+          {
+            coaching: fields.url({ label: 'Coaching' }),
+            discovery: fields.url({ label: 'Discovery call' }),
+            facilitation: fields.url({ label: 'Facilitation' }),
+            consulting: fields.url({ label: 'Consulting' }),
+          },
+          {
+            label: 'French Calendly booking links',
+            description: 'Links to French versions of the booking types. Leave one empty to use the English calendar for that option; the booking page then says the calendar is in English.',
+          },
+        ),
+        bookingFallback: fields.text({ label: 'Message when a booking link is missing', multiline: true }),
+        footer: fields.object(
+          {
+            websiteLabel: fields.text({ label: 'Website address shown in the footer' }),
+            privacyLabel: fields.text({ label: 'Privacy link text' }),
+            termsLabel: fields.text({ label: 'Terms link text' }),
+            companyDetails: fields.text({ label: 'Registered company details', multiline: true }),
+          },
+          { label: 'Footer' },
+        ),
+        blogCta: blogCta(),
+        seo: seo(),
+      },
+    }),
+
+    ...en.pages,
+    homeFr: fr.pages.home,
+    coachingFr: fr.pages.coaching,
+    bookACallFr: fr.pages.bookACall,
+    storyFr: fr.pages.story,
+    faqFr: fr.pages.faq,
+    reviewsFr: fr.pages.reviews,
+    consultingFr: fr.pages.consulting,
+    facilitationFr: fr.pages.facilitation,
+    privacyFr: fr.pages.privacy,
+    termsFr: fr.pages.terms,
+  },
+
+  collections: {
+    faqs: en.text.faqs,
+    testimonials: en.text.testimonials,
+    posts: en.text.posts,
+    faqsFr: fr.text.faqs,
+    testimonialsFr: fr.text.testimonials,
+    postsFr: fr.text.posts,
+    fabrics: collection({
+      label: 'Fabrics',
+      path: 'src/content/fabrics/*',
+      slugField: 'name',
+      format: { data: 'yaml' },
+      schema: {
+        name: fields.slug({ name: { label: 'Name', validation: { isRequired: true } } }),
+        tile: fields.image({
+          label: 'Seamless tile (PNG, about 1200 × 1200)',
+          directory: 'src/assets/fabrics',
+          publicPath: '/src/assets/fabrics/',
+          validation: { isRequired: true },
+        }),
+      },
+    }),
+
   },
 });
