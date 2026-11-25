@@ -75,6 +75,7 @@ const { current, lang = 'en', switchHref } = Astro.props;
     font-size: 1rem;
     gap: var(--space-1);
     white-space: nowrap;
+    flex-shrink: 0;
   }
   /* Hannah's logo (the same image as the favicon); the name beside it is the link text */
   .wordmark__logo { display: block; width: auto; height: 32px; }
@@ -124,7 +125,7 @@ const { current, lang = 'en', switchHref } = Astro.props;
   @media (min-width: 1000px) {
     .site-nav li:has(+ .lang-switch) { margin-right: 50px; }
     /* French menu words are longer: slightly tighter spacing keeps it on one line */
-    :global(html[lang='fr']) .site-nav ul { gap: var(--space-2); }
+    :global(html[lang='fr']) .site-nav ul { gap: 12px; }
     :global(html[lang='fr']) .site-nav li:has(+ .lang-switch) { margin-right: 32px; }
   }
 

@@ -11,7 +11,8 @@
     "test:unit": "vitest run test/unit",
     "test:build": "astro build && vitest run test/build",
     "test": "npm run test:unit && npm run test:build",
-    "check": "astro check"
+    "check": "astro check",
+    "map": "node scripts/map/make-map.mjs en src/assets/content/pages/story/work-map.svg && node scripts/map/make-map.mjs fr src/assets/content/fr/pages/story/work-map.svg"
   },
   "dependencies": {
     "@astrojs/markdoc": "^2.1.5",
@@ -29,8 +30,12 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@types/react": "^19.3.0",
+    "d3-geo": "^3.1.1",
     "happy-dom": "^21.0.4",
+    "opentype.js": "^1.3.4",
+    "topojson-client": "^3.1.0",
     "typescript": "^6.0.3",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.1",
+    "world-atlas": "^2.0.2"
   }
 }
