@@ -5,6 +5,7 @@ export const NAV = [
   { key: 'faq', label: 'faq', href: '/faq' },
   { key: 'reviews', label: 'reviews', href: '/reviews' },
   { key: 'consulting', label: 'consulting', href: '/consulting' },
+  { key: 'facilitation', label: 'facilitation', href: '/facilitation' },
   { key: 'blog', label: 'blog', href: '/blog' },
   { key: 'book-a-call', label: 'book a call', href: '/book-a-call' },
 ] as const;

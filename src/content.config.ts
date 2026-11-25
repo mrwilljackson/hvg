@@ -9,7 +9,11 @@ const posts = defineCollection({
       title: z.string(),
       date: z.coerce.date(),
       summary: z.string().optional().default(''),
-      cover: z.object({ image: image(), alt: z.string() }),
+      // Optional: Keystatic leaves the image out (or null) when none is chosen
+      cover: z
+        .object({ image: image().nullish(), alt: z.string().nullish() })
+        .nullish()
+        .transform((c) => (c?.image ? { image: c.image, alt: c.alt ?? '' } : null)),
       draft: z.boolean().default(true),
     }),
 });

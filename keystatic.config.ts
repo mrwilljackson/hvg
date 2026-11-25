@@ -424,11 +424,16 @@ export default config({
               label: 'Cover photo',
               directory: 'src/assets/content/blog',
               publicPath: '../../assets/content/blog/',
-              validation: { isRequired: true },
             }),
-            alt: fields.text({ label: 'Description of the photo', validation: { isRequired: true } }),
+            alt: fields.text({
+              label: 'Description of the photo',
+              description: 'For people using screen readers. Leave empty if there is no photo.',
+            }),
           },
-          { label: 'Cover photo' },
+          {
+            label: 'Cover photo (optional)',
+            description: 'Without a photo, the post shows no picture at the top, and the blog page shows the fabric pattern in its place.',
+          },
         ),
         draft: fields.checkbox({
           label: 'Draft',

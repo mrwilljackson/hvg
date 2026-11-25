@@ -16,13 +16,17 @@ const posts = publishedPosts(await getCollection('posts'));
         {posts.map((post, i) => (
           <li class="col-md-6">
             <a class="post-card fabric-strip-bottom" href={`/blog/${post.id}`}>
-              <Image
-                src={post.data.cover.image}
-                alt={post.data.cover.alt}
-                widths={[480, 960]}
-                sizes="(min-width: 1000px) 468px, 100vw"
-                loading={i < 2 ? 'eager' : 'lazy'}
-              />
+              {post.data.cover ? (
+                <Image
+                  src={post.data.cover.image}
+                  alt={post.data.cover.alt}
+                  widths={[480, 960]}
+                  sizes="(min-width: 1000px) 468px, 100vw"
+                  loading={i < 2 ? 'eager' : 'lazy'}
+                />
+              ) : (
+                <span class="post-card__fabric" aria-hidden="true" />
+              )}
               <span class="post-card__text">
                 <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
                 <span class="post-card__title">{post.data.title}</span>
@@ -56,6 +60,8 @@ const posts = publishedPosts(await getCollection('posts'));
     padding-bottom: var(--card-strip);
   }
   .post-card :global(img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  /* A post with no cover photo shows the page's fabric in the photo's place */
+  .post-card__fabric { display: block; aspect-ratio: 3 / 2; background: var(--fabric) center / var(--fabric-size) repeat; }
   .post-card__text { display: grid; gap: var(--space-1); padding: var(--card-pad); }
   .post-card time { font-size: 0.875rem; color: var(--teal); }
   .post-card__title { font-size: 1.375rem; font-weight: 600; color: var(--navy); line-height: 1.3; }

@@ -50,7 +50,7 @@ import { readFileSync } from 'node:fs';
 describe('mobile menu panel', () => {
   it('scrolls within the viewport so every link is reachable in landscape', () => {
     const src = readFileSync('src/components/Header.astro', 'utf8');
-    const mobile = src.slice(src.indexOf('@media (max-width: 899px)'));
+    const mobile = src.slice(src.search(/@media \(max-width: \d+px\)/));
     const nav = mobile.match(/\.site-nav\s*\{[^}]*\}/)?.[0] ?? '';
     expect(nav).toMatch(/max-height:\s*calc\(100dvh - var\(--header-h\)\)/);
     expect(nav).toMatch(/overflow-y:\s*auto/);

@@ -8,3 +8,12 @@ describe('Keystatic blog date field', () => {
     expect(date).toMatch(/description:[^\n]*next time the site is (re)?built/i);
   });
 });
+
+describe('Keystatic blog cover photo', () => {
+  it('lets Hannah publish a post with no cover photo and no description', async () => {
+    const { default: config } = await import('../../keystatic.config');
+    const cover = (config.collections as any).posts.schema.cover;
+    expect(() => cover.fields.image.validate(null)).not.toThrow();
+    expect(() => cover.fields.alt.validate('')).not.toThrow();
+  });
+});

@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { distPath, exists, hrefs, page } from './helpers';
 
@@ -36,15 +37,46 @@ describe('blog', () => {
   });
 });
 
+// Checks every block Hannah has put in a published post, whatever the posts contain
 describe('insert blocks in blog posts', () => {
-  const m = main('/blog/welcome-to-my-blog');
-  it('draws the quote block from the chosen testimonial', () => {
-    expect(m).toMatch(/class="rt-quote[^"]*"[\s\S]*?It felt like exhaling\./);
+  const postsDir = 'src/content/posts';
+  const published = readdirSync(postsDir)
+    .filter((f) => f.endsWith('.mdoc'))
+    .map((f) => ({ slug: f.replace(/\.mdoc$/, ''), src: readFileSync(join(postsDir, f), 'utf8') }))
+    .filter((p) => !/^draft: true$/m.test(p.src))
+    .filter((p) => exists('blog', p.slug));
+  const tags = (src: string, name: string) =>
+    [...src.matchAll(new RegExp(`\\{% ${name} ([^%]*)/%\\}`, 'g'))].map((m) => m[1]);
+  const attr = (tag: string, key: string) => tag.match(new RegExp(`${key}="([^"]*)"`))?.[1] ?? '';
+  const field = (file: string, key: string) =>
+    readFileSync(file, 'utf8').match(new RegExp(`^${key}: "?(.*?)"?$`, 'm'))?.[1] ?? '';
+
+  it('builds at least one published post to check', () => {
+    expect(published.length).toBeGreaterThan(0);
   });
-  it('draws the book a call box with its preselected option', () => {
-    expect(m).toMatch(/class="rt-cta[^"]*"[\s\S]*?href="\/book-a-call\?type=discovery"/);
-  });
-  it('draws the FAQ block with its question and answer', () => {
-    expect(m).toMatch(/class="rt-faq[^"]*"[\s\S]*?How do I book a leadership discovery call\?[\s\S]*?complimentary discovery call/);
-  });
+
+  for (const post of published) {
+    const m = main(`/blog/${post.slug}`);
+    for (const tag of tags(post.src, 'quote')) {
+      const name = field(`src/content/testimonials/${attr(tag, 'testimonial')}.yaml`, 'name');
+      it(`${post.slug}: draws the quote block from ${name}`, () => {
+        expect(m).toMatch(new RegExp(`class="rt-quote[^"]*"[\\s\\S]*?rt-quote__cite">${name}`));
+      });
+    }
+    for (const tag of tags(post.src, 'bookCall')) {
+      const booking = attr(tag, 'booking');
+      const href = booking && booking !== 'none' ? `/book-a-call?type=${booking}` : '/book-a-call';
+      it(`${post.slug}: draws the book a call box linking to ${href}`, () => {
+        expect(m).toContain('class="rt-cta');
+        expect(hrefs(m)).toContain(href);
+      });
+    }
+    for (const tag of tags(post.src, 'faq')) {
+      const question = field(`src/content/faqs/${attr(tag, 'faq')}.yaml`, 'question');
+      it(`${post.slug}: draws the FAQ block "${question}"`, () => {
+        expect(m).toMatch(/class="rt-faq[^"]*"/);
+        expect(m).toContain(question.replace(/'/g, '&#39;'));
+      });
+    }
+  }
 });

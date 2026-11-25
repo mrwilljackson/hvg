@@ -8,7 +8,7 @@ const { current } = Astro.props;
 ---
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="wordmark" href="/">hannah gibbin</a>
+    <a class="wordmark" href="/"><img class="wordmark__logo" src="/favicon.png" alt="" width="31" height="32" />hannah gibbin</a>
     <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav">
       <span class="visually-hidden">Menu</span>
       <span class="menu-toggle__bars" aria-hidden="true"></span>
@@ -54,7 +54,10 @@ const { current } = Astro.props;
     font-weight: 500;
     text-decoration: none;
     font-size: 1rem;
+    gap: var(--space-1);
   }
+  /* Hannah's logo (the same image as the favicon); the name beside it is the link text */
+  .wordmark__logo { display: block; width: auto; height: 32px; }
   .site-nav ul {
     list-style: none;
     margin: 0;
@@ -64,6 +67,7 @@ const { current } = Astro.props;
     align-items: center;
   }
   .site-nav a {
+    white-space: nowrap;
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -87,6 +91,12 @@ const { current } = Astro.props;
   .site-nav__cta a:hover,
   .site-nav__cta a:focus-visible,
   .site-nav__cta a[aria-current='page'] { background: var(--navy); color: #fff; }
+
+  /* Desktop: 50px after the last menu item (blog), before the Book a call button.
+     Below 960px the full menu doesn't fit on one line, so the menu button takes over. */
+  @media (min-width: 960px) {
+    .site-nav li:has(+ .site-nav__cta) { margin-right: 50px; }
+  }
 
   .menu-toggle {
     display: none;
@@ -112,7 +122,7 @@ const { current } = Astro.props;
   .menu-toggle__bars::before { left: 0; top: -7px; }
   .menu-toggle__bars::after { left: 0; top: 7px; }
 
-  @media (max-width: 899px) {
+  @media (max-width: 959px) {
     .menu-toggle { display: block; }
     .site-nav {
       display: none;

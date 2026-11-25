@@ -20,15 +20,17 @@ const { Content } = await render(post);
         <div class="center-8">
           <p class="post__meta"><a href="/blog">blog</a> · <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time></p>
           <h1 class="post__title">{post.data.title}</h1>
-          <Image
-            class="post__cover"
-            src={post.data.cover.image}
-            alt={post.data.cover.alt}
-            widths={[640, 1280]}
-            sizes="(min-width: 1000px) 632px, 100vw"
-            loading="eager"
-            fetchpriority="high"
-          />
+          {post.data.cover && (
+            <Image
+              class="post__cover"
+              src={post.data.cover.image}
+              alt={post.data.cover.alt}
+              widths={[640, 1280]}
+              sizes="(min-width: 1000px) 632px, 100vw"
+              loading="eager"
+              fetchpriority="high"
+            />
+          )}
           <div class="post__body">
             <Content />
           </div>
