@@ -1,5 +1,5 @@
 ---
-import { NAV, type NavKey } from '../lib/nav';
+import { navItems, type NavKey } from '../lib/nav';
 
 interface Props {
   current?: NavKey;
@@ -15,7 +15,7 @@ const { current } = Astro.props;
     </button>
     <nav id="site-nav" class="site-nav" data-menu aria-label="Main">
       <ul>
-        {NAV.map((item) => (
+        {navItems('en').map((item) => (
           <li class={item.key === 'book-a-call' ? 'site-nav__cta' : undefined}>
             <a href={item.href} aria-current={item.key === current ? 'page' : undefined}>{item.label}</a>
           </li>

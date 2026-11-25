@@ -1,3 +1,5 @@
+import type { Lang } from './i18n';
+
 type PostLike = { data: { date: Date; draft: boolean } };
 
 /**
@@ -10,6 +12,6 @@ export function publishedPosts<T extends PostLike>(posts: T[], now: Date = new D
     .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 
-export function formatDate(date: Date): string {
-  return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+export function formatDate(date: Date, lang: Lang = 'en'): string {
+  return date.toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 }
