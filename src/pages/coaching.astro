@@ -53,4 +53,8 @@ const pools = testimonialPools(await getTestimonials());
 <style>
   .coaching-intro { padding-top: 0; }
   .packages { row-gap: var(--space-6); }
+  /* Coaching only: the intro text starts where the headline starts */
+  @media (min-width: 768px) {
+    .coaching-intro .container :global(.photo-text--overlap .photo-text__text) { padding-left: var(--quote-inset-start); }
+  }
 </style>

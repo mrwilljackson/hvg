@@ -47,7 +47,7 @@ const source = pageSource('home');
         {home.benefits.lines.map((line, i) => <li class={`benefits__line benefits__line--${i % 3}`}>{line}</li>)}
       </ul>
       <hr class="rule" />
-      <div class="pairs cards">
+      <div class="pairs cards home-pair-inset">
         {home.cards.map((card) => (
           <div><Card {...card} variant="orange" /></div>
         ))}
@@ -76,7 +76,7 @@ const source = pageSource('home');
   <section class="section">
     <div class="container">
       <hr class="rule" />
-      <div class="pairs cards">
+      <div class="pairs cards home-pair-inset">
         {home.services.map((card) => (
           <div><Card {...card} variant="orange" large /></div>
         ))}
@@ -94,6 +94,8 @@ const source = pageSource('home');
     :global(.hero.hero--home h1) { padding-left: var(--quote-inset-start); }
     /* …and "So do you." ends one column in from the right (one column plus a gutter) */
     :global(.hero.hero--home h1) { padding-right: calc(100% / 12 + var(--gutter) / 12); }
+    /* The FAQ and service panel pairs: the left panel starts a column in, the right one ends a column in */
+    .home-pair-inset { padding-inline: calc(100% / 12 + var(--gutter) / 12); }
   }
   .benefits__heading {
     text-align: center;
