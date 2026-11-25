@@ -12,7 +12,7 @@ const pools = testimonialPools(await getTestimonials());
 const source = pageSource('home');
 ---
 <BaseLayout seo={home.seo} fabric={home.fabric}>
-  <Hero line1={home.heroLine1} line2={home.heroLine2} overlap />
+  <Hero class="hero--home" line1={home.heroLine1} line2={home.heroLine2} overlap />
 
   <section class="section home-intro">
     <div class="container">
@@ -87,6 +87,14 @@ const source = pageSource('home');
 
 <style>
   .home-intro { padding-top: 0; }
+  /* Home only: the intro photo sits one column in from the left (columns 2–6) */
+  @media (min-width: 768px) {
+    .home-intro .container :global(.photo-text--overlap.photo-text--left .photo-text__photo) { grid-column: 2 / span 5; }
+    /* Home only: the headline starts one column further left than on other pages */
+    :global(.hero.hero--home h1) { padding-left: var(--quote-inset-start); }
+    /* …and "So do you." ends one column in from the right (one column plus a gutter) */
+    :global(.hero.hero--home h1) { padding-right: calc(100% / 12 + var(--gutter) / 12); }
+  }
   .benefits__heading {
     text-align: center;
     font-weight: 500;

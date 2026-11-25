@@ -4,10 +4,12 @@ interface Props {
   line2?: string | null;
   /** Leave room at the bottom for a photo that rises into the hero (desktop) */
   overlap?: boolean;
+  /** Extra class for page-specific tweaks */
+  class?: string;
 }
-const { line1, line2, overlap = false } = Astro.props;
+const { line1, line2, overlap = false, class: extra } = Astro.props;
 ---
-<section class:list={['hero fabric-wash', { 'hero--overlap': overlap }]}>
+<section class:list={['hero fabric-wash', extra, { 'hero--overlap': overlap }]}>
   <div class="container">
     <h1>
       <span class="hero__line1">{line1}</span>
