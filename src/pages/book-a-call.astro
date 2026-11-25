@@ -3,11 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import BookingBox from '../components/BookingBox.astro';
 import TestimonialPanel from '../components/TestimonialPanel.astro';
-import { getPage, getSettings, getTestimonials } from '../lib/content';
+import { getPage, getSettings, getTestimonials, getTextSettings } from '../lib/content';
 import { testimonialPools } from '../lib/testimonials';
 
 const book = await getPage('bookACall');
 const settings = await getSettings();
+const text = await getTextSettings('en');
 const pools = testimonialPools(await getTestimonials());
 ---
 <BaseLayout seo={book.seo} fabric={book.fabric} current="book-a-call">
@@ -19,8 +20,8 @@ const pools = testimonialPools(await getTestimonials());
         heading={book.boxHeading}
         optionsHeading={book.optionsHeading}
         options={book.options}
-        calendly={settings.calendly}
-        fallback={settings.bookingFallback}
+        calendly={text.calendly}
+        fallback={text.bookingFallback}
         contactEmail={settings.contactEmail}
       />
     </div>

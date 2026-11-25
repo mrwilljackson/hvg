@@ -1,24 +1,43 @@
 ---
 import { navItems, type NavKey } from '../lib/nav';
+import { pathFor, t, type Lang } from '../lib/i18n';
 
 interface Props {
   current?: NavKey;
+  lang?: Lang;
+  /** This page in the other language */
+  switchHref: string;
 }
-const { current } = Astro.props;
+const { current, lang = 'en', switchHref } = Astro.props;
 ---
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="wordmark" href="/"><img class="wordmark__logo" src="/favicon.png" alt="" width="31" height="32" />hannah gibbin</a>
+    <a class="wordmark" href={pathFor('home', lang)}><img class="wordmark__logo" src="/favicon.png" alt="" width="31" height="32" />hannah gibbin</a>
     <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav">
-      <span class="visually-hidden">Menu</span>
+      <span class="visually-hidden">{t(lang).menu}</span>
       <span class="menu-toggle__bars" aria-hidden="true"></span>
     </button>
     <nav id="site-nav" class="site-nav" data-menu aria-label="Main">
       <ul>
-        {navItems('en').map((item) => (
-          <li class={item.key === 'book-a-call' ? 'site-nav__cta' : undefined}>
-            <a href={item.href} aria-current={item.key === current ? 'page' : undefined}>{item.label}</a>
-          </li>
+        {navItems(lang).map((item) => (
+          <>
+            {item.key === 'book-a-call' && (
+              <li class="lang-switch">
+                {lang === 'en' ? (
+                  <>
+                    <span aria-current="true">EN</span> | <a href={switchHref} lang="fr" hreflang="fr">FR</a>
+                  </>
+                ) : (
+                  <>
+                    <a href={switchHref} lang="en" hreflang="en">EN</a> | <span aria-current="true">FR</span>
+                  </>
+                )}
+              </li>
+            )}
+            <li class={item.key === 'book-a-call' ? 'site-nav__cta' : undefined}>
+              <a href={item.href} aria-current={item.key === current ? 'page' : undefined}>{item.label}</a>
+            </li>
+          </>
         ))}
       </ul>
     </nav>
@@ -55,6 +74,7 @@ const { current } = Astro.props;
     text-decoration: none;
     font-size: 1rem;
     gap: var(--space-1);
+    white-space: nowrap;
   }
   /* Hannah's logo (the same image as the favicon); the name beside it is the link text */
   .wordmark__logo { display: block; width: auto; height: 32px; }
@@ -92,10 +112,17 @@ const { current } = Astro.props;
   .site-nav__cta a:focus-visible,
   .site-nav__cta a[aria-current='page'] { background: var(--navy); color: #fff; }
 
-  /* Desktop: 50px after the last menu item (blog), before the Book a call button.
-     Below 960px the full menu doesn't fit on one line, so the menu button takes over. */
-  @media (min-width: 960px) {
-    .site-nav li:has(+ .site-nav__cta) { margin-right: 50px; }
+  /* EN | FR: the current language marked, the other a link */
+  .lang-switch { display: flex; align-items: center; gap: 6px; font-size: 0.875rem; color: var(--nav-link); white-space: nowrap; }
+  .lang-switch a { min-height: 44px; display: inline-flex; align-items: center; color: var(--nav-link); text-decoration: none; }
+  .lang-switch a:hover,
+  .lang-switch a:focus-visible { color: var(--navy); }
+  .lang-switch [aria-current] { color: var(--teal); font-weight: 600; }
+
+  /* Desktop: 50px after the last menu item (blog), then EN | FR, then the Book a call button.
+     Below 1000px the full menu doesn't fit on one line, so the menu button takes over. */
+  @media (min-width: 1000px) {
+    .site-nav li:has(+ .lang-switch) { margin-right: 50px; }
   }
 
   .menu-toggle {
@@ -122,7 +149,7 @@ const { current } = Astro.props;
   .menu-toggle__bars::before { left: 0; top: -7px; }
   .menu-toggle__bars::after { left: 0; top: 7px; }
 
-  @media (max-width: 959px) {
+  @media (max-width: 999px) {
     .menu-toggle { display: block; }
     .site-nav {
       display: none;
@@ -141,6 +168,9 @@ const { current } = Astro.props;
     .site-nav ul { flex-direction: column; align-items: stretch; gap: 0; }
     .site-nav a { font-size: 1.0625rem; width: 100%; border-bottom: 1px solid var(--rule); }
     .site-nav__cta { margin-top: var(--space-2); }
+    /* Phone menu: the language switch sits under the list, centred */
+    .lang-switch { order: 99; justify-content: center; margin-top: var(--space-2); font-size: 1.0625rem; }
+    .site-nav .lang-switch a { width: auto; border-bottom: 0; }
     .site-nav__cta a { justify-content: center; min-height: 48px; border-bottom: 0; }
     .site-header[data-menu-open] .menu-toggle__bars { background: transparent; }
     .site-header[data-menu-open] .menu-toggle__bars::before { transform: translateY(7px) rotate(45deg); }

@@ -1,6 +1,8 @@
 ---
 import type { ImageMetadata } from 'astro';
 import { calendlyMockEnabled, type BookingOption } from '../lib/booking';
+import type { BookingLink } from '../lib/content';
+import { t as i18n, type Lang } from '../lib/i18n';
 import coachingIcon from '../assets/icons/coaching.png';
 import discoveryIcon from '../assets/icons/discovery.png';
 import facilitationIcon from '../assets/icons/facilitation.png';
@@ -10,11 +12,13 @@ interface Props {
   heading?: string | null;
   optionsHeading?: string | null;
   options: readonly { option: BookingOption; label: string; sublabel?: string | null }[];
-  calendly: Partial<Record<BookingOption, string | null>>;
+  calendly: Partial<Record<BookingOption, BookingLink>>;
   fallback?: string | null;
   contactEmail?: string | null;
+  lang?: Lang;
 }
-const { heading, optionsHeading, options, calendly, fallback, contactEmail } = Astro.props;
+const { heading, optionsHeading, options, calendly, fallback, contactEmail, lang = 'en' } = Astro.props;
+const words = i18n(lang);
 const mock = calendlyMockEnabled(import.meta.env);
 
 // Icons supplied by the designer (source/icons/), trimmed to 192px squares.
@@ -26,7 +30,14 @@ const ICONS: Record<BookingOption, ImageMetadata> = {
   consulting: consultingIcon,
 };
 ---
-<div class="booking" data-booking id="booking" data-mock={mock ? 'true' : undefined}>
+<div
+  class="booking"
+  data-booking
+  id="booking"
+  data-mock={mock ? 'true' : undefined}
+  data-failed-message={words.bookingFailed.message}
+  data-failed-link={words.bookingFailed.link}
+>
   {heading && <h2 class="booking__heading">{heading}</h2>}
   {optionsHeading && <p class="booking__label" id="booking-options">{optionsHeading}</p>}
   <div class="booking__options" role="radiogroup" aria-labelledby={optionsHeading ? 'booking-options' : undefined}>
@@ -37,7 +48,8 @@ const ICONS: Record<BookingOption, ImageMetadata> = {
         aria-checked="false"
         class="option"
         data-option={option}
-        data-url={calendly[option] ?? ''}
+        data-url={calendly[option]?.url ?? ''}
+        data-english={calendly[option]?.fallback ? 'true' : undefined}
       >
         <span class="option__icon" aria-hidden="true" style={`--icon: url(${ICONS[option].src})`}></span>
         <span class="option__label">{label}</span>
@@ -45,6 +57,7 @@ const ICONS: Record<BookingOption, ImageMetadata> = {
       </button>
     ))}
   </div>
+  <p class="booking__note" data-english-note hidden>{words.englishCalendarNote}</p>
   <div class="booking__embed" data-embed></div>
   <p class="booking__fallback" data-fallback hidden>
     {fallback}
@@ -105,6 +118,8 @@ const ICONS: Record<BookingOption, ImageMetadata> = {
   .option[aria-checked='true'] .option__icon { background: var(--ink); }
   .option__label { font-size: 1.375rem; font-weight: 500; }
   .option__sub { font-size: 0.875rem; }
+  .booking__note { margin: var(--space-4) 0 0; font-size: 0.875rem; text-align: center; }
+  .booking__note[hidden] { display: none; }
   .booking__embed { margin-top: var(--space-4); }
   .booking__embed:not(:has(.cal-mock)) { min-height: 700px; }
   .booking__embed[hidden] { display: none; }

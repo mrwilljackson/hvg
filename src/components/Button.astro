@@ -1,11 +1,13 @@
 ---
 import { bookingHref, type BookingOption } from '../lib/booking';
+import { langFromPath } from '../lib/i18n';
 
 interface Props {
   button: { label: string; href?: string | null; booking?: BookingOption | 'none' | null };
   variant?: 'teal' | 'orange';
 }
 const { button, variant = 'teal' } = Astro.props;
-const href = button.href?.trim() || bookingHref(button.booking);
+// A book a call button goes to the booking page in the language of the page it is on
+const href = button.href?.trim() || bookingHref(button.booking, langFromPath(Astro.url.pathname));
 ---
 <a class:list={['button', `button--${variant}`]} href={href}>{button.label}</a>

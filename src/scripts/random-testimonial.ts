@@ -1,6 +1,6 @@
 import { pickRandom } from '../lib/testimonials';
 
-type Quote = { quote: string; name: string; role?: string | null };
+type Quote = { quote: string; name: string; role?: string | null; translated?: boolean };
 
 /** Replace the server-rendered quote with a random one from the embedded pool. */
 export function initRandomTestimonial(root: HTMLElement, rand: () => number = Math.random): void {
@@ -14,4 +14,6 @@ export function initRandomTestimonial(root: HTMLElement, rand: () => number = Ma
   const cite = root.querySelector('[data-cite]');
   if (quote) quote.textContent = `“${choice.quote}”`;
   if (cite) cite.textContent = choice.role ? `${choice.name}, ${choice.role}` : choice.name;
+  const note = root.querySelector<HTMLElement>('[data-translated]');
+  if (note) note.hidden = !choice.translated;
 }

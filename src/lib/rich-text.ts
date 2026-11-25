@@ -1,4 +1,5 @@
 import Markdoc, { type Config, type Node, type RenderableTreeNode } from '@markdoc/markdoc';
+import { t as i18n, type Lang } from './i18n';
 import { bookingHref, BOOKING_OPTIONS, type BookingOption } from './booking';
 import type { Testimonial } from './content';
 
@@ -18,6 +19,8 @@ export interface RichTextFaq {
 }
 
 export interface RichTextContext {
+  /** The language of the page the text is on (English when not given) */
+  lang?: Lang;
   images?: Record<string, RichTextImage>;
   testimonials?: Record<string, Testimonial>;
   faqs?: Record<string, RichTextFaq>;
@@ -50,10 +53,12 @@ export function blockReferences(node: AnyNode): { testimonials: string[]; faqs: 
 const { Tag } = Markdoc;
 
 /** Quote block markup (shared by page text and blog posts). */
-export function quoteTag(t: Testimonial) {
+export function quoteTag(t: Testimonial, lang: Lang = 'en') {
   return new Tag('figure', { class: 'rt-quote fabric-strip-left' }, [
     new Tag('blockquote', { class: 'rt-quote__text' }, [`“${t.quote}”`]),
     new Tag('figcaption', { class: 'rt-quote__cite' }, [t.role ? `${t.name}, ${t.role}` : t.name]),
+    // A French quote Hannah hasn't yet checked with the client says it's a translation
+    ...(lang === 'fr' && t.translated ? [new Tag('p', { class: 'rt-quote__note' }, [i18n(lang).translatedNote])] : []),
   ]);
 }
 
@@ -66,12 +71,15 @@ function ctaLines(text: string) {
 }
 
 /** Book-a-call box markup (shared by page text and blog posts). */
-export function bookCallTag({ text, buttonLabel, booking }: { text?: string; buttonLabel?: string; booking?: string }) {
+export function bookCallTag(
+  { text, buttonLabel, booking }: { text?: string; buttonLabel?: string; booking?: string },
+  lang: Lang = 'en',
+) {
   const option = (booking ?? 'none') as BookingOption | 'none';
   return new Tag('aside', { class: 'rt-cta fabric-strip-left' }, [
     ...(text ? [new Tag('p', { class: 'rt-cta__text' }, ctaLines(String(text)))] : []),
     new Tag('p', { class: 'rt-cta__action' }, [
-      new Tag('a', { class: 'button button--teal', href: bookingHref(option) }, [String(buttonLabel || 'book a call here')]),
+      new Tag('a', { class: 'button button--teal', href: bookingHref(option, lang) }, [String(buttonLabel || 'book a call here')]),
     ]),
   ]);
 }
@@ -88,7 +96,8 @@ export function faqTag(f: RichTextFaq, ctx: RichTextContext) {
 export const tagHtml = (tag: RenderableTreeNode) => Markdoc.renderers.html(tag);
 
 function buildConfig(ctx: RichTextContext, allowFaq: boolean): Config {
-  const { images = {}, testimonials = {}, faqs = {} } = ctx;
+  const { images = {}, testimonials = {}, faqs = {}, lang = 'en' } = ctx;
+  const list = lang === 'fr' ? 'French ' : '';
   return {
     nodes: {
       image: {
@@ -118,8 +127,8 @@ function buildConfig(ctx: RichTextContext, allowFaq: boolean): Config {
         transform(n) {
           const slug = String(n.attributes.testimonial);
           const t = testimonials[slug];
-          if (!t) throw new Error(`Quote block refers to testimonial "${slug}", which no longer exists. Pick another in Keystatic.`);
-          return quoteTag(t);
+          if (!t) throw new Error(`Quote block refers to testimonial "${slug}", which is not in the ${list}testimonials. Pick another in Keystatic.`);
+          return quoteTag(t, lang);
         },
       },
       // Book a call box: a line of text and a button preselecting a booking option
@@ -131,7 +140,7 @@ function buildConfig(ctx: RichTextContext, allowFaq: boolean): Config {
           booking: { type: String, matches: ['none', ...BOOKING_OPTIONS] },
         },
         transform(n) {
-          return bookCallTag(n.attributes);
+          return bookCallTag(n.attributes, lang);
         },
       },
       ...(allowFaq
@@ -143,7 +152,7 @@ function buildConfig(ctx: RichTextContext, allowFaq: boolean): Config {
               transform(n) {
                 const slug = String(n.attributes.faq);
                 const f = faqs[slug];
-                if (!f) throw new Error(`FAQ block refers to FAQ "${slug}", which no longer exists. Pick another in Keystatic.`);
+                if (!f) throw new Error(`FAQ block refers to FAQ "${slug}", which is not in the ${list}FAQs. Pick another in Keystatic.`);
                 return faqTag(f, ctx);
               },
             },

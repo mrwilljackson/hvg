@@ -1,6 +1,7 @@
 ---
 /** Book-a-call box inside a blog post (Astro's Markdoc). Same markup as in page text. */
 import { bookCallTag, tagHtml } from '../../lib/rich-text';
+import { langFromPath } from '../../lib/i18n';
 
 interface Props {
   text?: string;
@@ -8,4 +9,4 @@ interface Props {
   booking?: string;
 }
 ---
-<Fragment set:html={tagHtml(bookCallTag(Astro.props))} />
+<Fragment set:html={tagHtml(bookCallTag(Astro.props, langFromPath(Astro.url.pathname)))} />

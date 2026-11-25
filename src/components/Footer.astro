@@ -2,23 +2,26 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/logo/hg-logo.png';
 import FabricBand from './FabricBand.astro';
-import type { Settings } from '../lib/content';
+import { getTextSettings } from '../lib/content';
+import { pathFor, t, type Lang } from '../lib/i18n';
 
 interface Props {
-  settings: Settings;
+  lang?: Lang;
 }
-const { footer } = Astro.props.settings;
+const { lang = 'en' } = Astro.props;
+const { footer } = await getTextSettings(lang);
+const words = t(lang).footer;
 ---
 <footer class="site-footer">
   <div class="site-footer__wash">
     <div class="container site-footer__inner">
-      <a href="/" class="site-footer__home">
+      <a href={pathFor('home', lang)} class="site-footer__home">
         <Image src={logo} alt="Hannah Gibbin" width={72} height={76} />
       </a>
-      {footer.websiteLabel && <a class="site-footer__site" href="/">{footer.websiteLabel}</a>}
+      {footer.websiteLabel && <a class="site-footer__site" href={pathFor('home', lang)}>{footer.websiteLabel}</a>}
       <ul class="site-footer__links">
-        <li><a href="/privacy">{footer.privacyLabel || 'privacy policy'}</a></li>
-        <li><a href="/terms">{footer.termsLabel || 'terms of use'}</a></li>
+        <li><a href={pathFor('privacy', lang)}>{footer.privacyLabel || words.privacy}</a></li>
+        <li><a href={pathFor('terms', lang)}>{footer.termsLabel || words.terms}</a></li>
         {footer.companyDetails && <li class="site-footer__company">{footer.companyDetails}</li>}
       </ul>
     </div>

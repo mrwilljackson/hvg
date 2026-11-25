@@ -7,33 +7,43 @@ import Seo from '../components/Seo.astro';
 import { getFabric, getSettings } from '../lib/content';
 import { fabricStyle } from '../lib/fabric';
 import type { NavKey } from '../lib/nav';
+import { otherLang, pathFor, ROUTES, t, type Lang, type RouteKey } from '../lib/i18n';
 
 interface Props {
   seo?: { title?: string | null; description?: string | null };
   fabric?: string | null;
   current?: NavKey;
+  lang?: Lang;
+  /** The page's address in each language it exists in (blog posts) */
+  alternates?: Partial<Record<Lang, string>>;
+  /** A fixed page: its addresses come from the route table */
+  route?: RouteKey;
 }
-const { seo, fabric, current } = Astro.props;
+const { seo, fabric, current, lang = 'en', route } = Astro.props;
+const alternates: Partial<Record<Lang, string>> = Astro.props.alternates ?? (route ? ROUTES[route] : {});
+// The switch goes to this page in the other language, or that language's home page
+const other = otherLang(lang);
+const switchHref = alternates[other] ?? pathFor('home', other);
 const settings = await getSettings();
 const style = await fabricStyle(await getFabric(fabric));
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="alternate" type="application/rss+xml" title="Hannah Gibbin blog" href="/rss.xml" />
-    <Seo settings={settings} title={seo?.title} description={seo?.description} />
+    <link rel="alternate" type="application/rss+xml" title="Hannah Gibbin blog" href={lang === 'fr' ? '/fr/rss.xml' : '/rss.xml'} />
+    <Seo settings={settings} title={seo?.title} description={seo?.description} lang={lang} alternates={alternates} />
   </head>
   <body style={style}>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <Header current={current} />
+    <a class="skip-link" href="#main">{t(lang).skipLink}</a>
+    <Header current={current} lang={lang} switchHref={switchHref} />
     <FabricBand />
     <main id="main">
       <slot />
     </main>
-    <Footer settings={settings} />
+    <Footer lang={lang} />
   </body>
 </html>

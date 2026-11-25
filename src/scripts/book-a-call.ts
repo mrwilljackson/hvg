@@ -13,6 +13,8 @@ export function initBookACall(root: HTMLElement, search: string, embed: Embed): 
   const radios = [...root.querySelectorAll<HTMLElement>('[role="radio"]')];
   const container = root.querySelector<HTMLElement>('[data-embed]');
   const fallback = root.querySelector<HTMLElement>('[data-fallback]');
+  // French page, option without its own French calendar: say the calendar is in English
+  const englishNote = root.querySelector<HTMLElement>('[data-english-note]');
   if (!radios.length || !container) return;
 
   const select = (radio: HTMLElement, focus = false) => {
@@ -27,6 +29,7 @@ export function initBookACall(root: HTMLElement, search: string, embed: Embed): 
     container.replaceChildren();
     container.hidden = !url && !mock;
     if (fallback) fallback.hidden = Boolean(url) || mock;
+    if (englishNote) englishNote.hidden = !(url && radio.dataset.english === 'true');
     if (url) embed(url, container);
     else if (mock) {
       const title = radio.querySelector('.option__label')?.textContent?.trim() || radio.textContent?.trim() || '';
@@ -71,8 +74,10 @@ function showCalendlyLink(url: string, container: HTMLElement): void {
   const p = document.createElement('p');
   const a = document.createElement('a');
   a.href = url;
-  a.textContent = 'Open it on Calendly';
-  p.append("The booking calendar didn't load. ", a, '.');
+  // The wording comes from the booking box, so it follows the page language
+  const words = container.closest<HTMLElement>('[data-booking]')?.dataset;
+  a.textContent = words?.failedLink ?? 'Open it on Calendly';
+  p.append(`${words?.failedMessage ?? "The booking calendar didn't load."} `, a, '.');
   container.replaceChildren(p);
 }
 

@@ -42,7 +42,6 @@ const en = {
   skipLink: 'Skip to content',
   menu: 'Menu',
   bookACall: 'book a call',
-  contentTba: 'Content TBA',
   notFound: {
     title: 'Page not found',
     message: "Sorry, that page doesn't exist or has moved.",
@@ -61,7 +60,6 @@ const fr: Dictionary = {
   skipLink: 'Aller au contenu',
   menu: 'Menu',
   bookACall: 'prendre rendez-vous',
-  contentTba: 'Contenu à venir',
   notFound: {
     title: 'Page introuvable',
     message: "Désolée, cette page n'existe pas ou a été déplacée.",

@@ -5,7 +5,8 @@ import { page } from './helpers';
 const NAV = ['my story', 'coaching', 'faq', 'reviews', 'consulting', 'facilitation', 'blog', 'book a call'];
 
 function navLinks(html: string) {
-  const nav = html.match(/<nav[^>]*id="site-nav"[\s\S]*?<\/nav>/)?.[0] ?? '';
+  // The menu's links, leaving out the EN | FR language switch
+  const nav = (html.match(/<nav[^>]*id="site-nav"[\s\S]*?<\/nav>/)?.[0] ?? '').replace(/<li class="lang-switch[\s\S]*?<\/li>/, '');
   return [...nav.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].map((m) => ({ attrs: m[1], text: m[2].replace(/<[^>]+>/g, '').trim() }));
 }
 
