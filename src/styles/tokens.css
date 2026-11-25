@@ -34,6 +34,9 @@
      Page text on Story/FAQ etc. uses the same insets so it lines up with the quote. */
   --quote-inset-start: calc(var(--space-6) + var(--quote-strip));
   --quote-inset-end: var(--space-6);
+  /* Where body text starts inside a full-width container on desktop: one grid column
+     and gutter, then the quote inset. A % here is of the container, so it holds at any width. */
+  --text-start: calc(100% / 12 + var(--gutter) / 12 + var(--quote-inset-start));
   /* How far an intro photo rises into the faded hero on desktop */
   --hero-overlap: 96px;
   /* Space between two cards side by side */

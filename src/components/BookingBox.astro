@@ -185,9 +185,9 @@ const ICONS: Record<BookingOption, ImageMetadata> = {
     .booking__embed :global(.cal-mock__details) { border-bottom: 0; border-right: 1px solid #e3e3e8; }
     .booking__embed :global(.cal-mock__times) { border-top: 0; min-width: 200px; max-height: 420px; overflow-y: auto; }
   }
-  @media (min-width: 1000px) {
-    /* One grid column + gutter, plus the usual padding (130px at full width) */
-    .booking { --booking-pad: calc((var(--container) - 11 * var(--gutter)) / 12 + var(--gutter) + var(--space-6)); }
+  @media (min-width: 768px) {
+    /* The form starts where the headline and body text start (less the 2px border) */
+    .booking { --booking-pad: calc(var(--text-start) - 2px); }
   }
   @media (max-width: 767px) {
     .booking { --booking-pad: var(--space-2); padding: var(--space-3) var(--booking-pad) 0; }

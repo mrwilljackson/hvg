@@ -22,6 +22,10 @@ const { line1, line2, overlap = false } = Astro.props;
     .hero--overlap { padding-bottom: calc(var(--hero-overlap) + var(--space-4)); }
   }
   h1 { margin: 0; }
+  /* The headline starts where the page's body text starts */
+  @media (min-width: 768px) {
+    h1 { padding-left: var(--text-start); }
+  }
   .hero__line1 { display: block; }
   .hero__line2 { display: block; text-align: right; color: var(--navy); font-weight: 600; }
 </style>

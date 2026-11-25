@@ -38,6 +38,12 @@ const posts = publishedPosts(await getCollection('posts'));
 
 <style>
   .posts { list-style: none; margin: 0; padding: 0; row-gap: var(--space-6); }
+  /* Cards start where the headline starts, with the matching inset on the right */
+  @media (min-width: 768px) {
+    .blog-list .container > * {
+      padding-inline: var(--text-start) calc(100% / 12 + var(--gutter) / 12 + var(--quote-inset-end));
+    }
+  }
   .post-card {
     display: flex;
     flex-direction: column;
