@@ -137,6 +137,7 @@ export async function buildDocuments(read: KeystaticContent, upload: Upload): Pr
     return out;
   };
 
+  const englishPosts = new Map(read.posts.en.map((p) => [p.slug, { draft: Boolean(p.entry.draft) }]));
   const docs: SanityDocument[] = [];
 
   for (const lang of LANGS) {
@@ -185,7 +186,14 @@ export async function buildDocuments(read: KeystaticContent, upload: Upload): Pr
           fields[k] = v;
         }
       }
-      if (entry.translationOf) fields.translationOf = ref(`post-en-${entry.translationOf}`);
+      if (entry.translationOf) {
+        const twin = englishPosts.get(entry.translationOf);
+        if (!twin) throw new Error(`${id}: translationOf "${entry.translationOf}" is not an English post`);
+        // A draft-only twin has no published document yet, so the reference cannot be strong.
+        fields.translationOf = twin.draft
+          ? { ...ref(`post-en-${entry.translationOf}`), _weak: true, _strengthenOnPublish: { type: 'post' } }
+          : ref(`post-en-${entry.translationOf}`);
+      }
       docs.push({
         _id: entry.draft ? `drafts.${id}` : id,
         _type: 'post',

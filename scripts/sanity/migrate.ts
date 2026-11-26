@@ -6,6 +6,7 @@ import { createReader } from '@keystatic/core/reader';
 import keystaticConfig from '../../keystatic.config';
 import { PAGE_TYPES, type PageKey } from '../../studio/schemas/pages';
 import { buildDocuments, type Entries, type KeystaticContent, type Lang } from './build-documents';
+import { contentTypeFor } from './content-type';
 import { readEnv } from './env';
 
 /*
@@ -69,7 +70,7 @@ async function upload(relativePath: string): Promise<string> {
     return existing;
   }
   // SVGs are uploaded as images too, which is how the schema holds them.
-  const asset = await client.assets.upload('image', createReadStream(file), { filename });
+  const asset = await client.assets.upload('image', createReadStream(file), { filename, contentType: contentTypeFor(file) });
   created++;
   return asset._id;
 }

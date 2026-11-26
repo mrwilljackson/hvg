@@ -121,6 +121,25 @@ describe('buildDocuments', () => {
     expect(byId('post-fr-bonjour').translationOf).toEqual({ _type: 'reference', _ref: 'post-en-hello' });
   });
 
+  it('makes translationOf weak when the English twin is only a draft, and refuses an unknown twin', async () => {
+    const c = content();
+    c.posts.fr.push({
+      slug: 'brouillon',
+      entry: { title: 'B', date: '2026-03-01', translationOf: 'wip', cover: { image: null, alt: '' }, draft: true, content: md('x') },
+    });
+    const { byId } = await build(c);
+    expect(byId('drafts.post-fr-brouillon').translationOf).toEqual({
+      _type: 'reference',
+      _ref: 'post-en-wip',
+      _weak: true,
+      _strengthenOnPublish: { type: 'post' },
+    });
+    expect(byId('post-fr-bonjour').translationOf).toEqual({ _type: 'reference', _ref: 'post-en-hello' });
+    const d = content();
+    d.posts.fr[0].entry.translationOf = 'nope';
+    await expect(build(d)).rejects.toThrow('post-fr-bonjour: translationOf "nope" is not an English post');
+  });
+
   it('points settings and pages at fabrics, and leaves a missing fabric out', async () => {
     const { byId } = await build();
     expect(byId('settings').defaultFabric).toEqual({ _type: 'reference', _ref: 'fabric-kente' });

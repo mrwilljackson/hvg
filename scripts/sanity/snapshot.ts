@@ -3,12 +3,11 @@ import { createClient } from '@sanity/client';
 import { CONTENT_QUERY } from '../../src/lib/content-query';
 import { readEnv } from './env';
 
-/** Writes what the site would fetch, published only, to test/fixtures/content.json (sorted by _id so diffs stay small). */
-const env = readEnv(['PUBLIC_SANITY_PROJECT_ID'], ['PUBLIC_SANITY_DATASET', 'SANITY_WRITE_TOKEN']);
+/** Writes what the site would fetch, published only, with no token (the dataset is public), to test/fixtures/content.json (sorted by _id so diffs stay small). */
+const env = readEnv(['PUBLIC_SANITY_PROJECT_ID'], ['PUBLIC_SANITY_DATASET']);
 const client = createClient({
   projectId: env.PUBLIC_SANITY_PROJECT_ID,
   dataset: env.PUBLIC_SANITY_DATASET ?? 'production',
-  token: env.SANITY_WRITE_TOKEN,
   apiVersion: '2025-02-19',
   useCdn: false,
   perspective: 'published',
