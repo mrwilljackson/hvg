@@ -1,0 +1,58 @@
+import { describe, expect, it } from 'vitest';
+import { photo } from '../schemas/fields';
+import { PAGE_TYPES } from '../schemas/pages';
+import { schemaTypes } from '../schemas';
+
+const PAGE_KEYS = ['home', 'coaching', 'bookACall', 'story', 'faq', 'reviews', 'consulting', 'facilitation', 'privacy', 'terms'];
+
+const type = (name: string): any => {
+  const found = (schemaTypes as any[]).find((t) => t.name === name);
+  if (!found) throw new Error(`no schema type ${name}`);
+  return found;
+};
+const field = (t: any, name: string): any => {
+  const found = t.fields.find((f: any) => f.name === name);
+  if (!found) throw new Error(`no field ${name} on ${t.name}`);
+  return found;
+};
+
+describe('schemas', () => {
+  it('has a document type for every page key', () => {
+    expect(Object.keys(PAGE_TYPES).sort()).toEqual([...PAGE_KEYS].sort());
+    for (const key of PAGE_KEYS) expect(type(PAGE_TYPES[key as keyof typeof PAGE_TYPES]).type).toBe('document');
+  });
+
+  it('keeps FAQ blocks out of FAQ answers, and in post bodies', () => {
+    const members = (f: any) => f.of.map((m: any) => m.name ?? m.type);
+    expect(members(field(type('faq'), 'answer'))).not.toContain('faqBlock');
+    expect(members(field(type('post'), 'content'))).toContain('faqBlock');
+  });
+
+  it('limits translationOf to English posts, by the edited document language', () => {
+    const f = field(type('post'), 'translationOf');
+    expect(f.type).toBe('reference');
+    expect(f.to).toEqual([{ type: 'post' }]);
+    expect(f.options.filter({ document: { language: 'en' } })).toEqual({ filter: 'language == $lang', params: { lang: 'en' } });
+    // A French post still offers English posts only.
+    expect(f.options.filter({ document: { language: 'fr' } }).params).toEqual({ lang: 'en' });
+  });
+
+  it('shows the testimonial translated tick only in French', () => {
+    const f = field(type('testimonial'), 'translated');
+    expect(f.type).toBe('boolean');
+    expect(f.hidden({ document: { language: 'en' } })).toBe(true);
+    expect(f.hidden({ document: { language: 'fr' } })).toBe(false);
+  });
+
+  it('gives every photo a hotspot', () => {
+    expect(photo('photo', 'Photo').options.hotspot).toBe(true);
+    const seen: any[] = [];
+    const walk = (f: any) => {
+      if (f.type === 'image' && f.fields?.some((x: any) => x.name === 'alt') && f.name !== 'inlineImage') seen.push(f);
+      for (const child of [...(f.fields ?? []), ...(f.of ?? [])]) walk(child);
+    };
+    for (const t of schemaTypes as any[]) for (const f of t.fields ?? []) walk(f);
+    expect(seen.length).toBeGreaterThanOrEqual(4);
+    for (const f of seen) expect(f.options?.hotspot, f.name).toBe(true);
+  });
+});

@@ -4,5 +4,6 @@ import { getViteConfig } from 'astro/config';
 export default getViteConfig({
   test: {
     environment: 'node',
+    exclude: ['**/node_modules/**', 'studio/**'],
   },
 });
