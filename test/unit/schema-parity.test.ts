@@ -1,8 +1,20 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import keystatic, { BOOKING_SELECT_OPTIONS } from '../../keystatic.config';
-import { schemaTypes } from '../../studio/schemas';
-import { PAGE_TYPES } from '../../studio/schemas/pages';
-import { BOOKING_SELECT_OPTIONS as STUDIO_BOOKING } from '../../studio/shared/booking';
+
+/*
+ * The Studio is its own package with its own node_modules, which the site's
+ * install does not fetch. Fail loudly, with the fix, rather than skipping or
+ * dying on a module-resolution error from inside studio/schemas.
+ */
+if (!existsSync(new URL('../../studio/node_modules/sanity', import.meta.url))) {
+  throw new Error(
+    'schema-parity needs the Studio dependencies, which are not installed. Run `cd studio && npm ci`, then run the tests again.',
+  );
+}
+const { schemaTypes } = await import('../../studio/schemas');
+const { PAGE_TYPES } = await import('../../studio/schemas/pages');
+const { BOOKING_SELECT_OPTIONS: STUDIO_BOOKING } = await import('../../studio/shared/booking');
 
 /*
  * The Sanity schemas must carry every field Keystatic has, while both exist.
