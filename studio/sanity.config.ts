@@ -19,7 +19,7 @@ export default defineConfig({
   document: {
     newDocumentOptions: (prev, { creationContext }) =>
       creationContext.type === 'global'
-        ? prev.filter((o) => languageTemplates.some((t) => t.id === o.templateId))
+        ? prev.filter((o) => o.templateId === 'fabric' || languageTemplates.some((t) => t.id === o.templateId))
         : prev,
     actions: (prev, { schemaType }) =>
       SINGLETON_TYPES.includes(schemaType) ? prev.filter((a) => a.action && SINGLETON_ACTIONS.has(a.action)) : prev,

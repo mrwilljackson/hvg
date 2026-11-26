@@ -65,7 +65,7 @@ export const structure: StructureResolver = (S) =>
     .items(
       MENU.map((group) =>
         S.listItem()
-          .id(group.title.toLowerCase().replace(/ /g, '-'))
+          .id(group.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'))
           .title(group.title)
           .child(
             S.list()

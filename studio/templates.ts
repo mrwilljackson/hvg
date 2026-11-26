@@ -14,8 +14,8 @@ export const languageTemplates: Template[] = TYPES.flatMap((type) =>
   })),
 );
 
-/** Keep the built-in templates out of the way: only language templates may create a document. */
+/** Replace the built-in templates of the language-bearing types; keep every other type's (fabric) so its list can still create. */
 export const getTemplates = (prev: Template[] = []): Template[] => [
-  ...prev.filter((t) => !(TYPES as readonly string[]).includes(t.schemaType) && t.id !== t.schemaType),
+  ...prev.filter((t) => !(TYPES as readonly string[]).includes(t.schemaType)),
   ...languageTemplates,
 ];

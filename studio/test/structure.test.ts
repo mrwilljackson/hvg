@@ -3,6 +3,7 @@ import { getTemplates } from '../templates';
 import { MENU, structure } from '../structure';
 
 const KEYS = ['home', 'coaching', 'bookACall', 'story', 'faq', 'reviews', 'consulting', 'facilitation', 'privacy', 'terms'];
+const DEFAULTS = ['faq', 'testimonial', 'post', 'fabric'].map((t) => ({ id: t, title: t, schemaType: t, value: {} }));
 const group = (title: string) => MENU.find((g) => g.title === title)!;
 
 describe('Studio menu', () => {
@@ -46,17 +47,36 @@ describe('Studio menu', () => {
       schema: createSchema({ name: 'default', types: schemaTypes }),
       document: { resolveNewDocumentOptions: () => [] },
       getClient: () => ({}),
-      templates: getTemplates(),
+      templates: getTemplates(DEFAULTS),
       i18n: { t: (k: string) => k },
     } as never;
     const S = createStructureBuilder({ source } as never);
     const root = structure(S, {} as never) as { serialize: (o?: unknown) => { items: { title: string }[] } };
-    const out = root.serialize({ path: [], index: 0 });
-    expect(out.items.map((i) => i.title)).toEqual(MENU.map((g) => g.title));
+    const out = root.serialize({ path: [], index: 0 }) as any;
+    expect(out.items.map((i: any) => i.title)).toEqual(MENU.map((g) => g.title));
+    const child = (item: any, _i: number) => item.child;
+    const listOf = (title: string) => child(out.items.find((i: any) => i.title === title), 0);
+
+    const settings = listOf('Settings');
+    const fabrics = settings.items.find((i: any) => i.title === 'Fabrics');
+    const fabricList = child(fabrics, 2);
+    const fl: any = (await fabricList('fabric', { parent: settings, index: 2, id: 'fabric' } as never)).serialize({ path: [], index: 0 });
+    expect(fl.type).toBe('documentList');
+    expect(fl.options.params).toEqual({ type: 'fabric' });
+
+    const en = listOf('English content');
+    const faqs = child(en.items[0], 0);
+    expect(faqs.options.filter).toBe('_type == $t && language == "en"');
+    expect(faqs.initialValueTemplates.map((t: any) => t.templateId)).toEqual(['faq-en']);
   });
 });
 
 describe('language templates', () => {
+  it('keeps the default fabric template so Fabrics can still create documents', () => {
+    expect(getTemplates(DEFAULTS).some((t) => t.schemaType === 'fabric')).toBe(true);
+    expect(getTemplates(DEFAULTS).some((t) => t.id === 'faq')).toBe(false);
+  });
+
   it('presets language on faq, testimonial and post', () => {
     const t = getTemplates();
     for (const type of ['faq', 'testimonial', 'post']) {
