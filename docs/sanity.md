@@ -57,11 +57,15 @@ Will creates the webhook at sanity.io/manage, under API, then Webhooks:
 2. Set the filter to:
 
    ```
-   !(_id in path("drafts.**"))
+   !(_id in path("drafts.**")) && !(_id in path("versions.**")) && !(_type match "sanity.*") && !(_id in path("_.**"))
    ```
 
-   This ignores drafts, so only published changes rebuild the site.
+   Only published documents rebuild the site. Drafts (`drafts.`), release versions (`versions.`), uploaded images and files (`sanity.*` types) and Sanity's own records, such as releases (`_.`), are ignored.
 3. Set the URL to the Vercel deploy hook URL, with the method POST.
+
+## Get told when a build fails
+
+In Vercel, under your account's Settings, then Notifications, turn on notifications for failed deployments. A build stops when content is broken, for example a page that points at an FAQ that was never published. The build log names the document and field that stopped it.
 
 ## Invite Hannah
 
@@ -73,6 +77,8 @@ Will invites Hannah by email in the project's members settings at sanity.io/mana
 2. A Vercel deployment starts within a minute.
 3. The change is live when the deployment finishes.
 
+Before Hannah starts, open each document type in the Studio and look for documents marked as having unpublished changes. A draft left over from the migration would overwrite the live content if anyone published it. Discard any such draft.
+
 ## Commands
 
 Run these from the `site/` folder.
@@ -83,7 +89,7 @@ npm run check:translations  # lists English content with no French version
 npm run map                 # regenerates the work map SVGs
 ```
 
-**Snapshot.** Unit tests, and the blog and French blog build tests for their expectations, read `test/fixtures/content.json` (through `CONTENT_SNAPSHOT=1`), not the network. Run `npm run sanity:snapshot` after content changes that tests depend on, then commit the file.
+**Snapshot.** Unit tests, and the blog and French blog build tests for their expectations, read `test/fixtures/content.json` (through `CONTENT_SNAPSHOT=1`), not the network. Run `npm run sanity:snapshot` after content changes that tests depend on, then commit the file. If the build tests fail after Hannah edits content, run `npm run sanity:snapshot` and commit.
 
 **Work map.** `npm run map` writes `scripts/map/out/en.svg` and `scripts/map/out/fr.svg`. Will uploads each by hand in the Studio: open the Story page in English or French, find the map in the Text field (a Photo block) and replace its image. Sanity serves SVGs as uploaded.
 
@@ -96,4 +102,4 @@ This part is for Hannah.
 3. Make your edit. Sanity saves a draft as you type.
 4. Click Publish. The site rebuilds and your change is live within a few minutes.
 
-Drafts never reach the site. Only published documents do. To see what English content still needs a French version, ask Will to run the translation check.
+Drafts never reach the site. Only published documents do. If your change isn't live after 10 minutes, tell Will. To see what English content still needs a French version, ask Will to run the translation check.
