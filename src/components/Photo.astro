@@ -1,5 +1,6 @@
 ---
 import { focusPosition, imageSet } from '../lib/images';
+import Img from './Img.astro';
 import type { Photo } from '../lib/content-types';
 
 interface Props {
@@ -13,15 +14,11 @@ const widths = [400, 760, 1140];
 const img = imageSet(photo, widths);
 ---
 <figure class="photo">
-  <img
-    src={img.src}
-    srcset={img.srcset}
-    width={img.width}
-    height={img.height}
+  <Img
+    {...img}
     alt={photo.alt}
     sizes={sizes}
     style={`object-position: ${focusPosition(photo)}`}
-    decoding="async"
     loading={eager ? 'eager' : 'lazy'}
     fetchpriority={eager ? 'high' : undefined}
   />

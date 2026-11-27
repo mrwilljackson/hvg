@@ -42,8 +42,16 @@ export function imageSet(img: SanityImage, widths: number[], opts: { quality?: n
   };
 }
 
-/** CSS object-position from the image's hotspot; the centre when it has none. */
+/** The old focus keywords, by the hotspot the migration set for each. */
+const KEYWORDS: Record<string, string> = { '50% 50%': 'center', '50% 0%': 'top', '50% 100%': 'bottom', '0% 50%': 'left', '100% 50%': 'right' };
+
+/**
+ * CSS object-position from the image's hotspot; the centre when it has none.
+ * A hotspot at one of the old focus positions is written as its keyword, so the
+ * markup stays what it was before the move to Sanity.
+ */
 export function focusPosition(img: SanityImage): string {
   const h = img.hotspot;
-  return h ? `${h.x * 100}% ${h.y * 100}%` : '50% 50%';
+  const position = h ? `${h.x * 100}% ${h.y * 100}%` : '50% 50%';
+  return KEYWORDS[position] ?? position;
 }

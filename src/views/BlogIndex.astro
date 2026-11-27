@@ -1,5 +1,6 @@
 ---
 import { imageSet } from '../lib/images';
+import Img from '../components/Img.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import { bookCallHtml } from '../lib/rich-text';
@@ -25,12 +26,11 @@ const cta = (await getTextSettings(lang)).blogCta;
           <li class="col-md-6">
             <a class="post-card fabric-strip-bottom" href={postPath(post.slug, lang)}>
               {post.data.cover ? (
-                <img
+                <Img
                   {...imageSet(post.data.cover.image, [480, 960])}
                   alt={post.data.cover.alt}
                   sizes="(min-width: 1000px) 468px, 100vw"
                   loading={i < 2 ? 'eager' : 'lazy'}
-                  decoding="async"
                 />
               ) : (
                 <span class="post-card__fabric" aria-hidden="true" />

@@ -1,0 +1,7 @@
+---
+// A plain <img> with the markup astro:assets' <Image> wrote: src and srcset first,
+// then the caller's attributes (its scope attribute among them, as ="true"), then
+// decoding, width and height, and class last. No <style> here, so no scope of its own.
+const { src, srcset, width, height, class: className, ...rest } = Astro.props;
+---
+<img src={src} srcset={srcset} {...rest} decoding="async" width={width} height={height} class={className} />

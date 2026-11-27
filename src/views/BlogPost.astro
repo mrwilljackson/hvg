@@ -1,5 +1,6 @@
 ---
 import { imageSet } from '../lib/images';
+import Img from '../components/Img.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
 import { formatDate, type Post } from '../lib/posts';
@@ -33,14 +34,13 @@ const bodyHtml = renderRichText(post.body, { ...ctx, blog: true }, `post-${lang}
           <p class="post__meta"><a href={pathFor('blog', lang)}>blog</a> · <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date, lang)}</time></p>
           <h1 class="post__title">{post.data.title}</h1>
           {post.data.cover && (
-            <img
+            <Img
               class="post__cover"
               {...imageSet(post.data.cover.image, [640, 1280])}
               alt={post.data.cover.alt}
               sizes="(min-width: 1000px) 632px, 100vw"
               loading="eager"
               fetchpriority="high"
-              decoding="async"
             />
           )}
           <div class="post__body" set:html={bodyHtml} />

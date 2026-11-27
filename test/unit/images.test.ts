@@ -38,11 +38,19 @@ describe('imageSet', () => {
 });
 
 describe('focusPosition', () => {
-  it('maps the hotspot to percentages', () => {
-    expect(focusPosition(jpg({ hotspot: { x: 0.5, y: 0, width: 1, height: 1 } }))).toBe('50% 0%');
+  const at = (x: number, y: number) => focusPosition(jpg({ hotspot: { x, y, width: 1, height: 1 } }));
+  it('maps a hotspot that is not one of the old keywords to percentages', () => {
+    expect(at(0.3, 0.25)).toBe('30% 25%');
   });
-  it('is the centre with no hotspot', () => {
-    expect(focusPosition(jpg())).toBe('50% 50%');
+  it('writes the old focus keyword for the five hotspots the migration set from one', () => {
+    expect(at(0.5, 0.5)).toBe('center');
+    expect(at(0.5, 0)).toBe('top');
+    expect(at(0.5, 1)).toBe('bottom');
+    expect(at(0, 0.5)).toBe('left');
+    expect(at(1, 0.5)).toBe('right');
+  });
+  it('is the centre keyword with no hotspot, as the old default was', () => {
+    expect(focusPosition(jpg())).toBe('center');
   });
 });
 
