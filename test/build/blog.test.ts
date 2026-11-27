@@ -34,7 +34,7 @@ describe('blog', () => {
   it('shows the post with an optimised inline image and a book a call link', () => {
     const m = main('/blog/welcome-to-my-blog');
     const article = m.match(/<div class="post__body[\s\S]*?<aside class="post__cta/)?.[0] ?? '';
-    expect(article).toMatch(/<img[^>]+src="\/_astro\//);
+    expect(article).toMatch(/<img[^>]+src="https:\/\/cdn\.sanity\.io\/images\/[^"]+auto=format/);
     expect(hrefs(m).some((h) => h.startsWith('/book-a-call'))).toBe(true);
   });
 

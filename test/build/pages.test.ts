@@ -55,7 +55,7 @@ describe('story page map', () => {
     const firstParagraph = article.match(/<p>(?:(?!<\/p>)[\s\S])*From Bolivia to Ecuador[\s\S]*?<\/p>/)?.[0] ?? '';
     expect(firstParagraph).not.toBe('');
     const after = article.slice(article.indexOf(firstParagraph) + firstParagraph.length);
-    expect(after).toMatch(/^\s*<p><img[^>]*src="[^"]*work-map[^"]*\.svg"[^>]*alt="Map of [^"]+"/);
+    expect(after).toMatch(/^\s*<p><img[^>]*src="https:\/\/cdn\.sanity\.io\/images\/[^"]+\.svg"[^>]*alt="Map of [^"]+"/);
   });
 });
 

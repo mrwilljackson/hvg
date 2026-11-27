@@ -29,6 +29,6 @@ describe('home page', () => {
   });
 
   it('shows the intro and experience photos as optimised images', () => {
-    expect((main.match(/<img[^>]+src="\/_astro\//g) ?? []).length).toBe(2);
+    expect((main.match(/<img[^>]+src="https:\/\/cdn\.sanity\.io\/images\/[^"]+auto=format/g) ?? []).length).toBe(2);
   });
 });
