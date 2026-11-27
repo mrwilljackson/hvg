@@ -1,5 +1,5 @@
 import { defineField, defineType } from 'sanity';
-import { language, required, richText, slug, SLUG_NOTE, str, tick, txt } from './fields';
+import { language, required, richText, FAQ_SLUG_NOTE, POST_SLUG_NOTE, slug, str, TESTIMONIAL_SLUG_NOTE, tick, txt } from './fields';
 
 const frenchOnly = ({ document }: { document?: { [key: string]: unknown } }) => document?.language !== 'fr';
 
@@ -10,7 +10,7 @@ export const faq = defineType({
   fields: [
     language(),
     str('question', 'Question', { required: true }),
-    slug(SLUG_NOTE('how-do-i-book')),
+    slug(FAQ_SLUG_NOTE('how-do-i-book')),
     richText('answer', 'Answer', { faqBlock: false }),
   ],
   preview: { select: { title: 'question', subtitle: 'language' } },
@@ -23,7 +23,7 @@ export const testimonial = defineType({
   fields: [
     language(),
     str('name', 'Name', { required: true }),
-    slug(SLUG_NOTE('roseline-clarity')),
+    slug(TESTIMONIAL_SLUG_NOTE('roseline-clarity')),
     str('role', 'Role and organisation'),
     txt('quote', 'Quote', { required: true }),
     tick('homeFeature', 'Home page feature', { description: 'The home page shows one of the ticked quotes at random.' }),
@@ -45,7 +45,7 @@ export const post = defineType({
   fields: [
     language(),
     str('title', 'Title', { required: true }),
-    slug(SLUG_NOTE('my-first-post')),
+    slug(POST_SLUG_NOTE),
     defineField({
       name: 'date',
       title: 'Date',

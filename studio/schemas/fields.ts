@@ -154,9 +154,18 @@ export const languageFilter = ({ document }: { document?: { [key: string]: unkno
   params: { lang: document?.language },
 });
 
-export const SLUG_NOTE = (example: string) =>
-  `English: must be unique, e.g. "${example}". Do not change it later: quote and FAQ blocks find it by this name. ` +
-  `French: must be exactly the English version's slug, e.g. "${example}", so quote and FAQ blocks find it in both languages. Do not change it.`;
+/** FAQs: the slug is the question's anchor on the FAQ page, and pairs a French FAQ with its English twin. */
+export const FAQ_SLUG_NOTE = (example: string) =>
+  `English: must be unique, e.g. "${example}". It is the question's address on the FAQ page (…/faq#${example}), so changing it breaks existing links. ` +
+  `French: use exactly the English version's slug, e.g. "${example}". That is how the two are paired as translations.`;
+
+/** Testimonials: the slug pairs a French testimonial with its English twin. */
+export const TESTIMONIAL_SLUG_NOTE = (example: string) =>
+  `English: must be unique, e.g. "${example}". ` +
+  `French: use exactly the English version's slug, e.g. "${example}". That is how the two are paired as translations.`;
+
+/** Posts: French posts have their own slugs and pair through "English version of this post". */
+export const POST_SLUG_NOTE = "The post's address. Changing it breaks existing links. A French post has its own French slug.";
 
 /** A slug that only has to be unique within its language, so a French document can share its English twin's slug. */
 export const slug = (description: string) =>

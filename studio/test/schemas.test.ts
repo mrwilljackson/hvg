@@ -56,3 +56,22 @@ describe('schemas', () => {
     for (const f of seen) expect(f.options?.hotspot, f.name).toBe(true);
   });
 });
+
+describe('slug notes', () => {
+  const note = (t: string) => field(type(t), 'slug').description as string;
+
+  it('tells a post its French version has its own French slug', () => {
+    expect(note('post')).toBe("The post's address. Changing it breaks existing links. A French post has its own French slug.");
+  });
+
+  it('tells FAQs the slug is the anchor on the FAQ page, and pairs the French twin', () => {
+    expect(note('faq')).toContain('changing it breaks existing links');
+    expect(note('faq')).toContain('exactly the English version');
+    expect(note('faq')).not.toContain('blocks find it');
+  });
+
+  it('tells testimonials the French slug pairs the twins, without the out-of-date block reason', () => {
+    expect(note('testimonial')).toContain('exactly the English version');
+    expect(note('testimonial')).not.toContain('blocks find it');
+  });
+});
