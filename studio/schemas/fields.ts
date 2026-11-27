@@ -270,9 +270,18 @@ export const richText = (name: string, title: string, { faqBlock = true }: { faq
         name: 'bookCallBlock',
         title: 'Book a call box',
         description: 'A short line of text with a "book a call" button.',
+        // Keystatic's English wording. An initial value cannot see the document's
+        // language from inside Portable Text, so French posts start in English too.
+        initialValue: {
+          text: 'Interested to journey together? Let’s have a conversation.',
+          buttonLabel: 'book a call here',
+          booking: 'none',
+        },
         fields: [
           txt('text', 'Text'),
-          str('buttonLabel', 'Button text', { required: true }),
+          str('buttonLabel', 'Button text', {
+            description: 'Leave empty for the usual wording: "book a call here", or "prendre rendez-vous" in French.',
+          }),
           bookingSelect('booking', 'Booking option', 'Which option is already selected on the Book a call page.'),
         ],
         preview: { select: { title: 'text' } },

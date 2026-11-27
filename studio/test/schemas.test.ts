@@ -94,6 +94,22 @@ describe('buttons', () => {
   });
 });
 
+describe('book a call block', () => {
+  const block = () => field(type('post'), 'content').of.find((m: any) => m.name === 'bookCallBlock');
+
+  it("starts with Keystatic's English text and button text", () => {
+    expect(block().initialValue).toEqual({
+      text: 'Interested to journey together? Let’s have a conversation.',
+      buttonLabel: 'book a call here',
+      booking: 'none',
+    });
+  });
+
+  it('leaves the button text optional: an empty one shows the language default', () => {
+    expect(isRequired(block().fields.find((f: any) => f.name === 'buttonLabel'))).toBe(false);
+  });
+});
+
 describe('inline photos', () => {
   it('have no crop or hotspot (Keystatic had neither for photos in text)', () => {
     const inline = field(type('post'), 'content').of.find((m: any) => m.name === 'inlineImage');
