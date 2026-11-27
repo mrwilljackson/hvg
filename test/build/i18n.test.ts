@@ -71,18 +71,21 @@ describe('the language switch', () => {
 
 describe('French blog', () => {
   const list = page('/fr/blog');
-  const frPosts = readdirSync('src/content/fr/posts').map((f) => readFileSync(join('src/content/fr/posts', f), 'utf8'));
-  const published = frPosts.filter((p) => /^draft: false$/m.test(p));
+  const snapshot: { _type: string; language?: string; slug?: { current: string }; date?: string }[] = JSON.parse(
+    readFileSync('test/fixtures/content.json', 'utf8'),
+  );
+  // The snapshot holds published posts only; a post dated in the future is built from its date
+  const frPosts = snapshot.filter((d) => d._type === 'post' && d.language === 'fr');
+  const shown = (d: (typeof frPosts)[number]) => new Date(String(d.date)).getTime() <= Date.now();
 
   it('lists only published French posts, and the French feed matches', () => {
     const rss = readFileSync(distPath('fr', 'rss.xml'), 'utf8');
-    for (const file of readdirSync('src/content/fr/posts')) {
-      const slug = file.replace(/\.mdoc$/, '');
-      const shown = /^draft: false$/m.test(readFileSync(join('src/content/fr/posts', file), 'utf8'));
-      expect(list.includes(`href="/fr/blog/${slug}"`), slug).toBe(shown);
-      expect(rss.includes(`/fr/blog/${slug}/`), slug).toBe(shown);
+    for (const post of frPosts) {
+      const slug = String(post.slug?.current);
+      expect(list.includes(`href="/fr/blog/${slug}"`), slug).toBe(shown(post));
+      expect(rss.includes(`/fr/blog/${slug}/`), slug).toBe(shown(post));
     }
-    expect(published.length).toBeGreaterThan(0);
+    expect(frPosts.filter(shown).length).toBeGreaterThan(0);
   });
 
   it('links each French post to its English twin', () => {

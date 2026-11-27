@@ -1,13 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import react from '@astrojs/react';
-import keystatic from '@keystatic/astro';
 import { ROUTES, canonicalPath } from './src/lib/i18n.ts';
-
-// Keystatic (local mode) only runs under `astro dev`. Production builds are
-// fully static with no /keystatic admin route.
-const isDev = process.argv.includes('dev');
 
 const SITE = 'https://www.hannahgibbin.com';
 /** @param {string} path */
@@ -31,5 +25,5 @@ export default defineConfig({
         const links = ALTERNATES.get(trim(new URL(item.url).pathname));
         return links ? { ...item, links } : item;
       },
-    }), ...(isDev ? [react(), keystatic()] : [])],
+    })],
 });

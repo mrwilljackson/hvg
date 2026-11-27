@@ -17,11 +17,10 @@ Will does the setup below once. Hannah only needs the last section.
 | `PUBLIC_SANITY_DATASET` | `site/.env` and Vercel (default `production`) | the site build, `sanity:snapshot` |
 | `SANITY_STUDIO_PROJECT_ID` | `studio/.env` | the Studio (`studio/sanity.config.ts`, `studio/sanity.cli.ts`) |
 | `SANITY_STUDIO_DATASET` | `studio/.env` | the Studio (default `production`) |
-| `SANITY_WRITE_TOKEN` | `site/.env` only | `npm run sanity:migrate` only |
 
 Both `.env` files are git-ignored. `site/.env.example` shows the site's variables.
 
-Never put `SANITY_WRITE_TOKEN` in Vercel or in the repo. Once the migration is final, Will can revoke the token in the Sanity project's API settings.
+The write token the migration used is no longer needed. Will can revoke it in the Sanity project's API settings.
 
 ## Set up the Studio
 
@@ -79,13 +78,12 @@ Will invites Hannah by email in the project's members settings at sanity.io/mana
 Run these from the `site/` folder.
 
 ```bash
-npm run sanity:migrate      # one-off: copies the old content into Sanity (needs SANITY_WRITE_TOKEN)
 npm run sanity:snapshot     # refreshes test/fixtures/content.json
 npm run check:translations  # lists English content with no French version
 npm run map                 # regenerates the work map SVGs
 ```
 
-**Snapshot.** Unit tests read `test/fixtures/content.json` (through `CONTENT_SNAPSHOT=1`), not the network. Run `npm run sanity:snapshot` after content changes that tests depend on, then commit the file.
+**Snapshot.** Unit tests, and the blog and French blog build tests for their expectations, read `test/fixtures/content.json` (through `CONTENT_SNAPSHOT=1`), not the network. Run `npm run sanity:snapshot` after content changes that tests depend on, then commit the file.
 
 **Work map.** `npm run map` writes `scripts/map/out/en.svg` and `scripts/map/out/fr.svg`. Will uploads each by hand in the Studio: open the Story page in English or French, find the map in the Text field (a Photo block) and replace its image. Sanity serves SVGs as uploaded.
 

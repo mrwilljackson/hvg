@@ -1,5 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { distPath, exists, hrefs, page } from './helpers';
 
@@ -43,19 +42,18 @@ describe('blog', () => {
   });
 });
 
-// Checks every block Hannah has put in a published post, whatever the posts contain
+// Checks every block Hannah has put in a published post, whatever the posts contain.
+// Expectations come from the committed snapshot of the Sanity content.
+type Doc = { _id: string; _type: string; language?: string; slug?: { current: string }; [k: string]: any };
+const snapshot: Doc[] = JSON.parse(readFileSync('test/fixtures/content.json', 'utf8'));
+const byId = new Map(snapshot.map((d) => [d._id, d]));
+
 describe('insert blocks in blog posts', () => {
-  const postsDir = 'src/content/posts';
-  const published = readdirSync(postsDir)
-    .filter((f) => f.endsWith('.mdoc'))
-    .map((f) => ({ slug: f.replace(/\.mdoc$/, ''), src: readFileSync(join(postsDir, f), 'utf8') }))
-    .filter((p) => !/^draft: true$/m.test(p.src))
+  const published = snapshot
+    .filter((d) => d._type === 'post' && d.language === 'en')
+    .map((d) => ({ slug: String(d.slug?.current), blocks: (d.content ?? []) as Doc[] }))
     .filter((p) => exists('blog', p.slug));
-  const tags = (src: string, name: string) =>
-    [...src.matchAll(new RegExp(`\\{% ${name} ([^%]*)/%\\}`, 'g'))].map((m) => m[1]);
-  const attr = (tag: string, key: string) => tag.match(new RegExp(`${key}="([^"]*)"`))?.[1] ?? '';
-  const field = (file: string, key: string) =>
-    readFileSync(file, 'utf8').match(new RegExp(`^${key}: "?(.*?)"?$`, 'm'))?.[1] ?? '';
+  const ofType = (blocks: Doc[], type: string) => blocks.filter((b) => b._type === type);
 
   it('builds at least one published post to check', () => {
     expect(published.length).toBeGreaterThan(0);
@@ -63,23 +61,25 @@ describe('insert blocks in blog posts', () => {
 
   for (const post of published) {
     const m = main(`/blog/${post.slug}`);
-    for (const tag of tags(post.src, 'quote')) {
-      const name = field(`src/content/testimonials/${attr(tag, 'testimonial')}.yaml`, 'name');
+    for (const block of ofType(post.blocks, 'quoteBlock')) {
+      const name = String(byId.get(block.testimonial._ref)?.name ?? '');
       it(`${post.slug}: draws the quote block from ${name}`, () => {
+        expect(name).not.toBe('');
         expect(m).toMatch(new RegExp(`class="rt-quote[^"]*"[\\s\\S]*?rt-quote__cite">${name}`));
       });
     }
-    for (const tag of tags(post.src, 'bookCall')) {
-      const booking = attr(tag, 'booking');
-      const href = booking && booking !== 'none' ? `/book-a-call?type=${booking}` : '/book-a-call';
+    for (const block of ofType(post.blocks, 'bookCallBlock')) {
+      const booking = String(block.booking ?? 'none');
+      const href = booking !== 'none' ? `/book-a-call?type=${booking}` : '/book-a-call';
       it(`${post.slug}: draws the book a call box linking to ${href}`, () => {
         expect(m).toContain('class="rt-cta');
         expect(hrefs(m)).toContain(href);
       });
     }
-    for (const tag of tags(post.src, 'faq')) {
-      const question = field(`src/content/faqs/${attr(tag, 'faq')}.yaml`, 'question');
+    for (const block of ofType(post.blocks, 'faqBlock')) {
+      const question = String(byId.get(block.faq._ref)?.question ?? '');
       it(`${post.slug}: draws the FAQ block "${question}"`, () => {
+        expect(question).not.toBe('');
         expect(m).toMatch(/class="rt-faq[^"]*"/);
         expect(m).toContain(question.replace(/'/g, '&#39;'));
       });

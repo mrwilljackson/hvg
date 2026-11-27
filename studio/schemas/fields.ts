@@ -3,7 +3,7 @@ import { BOOKING_SELECT_OPTIONS } from '../shared/booking';
 
 /*
  * Field builders shared by the document types. Labels and descriptions are
- * copied from keystatic.config.ts so Hannah sees the same wording.
+ * the wording Hannah has always seen.
  */
 
 export const required = <R extends { required: () => R }>(rule: R): R => rule.required();

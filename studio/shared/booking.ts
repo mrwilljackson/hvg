@@ -1,4 +1,4 @@
-/** The booking options Hannah can pick in the Studio, mirroring BOOKING_SELECT_OPTIONS in keystatic.config.ts. */
+/** The booking options Hannah can pick in the Studio. */
 export const BOOKING_SELECT_OPTIONS = [
   { title: 'None (opens on Discovery call)', value: 'none' },
   { title: 'Coaching', value: 'coaching' },
