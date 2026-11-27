@@ -20,13 +20,12 @@ const FABRIC = /(--fabric:\s*url\()[^)]*(\))/g;
 const OG_IMAGE = /<meta\b[^>]*\sproperty="og:image"[^>]*>/gi;
 const CONTENT = /(\scontent)=(?:"[^"]*"|'[^']*'|[^\s"'>]+)/i;
 
-/** The HTML or XML with the allowed differences blanked to X and whitespace between tags removed. */
+/** The HTML or XML with the allowed differences blanked to X. Whitespace is compared as written. */
 export function normalise(html: string): string {
   return html
     .replace(IMAGE_TAG, (tag) => tag.replace(IMAGE_ATTR, '$1="X"'))
     .replace(FABRIC, '$1X$2')
-    .replace(OG_IMAGE, (tag) => tag.replace(CONTENT, '$1="X"'))
-    .replace(/>\s+</g, '><');
+    .replace(OG_IMAGE, (tag) => tag.replace(CONTENT, '$1="X"'));
 }
 
 function builtFiles(root: string): string[] {

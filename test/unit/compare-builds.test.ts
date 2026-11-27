@@ -61,8 +61,14 @@ describe('compareBuilds', () => {
 });
 
 describe('normalise', () => {
-  it('collapses whitespace between tags only', () => {
-    expect(normalise('<p>a  b</p>\n   <p>c</p>')).toBe('<p>a  b</p><p>c</p>');
+  it('reports a lost space between two marks', () => {
+    const a = dist({ 'index.html': '<p><strong>bold</strong> <em>italic</em></p>' });
+    const b = dist({ 'index.html': '<p><strong>bold</strong><em>italic</em></p>' });
+    expect(compareBuilds(a, b).differing).toEqual(['index.html']);
+  });
+
+  it('keeps whitespace between tags', () => {
+    expect(normalise('<p>a</p>\n   <p>c</p>')).toBe('<p>a</p>\n   <p>c</p>');
   });
 
   it('leaves width and height on elements other than img and source', () => {
