@@ -136,6 +136,13 @@ describe('inline photos', () => {
     const inline = field(type('post'), 'content').of.find((m: any) => m.name === 'inlineImage');
     expect(inline.options?.hotspot).toBe(false);
   });
+
+  it('call the title a tooltip, which is what it is on pages', () => {
+    const inline = field(type('post'), 'content').of.find((m: any) => m.name === 'inlineImage');
+    const title = inline.fields.find((f: any) => f.name === 'title');
+    expect(title.title).toBe('Tooltip (optional)');
+    expect(title.description).toMatch(/hover/i);
+  });
 });
 
 describe('slug notes', () => {

@@ -258,7 +258,12 @@ export const richText = (name: string, title: string, { faqBlock = true }: { faq
             description: 'Describe the photo for people who cannot see it.',
             validation: required,
           }),
-          defineField({ name: 'title', title: 'Caption (optional)', type: 'string' }),
+          defineField({
+            name: 'title',
+            title: 'Tooltip (optional)',
+            type: 'string',
+            description: 'Shown when someone hovers over the photo on a page. Blog posts do not show it.',
+          }),
         ],
       }),
       defineArrayMember({

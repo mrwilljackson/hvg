@@ -7,7 +7,8 @@ export { CONTENT_QUERY };
 
 export const sanityConfig = {
   projectId: (import.meta.env?.PUBLIC_SANITY_PROJECT_ID ?? process.env.PUBLIC_SANITY_PROJECT_ID) as string,
-  dataset: (import.meta.env?.PUBLIC_SANITY_DATASET ?? process.env.PUBLIC_SANITY_DATASET ?? 'production') as string,
+  // An empty value (`PUBLIC_SANITY_DATASET=` in .env or Vercel) means unset too
+  dataset: (import.meta.env?.PUBLIC_SANITY_DATASET || process.env.PUBLIC_SANITY_DATASET || 'production') as string,
 };
 
 export const client = createClient({
