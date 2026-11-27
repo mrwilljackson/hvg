@@ -157,4 +157,13 @@ describe('getPosts', () => {
     expect(en.map((p) => p.slug)).toContain(fr.data.translationOf);
     expect(Array.isArray(fr.body)).toBe(true);
   });
+
+  it("carries each post's document id, for error messages that name it", async () => {
+    for (const lang of ['en', 'fr'] as const) {
+      for (const p of await getPosts(lang, new Date('2030-01-01'))) {
+        expect(find(p.id)?._type).toBe('post');
+        expect(find(p.id).slug.current).toBe(p.slug);
+      }
+    }
+  });
 });

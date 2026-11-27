@@ -24,7 +24,7 @@ if (twin) alternates[lang === 'en' ? 'fr' : 'en'] = twin;
 else alternates[lang === 'en' ? 'fr' : 'en'] = undefined;
 const switchTo = switchTarget(twin, lang);
 const ctx = await richTextContext([post.body], lang);
-const bodyHtml = renderRichText(post.body, { ...ctx, blog: true }, `post-${lang}-${post.slug}`);
+const bodyHtml = renderRichText(post.body, { ...ctx, blog: true }, post.id);
 ---
 <BaseLayout seo={{ title: post.data.title, description: post.data.summary }} current="blog" lang={lang} alternates={alternates} switchTo={switchTo}>
   <article class="post section">

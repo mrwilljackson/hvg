@@ -27,7 +27,7 @@ const intro = page.intro;
 const ctx = await richTextContext([intro, ...faqs.map((f) => f.answer)], lang);
 const introHtml = intro.length ? renderRichText(intro, ctx, pageSource('faq', lang)) : '';
 const hasIntro = /<(p|h2|h3|ul|ol|figure|aside|section|img)\b/.test(introHtml);
-const items = faqs.map((f) => ({ slug: f.slug, question: f.question, html: renderFaqAnswer(f.answer, ctx, `faq-${lang}-${f.slug}`) }));
+const items = faqs.map((f) => ({ slug: f.slug, question: f.question, html: renderFaqAnswer(f.answer, ctx, f.id) }));
 
 // FAQ markup for Google: plain-text answers
 const plain = (html: string) =>

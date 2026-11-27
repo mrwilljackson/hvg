@@ -31,9 +31,9 @@ export interface RichTextContext {
   blog?: boolean;
   /** Keyed by Sanity asset id */
   images?: Record<string, RichTextImage>;
-  /** Keyed by document id (`testimonial-<lang>-<slug>`), which a quote block references */
+  /** Keyed by document `_id`, which a quote block references */
   testimonials?: Record<string, Testimonial>;
-  /** Keyed by document id (`faq-<lang>-<slug>`), which an FAQ block references */
+  /** Keyed by document `_id`, which an FAQ block references */
   faqs?: Record<string, RichTextFaq>;
 }
 

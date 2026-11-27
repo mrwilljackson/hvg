@@ -4,6 +4,8 @@ import type { Lang } from './i18n';
 import { loadContent } from './sanity';
 
 export type Post = {
+  /** The Sanity document id, which error messages name */
+  id: string;
   slug: string;
   data: {
     title: string;
@@ -33,6 +35,7 @@ export async function getPosts(lang: Lang, now: Date = new Date()): Promise<Post
   const posts = store.ofType('post', lang).map((d): Post => {
     const twin = d.translationOf?._ref ? store.byId.get(d.translationOf._ref) : undefined;
     return {
+      id: d._id,
       slug: String(d.slug?.current ?? ''),
       data: {
         title: String(d.title ?? ''),
