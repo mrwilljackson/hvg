@@ -72,7 +72,7 @@ The work-map generator (`npm run map`) writes its SVGs to `scripts/map/out/` ins
 
 **Fetching.** The build fetches all content in one query, once per build, and every page reads from that cached result.
 
-**Migration.** A one-off script reads the current content with the Keystatic reader, converts Markdoc to Portable Text, uploads every image once, and writes every document with fixed IDs using `createOrReplace`, so it can safely run again. A comparison script builds both versions of the site and diffs every page's HTML. It ignores only the values of `src`, `srcset`, `width` and `height` on images, and the fabric tile URL in `--fabric`, since those necessarily change. Keystatic is removed only once that diff is clean.
+**Migration.** A one-off script reads the current content with the Keystatic reader, converts Markdoc to Portable Text, uploads every image once, and writes every document with fixed IDs using `createOrReplace`, so it can safely run again. A comparison script builds both versions of the site and diffs every page's HTML. It ignores only the values of `src`, `srcset`, `width` and `height` on images, the fabric tile URL in `--fabric`, and the `og:image` URL, since those necessarily change. Keystatic is removed only once that diff is clean.
 
 **Translation checker.** `npm run check:translations` keeps its job and its wording, reading from Sanity instead of files.
 

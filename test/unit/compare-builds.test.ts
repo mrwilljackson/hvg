@@ -40,6 +40,19 @@ describe('compareBuilds', () => {
     expect(compareBuilds(a, b).differing).toEqual(['index.html']);
   });
 
+  it('counts pages that differ only in the og:image URL as the same, but still reports og:image:alt', () => {
+    const og = (url: string, alt: string) => `<head><meta property="og:image" content="${url}"><meta property="og:image:alt" content="${alt}"></head>`;
+    const a = dist({ 'index.html': og('https://www.hannahgibbin.com/_astro/og.jpg', 'Hannah'), 'fr/index.html': og('/a.jpg', 'Hannah') });
+    const b = dist({ 'index.html': og('https://cdn.sanity.io/images/og.jpg?w=1200', 'Hannah'), 'fr/index.html': og('/a.jpg', 'Anna') });
+    expect(compareBuilds(a, b).differing).toEqual(['fr/index.html']);
+  });
+
+  it('compares the XML files too: feeds and the sitemap', () => {
+    const a = dist({ 'rss.xml': '<rss><item><title>Hello</title></item></rss>', 'sitemap-index.xml': '<sitemapindex/>', 'sitemap-0.xml': '<urlset/>' });
+    const b = dist({ 'rss.xml': '<rss><item><title>Hullo</title></item></rss>', 'sitemap-index.xml': '<sitemapindex/>', 'fr/rss.xml': '<rss/>' });
+    expect(compareBuilds(a, b)).toEqual({ onlyInA: ['sitemap-0.xml'], onlyInB: ['fr/rss.xml'], differing: ['rss.xml'] });
+  });
+
   it('reports a page missing on either side', () => {
     const a = dist({ 'index.html': page(''), 'en/blog/old/index.html': page('') });
     const b = dist({ 'index.html': page(''), 'en/blog/new/index.html': page('') });

@@ -1,7 +1,8 @@
 // Proves the Sanity build matches the Keystatic one. Given two dist folders, lists
-// every HTML file present in one but not the other, and every file whose normalised
-// HTML differs. Normalising blanks only what the migration is allowed to change:
-// src, srcset, width and height on img and source, and the --fabric tile URL.
+// every HTML or XML file (pages, feeds, sitemap) present in one but not the other,
+// and every file whose normalised text differs. Normalising blanks only what the
+// migration is allowed to change: src, srcset, width and height on img and source,
+// the --fabric tile URL, and the og:image URL.
 // Run from site/: npx tsx scripts/sanity/compare-builds.ts ../site-keystatic/dist dist
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
@@ -16,25 +17,28 @@ export interface Comparison {
 const IMAGE_TAG = /<(img|source)\b[^>]*>/gi;
 const IMAGE_ATTR = /(\s(?:src|srcset|width|height))=(?:"[^"]*"|'[^']*'|[^\s"'>]+)/gi;
 const FABRIC = /(--fabric:\s*url\()[^)]*(\))/g;
+const OG_IMAGE = /<meta\b[^>]*\sproperty="og:image"[^>]*>/gi;
+const CONTENT = /(\scontent)=(?:"[^"]*"|'[^']*'|[^\s"'>]+)/i;
 
-/** The HTML with the allowed differences blanked to X and whitespace between tags removed. */
+/** The HTML or XML with the allowed differences blanked to X and whitespace between tags removed. */
 export function normalise(html: string): string {
   return html
     .replace(IMAGE_TAG, (tag) => tag.replace(IMAGE_ATTR, '$1="X"'))
     .replace(FABRIC, '$1X$2')
+    .replace(OG_IMAGE, (tag) => tag.replace(CONTENT, '$1="X"'))
     .replace(/>\s+</g, '><');
 }
 
-function htmlFiles(root: string): string[] {
+function builtFiles(root: string): string[] {
   return (readdirSync(root, { recursive: true, withFileTypes: true }) as import('node:fs').Dirent[])
-    .filter((e) => e.isFile() && e.name.endsWith('.html'))
+    .filter((e) => e.isFile() && /\.(html|xml)$/.test(e.name))
     .map((e) => relative(root, join(e.parentPath, e.name)).split(sep).join('/'))
     .sort();
 }
 
 export function compareBuilds(a: string, b: string): Comparison {
-  const inA = htmlFiles(a);
-  const inB = htmlFiles(b);
+  const inA = builtFiles(a);
+  const inB = builtFiles(b);
   const setA = new Set(inA);
   const setB = new Set(inB);
   return {
