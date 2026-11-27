@@ -2,9 +2,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "fabric-fabric-01",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "fabric",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "name": "Fabric 01",
     "slug": {
       "_type": "slug",
@@ -21,9 +21,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "fabric-fabric-02",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "fabric",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "name": "Fabric 02",
     "slug": {
       "_type": "slug",
@@ -40,9 +40,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "fabric-fabric-03",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "fabric",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "name": "Fabric 03",
     "slug": {
       "_type": "slug",
@@ -59,9 +59,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "fabric-fabric-04",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "fabric",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "name": "Fabric 04",
     "slug": {
       "_type": "slug",
@@ -78,9 +78,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "fabric-fabric-05",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "fabric",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "name": "Fabric 05",
     "slug": {
       "_type": "slug",
@@ -97,9 +97,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "fabric-fabric-06",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "fabric",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "name": "Fabric 06",
     "slug": {
       "_type": "slug",
@@ -116,9 +116,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "fabric-fabric-07",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "fabric",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "name": "Fabric 07",
     "slug": {
       "_type": "slug",
@@ -135,9 +135,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "faq-en-how-do-i-book-a-leadership-discovery-call",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "faq",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "answer": [
       {
         "_key": "k2",
@@ -198,9 +198,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "faq-en-how-do-i-choose-the-right-coach-for-humanitarian-work",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "faq",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "answer": [
       {
         "_key": "k2",
@@ -241,9 +241,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "faq-en-how-much-does-executive-coaching-cost-and-is-it-worth-the-investment",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "faq",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "answer": [
       {
         "_key": "k2",
@@ -270,9 +270,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "faq-en-what-are-the-benefits-of-leadership-coaching-for-ngo-managers",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "faq",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "answer": [
       {
         "_key": "k2",
@@ -313,9 +313,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "faq-fr-how-do-i-book-a-leadership-discovery-call",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "faq",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "answer": [
       {
         "_key": "k2",
@@ -376,9 +376,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "faq-fr-how-do-i-choose-the-right-coach-for-humanitarian-work",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "faq",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "answer": [
       {
         "_key": "k2",
@@ -419,9 +419,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "faq-fr-how-much-does-executive-coaching-cost-and-is-it-worth-the-investment",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "faq",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "answer": [
       {
         "_key": "k2",
@@ -448,9 +448,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "faq-fr-what-are-the-benefits-of-leadership-coaching-for-ngo-managers",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "faq",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "answer": [
       {
         "_key": "k2",
@@ -491,9 +491,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-bookACall-en",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "pageBookACall",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "boxHeading": "Use this form to get in touch with Hannah:",
     "fabric": {
       "_ref": "fabric-fabric-06",
@@ -537,9 +537,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-bookACall-fr",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "pageBookACall",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "boxHeading": "Utilisez ce formulaire pour contacter Hannah :",
     "fabric": {
       "_ref": "fabric-fabric-06",
@@ -583,9 +583,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-coaching-en",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "pageCoaching",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "fabric": {
       "_ref": "fabric-fabric-04",
       "_type": "reference"
@@ -674,9 +674,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-coaching-fr",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "pageCoaching",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "fabric": {
       "_ref": "fabric-fabric-04",
       "_type": "reference"
@@ -765,9 +765,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-consulting-en",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "pageConsulting",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "body": [
       {
         "_key": "k2",
@@ -819,7 +819,7 @@
             "_key": "k7",
             "_type": "span",
             "marks": [],
-            "text": "As an independent consultant and facilitator I translate your institutional needs into an actionable roadmap.\nI'm based in Senegal and I work with clients globally."
+            "text": "As an independent consultant and facilitator I translate your institutional needs into an actionable roadmap. I'm based in Senegal and I work with clients globally."
           }
         ],
         "markDefs": [],
@@ -844,9 +844,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-consulting-fr",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "pageConsulting",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "body": [
       {
         "_key": "k2",
@@ -898,7 +898,7 @@
             "_key": "k7",
             "_type": "span",
             "marks": [],
-            "text": "En tant que consultante et facilitatrice indépendante, je traduis les besoins de votre institution en une feuille de route concrète.\nJe suis basée au Sénégal et je travaille avec des clients du monde entier."
+            "text": "En tant que consultante et facilitatrice indépendante, je traduis les besoins de votre institution en une feuille de route concrète. Je suis basée au Sénégal et je travaille avec des clients du monde entier."
           }
         ],
         "markDefs": [],
@@ -923,9 +923,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-facilitation-en",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "pageFacilitation",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "body": [
       {
         "_key": "k3",
@@ -1420,9 +1420,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-facilitation-fr",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "pageFacilitation",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "body": [
       {
         "_key": "k3",
@@ -1917,9 +1917,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-faq-en",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "pageFaq",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "heroHeading": "Frequently asked:",
     "intro": [
       {
@@ -1969,9 +1969,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-faq-fr",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "pageFaq",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "heroHeading": "Questions fréquentes :",
     "intro": [
       {
@@ -2021,9 +2021,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-home-en",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "pageHome",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "benefits": {
       "heading": "Benefit from my experiences:",
       "lines": [
@@ -2141,9 +2141,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-home-fr",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "pageHome",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "benefits": {
       "heading": "Profitez de mon expérience :",
       "lines": [
@@ -2261,9 +2261,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-privacy-en",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "pagePrivacy",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "body": [
       {
         "_key": "k2",
@@ -3073,9 +3073,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-privacy-fr",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "pagePrivacy",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "body": [
       {
         "_key": "k2",
@@ -3885,9 +3885,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-reviews-en",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "pageReviews",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "heroHeading": "What clients say",
     "intro": "",
     "language": "en",
@@ -3899,9 +3899,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-reviews-fr",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "pageReviews",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "heroHeading": "Ce que disent les clients",
     "intro": "",
     "language": "fr",
@@ -3913,9 +3913,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-story-en",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "pageStory",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "body": [
       {
         "_key": "k2",
@@ -4089,9 +4089,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-story-fr",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "pageStory",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "body": [
       {
         "_key": "k2",
@@ -4265,9 +4265,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-terms-en",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "pageTerms",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "body": [
       {
         "_key": "k2",
@@ -4751,9 +4751,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-terms-fr",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "pageTerms",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "body": [
       {
         "_key": "k2",
@@ -5237,9 +5237,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "post-en-as-2-6-million-hungry-malawians-fight-drought-and-aid-cuts-did-cop-31-provide-any-answers",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "post",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "content": [
       {
         "_key": "k2",
@@ -5586,9 +5586,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "post-en-welcome-to-my-blog",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "post",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "content": [
       {
         "_key": "k9",
@@ -5760,9 +5760,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "post-fr-alors-que-2-6-millions-de-malawiens-affames-luttent-contre-la-secheresse",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "post",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "content": [
       {
         "_key": "k2",
@@ -6099,9 +6099,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "post-fr-bienvenue-sur-mon-blog",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "post",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "content": [
       {
         "_key": "k9",
@@ -6277,9 +6277,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "settings",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "settings",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "blogCta": {
       "buttonLabel": "book a call here",
       "text": "Interested to journey together? Let's have a conversation to explore what working together might look like."
@@ -6320,9 +6320,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "settingsFr",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "settingsFr",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "blogCta": {
       "buttonLabel": "prendre rendez-vous",
       "text": "Envie de cheminer ensemble ? Parlons-en, pour voir à quoi pourrait ressembler notre collaboration."
@@ -6344,9 +6344,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-en-anne-framework",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "homeFeature": false,
     "language": "en",
     "name": "Anne",
@@ -6361,9 +6361,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-en-anne-own-answers",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "homeFeature": false,
     "language": "en",
     "name": "Anne",
@@ -6378,9 +6378,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-en-anne-thoughts-ordered",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "homeFeature": false,
     "language": "en",
     "name": "Anne",
@@ -6395,9 +6395,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-en-magda-safe-space",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "homeFeature": false,
     "language": "en",
     "name": "Magda",
@@ -6412,9 +6412,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-en-roseline-clarity",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "homeFeature": true,
     "language": "en",
     "name": "Roseline",
@@ -6429,9 +6429,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-en-roseline-exhaling",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "homeFeature": false,
     "language": "en",
     "name": "Roseline",
@@ -6446,9 +6446,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-en-roseline-listened-to",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "homeFeature": false,
     "language": "en",
     "name": "Roseline",
@@ -6463,9 +6463,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-en-roseline-owning-decisions",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "homeFeature": false,
     "language": "en",
     "name": "Roseline",
@@ -6480,9 +6480,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-en-roseline-safe-space",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "homeFeature": false,
     "language": "en",
     "name": "Roseline",
@@ -6497,9 +6497,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-en-violette-confidence",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "homeFeature": false,
     "language": "en",
     "name": "Violette",
@@ -6514,9 +6514,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-en-violette-guides-discussions",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "homeFeature": false,
     "language": "en",
     "name": "Violette",
@@ -6531,9 +6531,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-fr-anne-framework",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "homeFeature": false,
     "language": "fr",
     "name": "Anne",
@@ -6549,9 +6549,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-fr-anne-own-answers",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "homeFeature": false,
     "language": "fr",
     "name": "Anne",
@@ -6567,9 +6567,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-fr-anne-thoughts-ordered",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "homeFeature": false,
     "language": "fr",
     "name": "Anne",
@@ -6585,9 +6585,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-fr-magda-safe-space",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "homeFeature": false,
     "language": "fr",
     "name": "Magda",
@@ -6603,9 +6603,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-fr-roseline-clarity",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "homeFeature": true,
     "language": "fr",
     "name": "Roseline",
@@ -6621,9 +6621,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-fr-roseline-exhaling",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "homeFeature": false,
     "language": "fr",
     "name": "Roseline",
@@ -6639,9 +6639,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-fr-roseline-listened-to",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "homeFeature": false,
     "language": "fr",
     "name": "Roseline",
@@ -6657,9 +6657,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-fr-roseline-owning-decisions",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "homeFeature": false,
     "language": "fr",
     "name": "Roseline",
@@ -6675,9 +6675,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-fr-roseline-safe-space",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "homeFeature": false,
     "language": "fr",
     "name": "Roseline",
@@ -6693,9 +6693,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-fr-violette-confidence",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "homeFeature": false,
     "language": "fr",
     "name": "Violette",
@@ -6711,9 +6711,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-fr-violette-guides-discussions",
-    "_rev": "rsnzqcRfmavL42fT9pDCWZ",
+    "_rev": "B8D4SUiEstg8qeaXErQdLV",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:26:42Z",
+    "_updatedAt": "2026-11-27T09:52:10Z",
     "homeFeature": false,
     "language": "fr",
     "name": "Violette",
