@@ -7,7 +7,7 @@ export { CONTENT_QUERY };
 
 export const client = createClient({
   projectId: import.meta.env.PUBLIC_SANITY_PROJECT_ID,
-  dataset: import.meta.env.PUBLIC_SANITY_DATASET,
+  dataset: import.meta.env.PUBLIC_SANITY_DATASET ?? 'production',
   apiVersion: '2025-01-01',
   useCdn: false,
   perspective: 'published',
