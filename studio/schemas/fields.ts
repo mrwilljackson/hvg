@@ -79,11 +79,17 @@ export const photo = (name: string, title: string) =>
     ],
   });
 
+/**
+ * A button. The object itself is required: Sanity does not check the required
+ * text inside an object that was never set, so a new card could otherwise be
+ * published with an empty button. Every button was required in Keystatic.
+ */
 export const button = (name = 'button', title = 'Button') =>
   defineField({
     name,
     title,
     type: 'object',
+    validation: required,
     fields: [
       str('label', 'Button text', { required: true }),
       str('href', 'Link (optional)', {

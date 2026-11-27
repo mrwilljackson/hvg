@@ -57,6 +57,43 @@ describe('schemas', () => {
   });
 });
 
+const isRequired = (f: any): boolean => {
+  if (typeof f.validation !== 'function') return false;
+  let required = false;
+  const rule: any = { required: () => ((required = true), rule) };
+  f.validation(rule);
+  return required;
+};
+
+describe('buttons', () => {
+  // Sanity skips the label's required check while the button object is unset, so the button itself is required.
+  const buttonOf = (fields: any[]) => fields.find((f: any) => f.name === 'button');
+  const page = (name: string) => type(name);
+
+  it('are required on home cards and services', () => {
+    for (const list of ['cards', 'services']) {
+      const member = field(page('pageHome'), list).of[0];
+      expect(isRequired(buttonOf(member.fields)), list).toBe(true);
+    }
+  });
+
+  it('are required on coaching packages', () => {
+    const member = field(page('pageCoaching'), 'packages').of[0];
+    expect(isRequired(buttonOf(member.fields))).toBe(true);
+  });
+
+  it('are required on the home intro and experience sections, as in Keystatic', () => {
+    for (const section of ['intro', 'experience']) {
+      expect(isRequired(buttonOf(field(page('pageHome'), section).fields)), section).toBe(true);
+    }
+  });
+
+  it('still require their text', () => {
+    const member = field(page('pageCoaching'), 'packages').of[0];
+    expect(isRequired(buttonOf(member.fields).fields.find((f: any) => f.name === 'label'))).toBe(true);
+  });
+});
+
 describe('inline photos', () => {
   it('have no crop or hotspot (Keystatic had neither for photos in text)', () => {
     const inline = field(type('post'), 'content').of.find((m: any) => m.name === 'inlineImage');
