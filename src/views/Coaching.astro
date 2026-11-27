@@ -4,7 +4,7 @@ import Hero from '../components/Hero.astro';
 import PhotoText from '../components/PhotoText.astro';
 import Card from '../components/Card.astro';
 import TestimonialPanel from '../components/TestimonialPanel.astro';
-import { getPage, getTestimonials, pageSource } from '../lib/content';
+import { getPage, getTestimonials } from '../lib/content';
 import { testimonialPools } from '../lib/testimonials';
 import type { Lang } from '../lib/i18n';
 
@@ -23,7 +23,6 @@ const pools = testimonialPools(await getTestimonials(lang));
     <div class="container">
       <PhotoText
         photo={coaching.intro.photo}
-        source={pageSource('coaching', lang)}
         side="right"
         lead={coaching.intro.lead}
         body={coaching.intro.body}

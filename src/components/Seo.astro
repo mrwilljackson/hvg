@@ -1,7 +1,6 @@
 ---
-import { getImage } from 'astro:assets';
 import type { Settings } from '../lib/content';
-import { resolveImage } from '../lib/images';
+import { imageUrl } from '../lib/images';
 import { getTextSettings } from '../lib/content';
 import { LANGS, canonicalPath, type Lang } from '../lib/i18n';
 
@@ -22,12 +21,7 @@ const metaDescription = description || defaults.description || '';
 // Each language version of this page, for search engines (English is the default)
 const versions = LANGS.flatMap((l) => (alternates[l] ? [{ hreflang: l, href: new URL(canonicalPath(alternates[l]!), Astro.site) }] : []));
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const og = await getImage({
-  src: resolveImage(settings.ogImage.image, 'settings.yaml'),
-  width: 1200,
-  format: 'jpg',
-});
-const ogUrl = new URL(og.src, Astro.site);
+const ogUrl = settings.ogImage ? new URL(imageUrl(settings.ogImage).width(1200).format('jpg').url()) : null;
 ---
 <title>{fullTitle}</title>
 {metaDescription && <meta name="description" content={metaDescription} />}
@@ -39,6 +33,6 @@ const ogUrl = new URL(og.src, Astro.site);
 <meta property="og:title" content={fullTitle} />
 {metaDescription && <meta property="og:description" content={metaDescription} />}
 <meta property="og:url" content={canonical} />
-<meta property="og:image" content={ogUrl} />
-<meta property="og:image:alt" content={text.ogImageAlt} />
+{ogUrl && <meta property="og:image" content={ogUrl} />}
+{ogUrl && <meta property="og:image:alt" content={text.ogImageAlt} />}
 <meta name="twitter:card" content="summary_large_image" />

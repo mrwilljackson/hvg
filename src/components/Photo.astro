@@ -1,24 +1,27 @@
 ---
-import { Image } from 'astro:assets';
-import { resolveImage } from '../lib/images';
+import { focusPosition, imageSet } from '../lib/images';
+import type { Photo } from '../lib/content-types';
 
 interface Props {
-  photo: { image: string; alt: string; focus?: string | null };
-  source: string;
+  photo: Photo;
   sizes?: string;
   /** Load immediately (photos visible when the page opens) */
   eager?: boolean;
 }
-const { photo, source, sizes = '(min-width: 1000px) 380px, 100vw', eager = false } = Astro.props;
-const img = resolveImage(photo.image, source);
+const { photo, sizes = '(min-width: 1000px) 380px, 100vw', eager = false } = Astro.props;
+const widths = [400, 760, 1140];
+const img = imageSet(photo, widths);
 ---
 <figure class="photo">
-  <Image
-    src={img}
+  <img
+    src={img.src}
+    srcset={img.srcset}
+    width={img.width}
+    height={img.height}
     alt={photo.alt}
-    widths={[400, 760, 1140]}
     sizes={sizes}
-    style={`object-position: ${photo.focus || 'center'}`}
+    style={`object-position: ${focusPosition(photo)}`}
+    decoding="async"
     loading={eager ? 'eager' : 'lazy'}
     fetchpriority={eager ? 'high' : undefined}
   />

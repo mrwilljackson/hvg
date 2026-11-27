@@ -4,7 +4,7 @@ import Hero from '../components/Hero.astro';
 import PhotoText from '../components/PhotoText.astro';
 import Card from '../components/Card.astro';
 import TestimonialPanel from '../components/TestimonialPanel.astro';
-import { getPage, getTestimonials, pageSource } from '../lib/content';
+import { getPage, getTestimonials } from '../lib/content';
 import { testimonialPools } from '../lib/testimonials';
 import type { Lang } from '../lib/i18n';
 
@@ -15,7 +15,6 @@ const { lang } = Astro.props;
 
 const home = await getPage('home', lang);
 const pools = testimonialPools(await getTestimonials(lang));
-const source = pageSource('home', lang);
 ---
 <BaseLayout seo={home.seo} fabric={home.fabric} lang={lang} route="home">
   <Hero class="hero--home" line1={home.heroLine1} line2={home.heroLine2} overlap />
@@ -24,7 +23,6 @@ const source = pageSource('home', lang);
     <div class="container">
       <PhotoText
         photo={home.intro.photo}
-        source={source}
         lead={home.intro.lead}
         body={home.intro.body}
         button={home.intro.button}
@@ -67,8 +65,7 @@ const source = pageSource('home', lang);
       <div class="home-experience">
         <PhotoText
           photo={home.experience.photo}
-          source={source}
-          side="right"
+            side="right"
           heading={home.experience.heading}
           lead={home.experience.lead}
           body={home.experience.body}

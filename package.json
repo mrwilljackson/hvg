@@ -12,7 +12,7 @@
     "test:build": "astro build && vitest run test/build",
     "test": "npm run test:unit && npm run test:build",
     "check": "astro check",
-    "map": "node scripts/map/make-map.mjs en src/assets/content/pages/story/work-map.svg && node scripts/map/make-map.mjs fr src/assets/content/fr/pages/story/work-map.svg",
+    "map": "node scripts/map/make-map.mjs en scripts/map/out/en.svg && node scripts/map/make-map.mjs fr scripts/map/out/fr.svg",
     "check:translations": "node scripts/check-translations.mjs",
     "sanity:migrate": "tsx scripts/sanity/migrate.ts",
     "sanity:snapshot": "tsx scripts/sanity/snapshot.ts"
@@ -28,6 +28,7 @@
     "@markdoc/markdoc": "^0.5.14",
     "@portabletext/types": "4.0.3",
     "@sanity/client": "8.17.0",
+    "@sanity/image-url": "2.2.0",
     "astro": "^7.4.13",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

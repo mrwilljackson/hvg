@@ -1,20 +1,49 @@
-import type { ImageMetadata } from 'astro';
+import imageUrlBuilder from '@sanity/image-url';
+import { sanityConfig } from './sanity';
+import type { SanityImage } from './content-types';
 
-const images = import.meta.glob<ImageMetadata>('/src/assets/**/*.{jpg,jpeg,png,webp,avif,svg}', {
-  eager: true,
-  import: 'default',
-});
+const builder = imageUrlBuilder(sanityConfig);
+
+/** A configured `@sanity/image-url` builder for a Sanity image field. */
+export function imageUrl(img: SanityImage) {
+  return builder.image(img);
+}
+
+/** Asset ids read `image-<hash>-<W>x<H>-<ext>`. */
+function assetInfo(img: SanityImage): { width: number; height: number; ext: string } {
+  const m = /^image-[^-]+-(\d+)x(\d+)-([a-z0-9]+)$/i.exec(img.asset._ref);
+  if (!m) throw new Error(`Unreadable Sanity image id "${img.asset._ref}"`);
+  return { width: Number(m[1]), height: Number(m[2]), ext: m[3].toLowerCase() };
+}
+
+export type ImageSet = { src: string; srcset?: string; width: number; height: number };
 
 /**
- * Turn a path stored by Keystatic (e.g. "/src/assets/content/pages/x.jpg")
- * into Astro image metadata. `source` names the content file the path came
- * from, so a missing photo produces a helpful build error.
+ * URLs for one image at several widths, served by Sanity's image hosting.
+ * `src` is the largest width; width and height describe it. An SVG is served
+ * as uploaded, with no srcset.
  */
-export function resolveImage(path: string, source: string): ImageMetadata {
-  const key = path.startsWith('/') ? path : `/${path}`;
-  const img = images[key];
-  if (!img) {
-    throw new Error(`Missing image "${path}" referenced in src/content/${source}. Re-upload it in Keystatic or fix the path.`);
+export function imageSet(img: SanityImage, widths: number[], opts: { quality?: number } = {}): ImageSet {
+  const { width: natural, height: naturalHeight, ext } = assetInfo(img);
+  if (ext === 'svg') {
+    return { src: imageUrl(img).url(), width: natural, height: naturalHeight };
   }
-  return img;
+  const at = (w: number) => {
+    let b = imageUrl(img).width(w).auto('format');
+    if (opts.quality) b = b.quality(opts.quality);
+    return b.url();
+  };
+  const largest = Math.max(...widths);
+  return {
+    src: at(largest),
+    srcset: widths.map((w) => `${at(w)} ${w}w`).join(', '),
+    width: largest,
+    height: Math.round((largest * naturalHeight) / natural),
+  };
+}
+
+/** CSS object-position from the image's hotspot; the centre when it has none. */
+export function focusPosition(img: SanityImage): string {
+  const h = img.hotspot;
+  return h ? `${h.x * 100}% ${h.y * 100}%` : '50% 50%';
 }

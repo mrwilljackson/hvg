@@ -3,10 +3,10 @@ import Photo from './Photo.astro';
 import Button from './Button.astro';
 import Paragraphs from './Paragraphs.astro';
 import type { BookingOption } from '../lib/booking';
+import type { Photo as PhotoData } from '../lib/content-types';
 
 interface Props {
-  photo: { image: string; alt: string; focus?: string | null };
-  source: string;
+  photo: PhotoData | null;
   side?: 'left' | 'right';
   heading?: string | null;
   lead?: string | null;
@@ -18,11 +18,11 @@ interface Props {
   /** Desktop: the photo rises into the faded hero above it (pair with <Hero overlap />) */
   overlap?: boolean;
 }
-const { photo, source, side = 'left', heading, lead, body, button, panel = false, eager = false, overlap = false } = Astro.props;
+const { photo, side = 'left', heading, lead, body, button, panel = false, eager = false, overlap = false } = Astro.props;
 ---
 <div class:list={['photo-text', `photo-text--${side}`, { 'photo-text--panel fabric-strip-left': panel, 'photo-text--overlap': overlap }]}>
   <div class="grid">
-    <div class="photo-text__photo col-5"><Photo photo={photo} source={source} eager={eager} /></div>
+    <div class="photo-text__photo col-5">{photo && <Photo photo={photo} eager={eager} />}</div>
     <div class="photo-text__text col-7">
       {heading && <h2>{heading}</h2>}
       <Paragraphs text={lead} class="lead" />
