@@ -62,7 +62,8 @@ export const post = defineType({
       to: [{ type: 'post' }],
       hidden: frenchOnly,
       // Always English posts, whatever this post's own language (it is only shown for French ones).
-      options: { filter: () => ({ filter: 'language == $lang', params: { lang: 'en' } }) },
+      // "Create new" is off: a post made here would not be English. Write the English post first.
+      options: { filter: () => ({ filter: 'language == $lang', params: { lang: 'en' } }), disableNew: true },
     }),
     txt('summary', 'Summary (shown on the blog page)'),
     defineField({

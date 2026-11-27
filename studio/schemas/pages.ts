@@ -119,7 +119,8 @@ export const pageTypes = [
         type: 'reference',
         title: 'Question',
         to: [{ type: 'faq' }],
-        options: { filter: languageFilter },
+        // Picked from the list, never made here (see sameLanguageRef).
+        options: { filter: languageFilter, disableNew: true },
       }),
       'Pick from the FAQs list (Content → FAQs) and drag to reorder.',
     ),

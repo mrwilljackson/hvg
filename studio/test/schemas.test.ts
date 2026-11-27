@@ -110,6 +110,27 @@ describe('book a call block', () => {
   });
 });
 
+describe('references to documents in a language', () => {
+  // "Create new" would offer both languages' templates, so documents are only picked, never made here.
+  const member = (t: string, f: string, name: string) => field(type(t), f).of.find((m: any) => m.name === name);
+
+  it('offer no "Create new" in quote and FAQ blocks', () => {
+    for (const t of ['post', 'pageStory']) {
+      const body = t === 'post' ? 'content' : 'body';
+      expect(member(t, body, 'quoteBlock').fields[0].options.disableNew, `${t} quote`).toBe(true);
+      expect(member(t, body, 'faqBlock').fields[0].options.disableNew, `${t} faq`).toBe(true);
+    }
+  });
+
+  it("offer no \"Create new\" in the FAQ page's questions", () => {
+    expect(field(type('pageFaq'), 'questions').of[0].options.disableNew).toBe(true);
+  });
+
+  it('offer no "Create new" on a French post\'s English version', () => {
+    expect(field(type('post'), 'translationOf').options.disableNew).toBe(true);
+  });
+});
+
 describe('inline photos', () => {
   it('have no crop or hotspot (Keystatic had neither for photos in text)', () => {
     const inline = field(type('post'), 'content').of.find((m: any) => m.name === 'inlineImage');

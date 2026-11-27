@@ -144,14 +144,18 @@ export const blogCta = () =>
     fields: [txt('text', 'Text'), str('buttonLabel', 'Button text')],
   });
 
-/** A reference that only offers documents in the language of the document being edited. */
+/**
+ * A reference that only offers documents in the language of the document being
+ * edited. "Create new" is off: it would offer both languages' templates, and a
+ * document made there in the wrong language would never be offered here again.
+ */
 export const sameLanguageRef = (name: string, title: string, to: string, opts: { required?: boolean } = {}) =>
   defineField({
     name,
     title,
     type: 'reference',
     to: [{ type: to }],
-    options: { filter: languageFilter },
+    options: { filter: languageFilter, disableNew: true },
     ...(opts.required ? { validation: required } : {}),
   });
 
