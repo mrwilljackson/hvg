@@ -7,6 +7,7 @@ import { initRandomTestimonial } from '../../src/scripts/random-testimonial';
 import type { Testimonial } from '../../src/lib/content';
 
 const anne: Testimonial = {
+  id: 'testimonial-fr-anne-framework',
   slug: 'anne-framework',
   name: 'Anne',
   role: 'Directrice pays, ONG internationale',

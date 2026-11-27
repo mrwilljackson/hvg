@@ -86,6 +86,8 @@ export type Settings = {
 };
 
 export type Testimonial = {
+  /** The document's `_id`, which quote blocks reference. */
+  id: string;
   slug: string;
   name: string;
   role: string | null;
@@ -95,4 +97,4 @@ export type Testimonial = {
   translated?: boolean;
 };
 export type Fabric = { slug: string; name: string; tile: SanityImage };
-export type Faq = { slug: string; question: string; answer: RichText };
+export type Faq = { id: string; slug: string; question: string; answer: RichText };

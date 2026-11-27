@@ -202,6 +202,7 @@ export async function getTestimonials(lang: Lang = 'en', store?: ContentStore): 
   return store
     .ofType('testimonial', lang)
     .map((d): Testimonial => ({
+      id: d._id,
       slug: str(d.slug?.current),
       name: str(d.name),
       role: strOrNull(d.role),
@@ -225,10 +226,10 @@ export async function getFabric(slug?: string | null): Promise<Fabric> {
   return { slug: wanted, name: str(d.name), tile };
 }
 
-export async function getFaqs(lang: Lang = 'en'): Promise<Faq[]> {
-  const store = await loadContent();
+export async function getFaqs(lang: Lang = 'en', store?: ContentStore): Promise<Faq[]> {
+  store ??= await loadContent();
   return store
     .ofType('faq', lang)
-    .map((d): Faq => ({ slug: str(d.slug?.current), question: str(d.question), answer: d.answer ?? [] }))
+    .map((d): Faq => ({ id: d._id, slug: str(d.slug?.current), question: str(d.question), answer: d.answer ?? [] }))
     .sort((a, b) => a.slug.localeCompare(b.slug));
 }

@@ -4,6 +4,7 @@ import type { Testimonial } from '../../src/lib/content';
 import { block, bookCallBlock, faqBlock, quoteBlock, span } from './pt';
 
 const roseline: Testimonial = {
+  id: 'testimonial-en-roseline-clarity',
   slug: 'roseline-clarity',
   name: 'Roseline',
   role: 'Deputy Country Director, International NGO',

@@ -5,6 +5,7 @@ import { initRandomTestimonial } from '../../src/scripts/random-testimonial';
 import type { Testimonial } from '../../src/lib/content';
 
 const t = (slug: string, homeFeature: boolean, reviewsPage: boolean): Testimonial => ({
+  id: `testimonial-en-${slug}`,
   slug,
   name: slug.toUpperCase(),
   role: 'Role',
