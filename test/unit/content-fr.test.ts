@@ -1,56 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
-import config, { SLUG_NOTE, frKey, inLang } from '../../keystatic.config';
 import { getFaqs, getPage, getTestimonials, getTextSettings, mergeCalendly, pageSource } from '../../src/lib/content';
-
-const PAGES = ['home', 'coaching', 'bookACall', 'story', 'faq', 'reviews', 'consulting', 'facilitation', 'privacy', 'terms'];
-
-describe('French in the admin', () => {
-  const singletons = config.singletons as Record<string, any>;
-  const collections = config.collections as Record<string, any>;
-
-  it('has a French copy of every page, the settings and each list', () => {
-    for (const key of PAGES) expect(singletons[`${key}Fr`], key).toBeTruthy();
-    expect(singletons.settingsFr).toBeTruthy();
-    for (const key of ['faqsFr', 'testimonialsFr', 'postsFr']) expect(collections[key], key).toBeTruthy();
-  });
-
-  it('stores French entries under src/content/fr', () => {
-    expect(singletons.coachingFr.path).toBe('src/content/fr/pages/coaching');
-    expect(collections.testimonialsFr.path).toBe('src/content/fr/testimonials/*');
-    expect(collections.postsFr.path).toBe('src/content/fr/posts/*');
-    expect(singletons.coaching.path).toBe('src/content/pages/coaching');
-  });
-
-  // Keystatic keeps a relationship's target list private, so these check the
-  // helper every relationship uses, and that none names a list directly.
-  it('lets French quote and FAQ blocks pick only French entries', () => {
-    expect(frKey('testimonials')).toBe('testimonials');
-    expect(inLang('fr', () => frKey('testimonials'))).toBe('testimonialsFr');
-    expect(inLang('fr', () => frKey('faqs'))).toBe('faqsFr');
-    const source = readFileSync('keystatic.config.ts', 'utf8');
-    const direct = [...source.matchAll(/collection: '(testimonials|faqs)'/g)];
-    expect(direct).toEqual([]);
-  });
-
-  it('marks French testimonials as translations, and pairs French posts with English ones', () => {
-    expect(collections.testimonialsFr.schema.translated).toBeTruthy();
-    expect(collections.testimonials.schema.translated).toBeUndefined();
-    expect(collections.postsFr.schema.translationOf).toBeTruthy();
-    expect(collections.posts.schema.translationOf).toBeUndefined();
-  });
-
-  it('warns that a French FAQ or testimonial file name must match the English one', () => {
-    expect(inLang('fr', () => SLUG_NOTE('x'))).toMatch(/English version's file name/);
-    expect(SLUG_NOTE('x')).toMatch(/Do not change it later/);
-  });
-});
 
 describe('reading French content', () => {
   it('reads the French copy of a page', async () => {
     const fr = await getPage('coaching', 'fr');
     expect(fr).toBeTruthy();
-    expect(pageSource('coaching', 'fr')).toBe('fr/pages/coaching.yaml');
+    expect(pageSource('coaching', 'fr')).toBe('page-coaching-fr');
+    expect(pageSource('coaching')).toBe('page-coaching-en');
   });
 
   // Hannah may add an English FAQ or testimonial first, so only the French side is checked:

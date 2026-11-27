@@ -1,13 +1,12 @@
 ---
-import { getCollection } from 'astro:content';
+import { getPosts } from '../../../lib/posts';
 import View from '../../../views/BlogPost.astro';
-import { publishedPosts } from '../../../lib/posts';
 import { twinOf } from '../../../lib/post-twins';
 
 export async function getStaticPaths() {
-  const [en, fr] = await Promise.all([getCollection('posts'), getCollection('postsFr')]);
-  return publishedPosts(fr).map((post) => ({
-    params: { slug: post.id },
+  const [en, fr] = await Promise.all([getPosts('en'), getPosts('fr')]);
+  return fr.map((post) => ({
+    params: { slug: post.slug },
     props: { post, twin: twinOf(post, 'fr', en, fr) },
   }));
 }

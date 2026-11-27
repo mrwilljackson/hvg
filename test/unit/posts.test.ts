@@ -1,28 +1,33 @@
 import { describe, expect, it } from 'vitest';
-import { formatDate, publishedPosts } from '../../src/lib/posts';
+import { formatDate, getPosts, publishedPosts } from '../../src/lib/posts';
 
-const post = (id: string, date: string, draft: boolean) => ({ id, data: { date: new Date(date), draft } });
+const post = (slug: string, date: string) => ({ slug, data: { date: new Date(date) } });
 const NOW = new Date('2026-11-24T12:00:00Z');
 
 describe('publishedPosts', () => {
-  const posts = [
-    post('old', '2026-01-10', false),
-    post('draft', '2026-06-01', true),
-    post('new', '2026-11-20', false),
-    post('future', '2026-12-25', false),
-  ];
+  const posts = [post('old', '2026-01-10'), post('new', '2026-11-20'), post('future', '2026-12-25')];
 
-  it('leaves out drafts and posts dated in the future', () => {
-    expect(publishedPosts(posts, NOW).map((p) => p.id)).not.toContain('draft');
-    expect(publishedPosts(posts, NOW).map((p) => p.id)).not.toContain('future');
+  it('leaves out posts dated in the future', () => {
+    expect(publishedPosts(posts, NOW).map((p) => p.slug)).not.toContain('future');
   });
 
   it('lists newest first', () => {
-    expect(publishedPosts(posts, NOW).map((p) => p.id)).toEqual(['new', 'old']);
+    expect(publishedPosts(posts, NOW).map((p) => p.slug)).toEqual(['new', 'old']);
   });
 
   it('includes a post dated today', () => {
-    expect(publishedPosts([post('today', '2026-11-24', false)], NOW)).toHaveLength(1);
+    expect(publishedPosts([post('today', '2026-11-24')], NOW)).toHaveLength(1);
+  });
+});
+
+describe('getPosts', () => {
+  it('reads posts through the content store, with a Date and a rich-text body', async () => {
+    const [first] = await getPosts('en', new Date('2030-01-01'));
+    expect(first.data.date).toBeInstanceOf(Date);
+    expect(first.data.title).toBeTruthy();
+    expect(first.slug).toBeTruthy();
+    expect(first.body[0]).toHaveProperty('_type');
+    expect(first.data.cover?.image.asset._ref).toBeTruthy();
   });
 });
 

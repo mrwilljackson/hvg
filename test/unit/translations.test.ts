@@ -1,33 +1,23 @@
-import { readFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { getPosts } from '../../src/lib/posts';
 import { getFaqs, getPage, getTestimonials, getTextSettings, type PageKey } from '../../src/lib/content';
 
 const PAGES: PageKey[] = ['home', 'coaching', 'bookACall', 'story', 'faq', 'reviews', 'consulting', 'facilitation', 'privacy', 'terms'];
 
 // Fields that hold settings, not words
-const NOT_WORDS = new Set(['image', 'focus', 'fabric', 'booking', 'href', 'option', 'showTestimonial', 'homeFeature', 'reviewsPage', 'translated', 'questions', 'name', 'slug']);
+const NOT_WORDS = new Set(['image', 'focus', 'fabric', 'booking', 'href', 'option', 'showTestimonial', 'homeFeature', 'reviewsPage', 'translated', 'questions', 'name', 'slug', 'asset', 'hotspot', 'crop', 'style', 'level', 'listItem', 'marks']);
 // Words that are the same in both languages
 const SAME = new Set(['', 'faq', 'FAQ', 'Facilitation', 'facilitation', 'Blog', 'blog', 'Coaching', 'www.hannahgibbin.com', 'Hannah Gibbin', 'Sierra Leone', '6 or 12 months']);
 
-/** Every piece of text in an entry, keyed by where it sits. Rich text is reduced to its words. */
+/** Every piece of text in an entry, keyed by where it sits. Rich text is Portable Text: its spans' text is picked up like any other string. */
 function texts(value: unknown, path = ''): Map<string, string> {
   const out = new Map<string, string>();
   const visit = (v: unknown, p: string, key: string) => {
-    if (NOT_WORDS.has(key)) return;
+    if (NOT_WORDS.has(key) || key.startsWith('_')) return;
     if (typeof v === 'string') out.set(p, v.trim());
     else if (Array.isArray(v)) v.forEach((x, i) => visit(x, `${p}[${i}]`, key));
     else if (v && typeof v === 'object') {
-      const node = (v as { node?: unknown }).node;
-      if (node) {
-        const words: string[] = [];
-        (function walk(n: any) {
-          if (n?.type === 'text' && typeof n.attributes?.content === 'string') words.push(n.attributes.content);
-          if (n?.type === 'tag') for (const a of ['text', 'buttonLabel']) if (n.attributes?.[a]) words.push(n.attributes[a]);
-          for (const c of n?.children ?? []) walk(c);
-        })(node);
-        words.forEach((w, i) => out.set(`${p}#${i}`, w.trim()));
-      } else for (const [k, x] of Object.entries(v)) visit(x, p ? `${p}.${k}` : k, k);
+      for (const [k, x] of Object.entries(v)) visit(x, p ? `${p}.${k}` : k, k);
     }
   };
   visit(value, path, '');
@@ -68,20 +58,20 @@ describe('French FAQs and testimonials are translated', () => {
 });
 
 describe('French blog posts are translated', () => {
-  const dir = 'src/content/fr/posts';
-  const files = readdirSync(dir);
-  const field = (text: string, key: string) => text.match(new RegExp(`^${key}: (.*)$`, 'm'))?.[1];
-  const body = (text: string) => text.split(/^---$/m).slice(2).join('---').trim();
-
-  for (const file of files) {
-    it(file, () => {
-      const fr = readFileSync(join(dir, file), 'utf8');
-      const twin = field(fr, 'translationOf');
-      expect(twin, 'names its English post').toBeTruthy();
-      const en = readFileSync(join('src/content/posts', `${twin}.mdoc`), 'utf8');
-      expect(file, 'has a French file name').not.toBe(`${twin}.mdoc`);
-      expect(field(fr, 'title')).not.toBe(field(en, 'title'));
-      expect(body(fr)).not.toBe(body(en));
-    });
-  }
+  const NOW = new Date('2100-01-01');
+  it('each names its English post, with its own title and body', async () => {
+    const en = await getPosts('en', NOW);
+    const fr = await getPosts('fr', NOW);
+    expect(fr.length).toBeGreaterThan(0);
+    for (const post of fr) {
+      const twin = en.find((p) => p.slug === post.data.translationOf);
+      expect(twin, `${post.slug} names its English post`).toBeTruthy();
+      expect(post.slug, 'has a French slug').not.toBe(twin!.slug);
+      expect(post.data.title).not.toBe(twin!.data.title);
+      // Names and quotes recur across languages, so the body is judged whole
+      const words = (body: unknown) => [...texts(body).values()].join(' ');
+      expect(words(post.body)).not.toBe('');
+      expect(words(post.body)).not.toBe(words(twin!.body));
+    }
+  });
 });

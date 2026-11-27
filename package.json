@@ -26,14 +26,14 @@
     "@keystatic/astro": "^6.0.0",
     "@keystatic/core": "^0.6.10",
     "@markdoc/markdoc": "^0.5.14",
+    "@portabletext/types": "4.0.3",
+    "@sanity/client": "8.17.0",
     "astro": "^7.4.13",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@portabletext/types": "4.0.3",
-    "@sanity/client": "8.17.0",
     "@types/react": "^19.3.0",
     "d3-geo": "^3.1.1",
     "happy-dom": "^21.0.4",

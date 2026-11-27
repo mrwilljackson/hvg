@@ -17,7 +17,7 @@ interface Props {
 const { post, lang, twin } = Astro.props;
 const cta = (await getTextSettings(lang)).blogCta;
 // This post's own address, plus its twin's when there is one (for the switch and search engines)
-const alternates: Partial<Record<Lang, string>> = { [lang]: postPath(post.id, lang) };
+const alternates: Partial<Record<Lang, string>> = { [lang]: postPath(post.slug, lang) };
 if (twin) alternates[lang === 'en' ? 'fr' : 'en'] = twin;
 else alternates[lang === 'en' ? 'fr' : 'en'] = undefined;
 const switchTo = switchTarget(twin, lang);

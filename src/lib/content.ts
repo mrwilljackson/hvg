@@ -1,50 +1,159 @@
-import { createReader } from '@keystatic/core/reader';
-import type { Entry } from '@keystatic/core/reader';
-import keystaticConfig from '../../keystatic.config';
 import { BOOKING_OPTIONS, type BookingOption } from './booking';
 import type { Lang } from './i18n';
+import { loadContent, type ContentStore, type Doc } from './sanity';
+import type {
+  BodyPage,
+  Button,
+  Card,
+  Fabric,
+  Faq,
+  PageData,
+  PageKey,
+  Photo,
+  SanityImage,
+  Seo,
+  Settings,
+  Testimonial,
+} from './content-types';
 
-const reader = createReader(process.cwd(), keystaticConfig);
+export type * from './content-types';
 
-type Singletons = (typeof keystaticConfig)['singletons'];
-type Collections = (typeof keystaticConfig)['collections'];
+/*
+ * Content lives in Sanity (see sanity.ts). Documents leave fields out when
+ * nothing is set; this file fills them in the way Keystatic's reader did
+ * ('' for text, null for an optional link, role or picture, the select's
+ * default for a choice), so pages never meet an undefined.
+ */
 
-/** English page keys; French pages are the same keys with "Fr" added in Keystatic. */
-export type PageKey = Exclude<keyof Singletons, 'settings' | 'settingsFr' | `${string}Fr`>;
-export type PageData = { [K in PageKey]: Entry<Singletons[K]> };
-export type Settings = Entry<Singletons['settings']>;
-export type Testimonial = Entry<Collections['testimonials']> & { slug: string; translated?: boolean };
-export type Fabric = Entry<Collections['fabrics']> & { slug: string };
-export type Faq = Entry<Collections['faqs']> & { slug: string };
+const str = (v: unknown): string => (typeof v === 'string' ? v : '');
+const strOrNull = (v: unknown): string | null => (typeof v === 'string' && v.trim() ? v : null);
+const list = <T>(v: unknown, map: (x: any) => T): T[] => (Array.isArray(v) ? v.map(map) : []);
 
-const PAGE_FILES: Record<PageKey, string> = {
-  home: 'home',
-  coaching: 'coaching',
-  bookACall: 'book-a-call',
-  story: 'story',
-  faq: 'faq',
-  reviews: 'reviews',
-  consulting: 'consulting',
-  facilitation: 'facilitation',
-  privacy: 'privacy',
-  terms: 'terms',
+const missing = (id: string) => new Error(`Missing content: ${id}`);
+
+/** The slug of the document a reference points at. */
+function slugOf(store: ContentStore, ref: { _ref?: string } | null | undefined): string | null {
+  if (!ref?._ref) return null;
+  const target = store.byId.get(ref._ref);
+  if (!target) throw missing(ref._ref);
+  return str(target.slug?.current) || null;
+}
+
+const seo = (v: any): Seo => ({ title: str(v?.title), description: str(v?.description) });
+const image = (v: any): SanityImage | null => (v?.asset?._ref ? v : null);
+const photo = (v: any): Photo | null => (v?.asset?._ref ? { ...v, alt: str(v.alt) } : null);
+const button = (v: any): Button => ({ label: str(v?.label), href: strOrNull(v?.href), booking: v?.booking || 'none' });
+const card = (v: any): Card => ({ heading: str(v?.heading), body: str(v?.body), button: button(v?.button) });
+
+type Reader<K extends PageKey> = (doc: Doc, store: ContentStore) => PageData[K];
+const common = (d: Doc, store: ContentStore) => ({ seo: seo(d.seo), fabric: slugOf(store, d.fabric) });
+const bodyPage = (d: Doc, store: ContentStore): BodyPage => ({
+  ...common(d, store),
+  showTestimonial: Boolean(d.showTestimonial),
+  heroHeading: str(d.heroHeading),
+  body: d.body ?? [],
+});
+
+const READERS: { [K in PageKey]: Reader<K> } = {
+  home: (d, store) => ({
+    ...common(d, store),
+    showTestimonial: d.showTestimonial ?? true,
+    heroLine1: str(d.heroLine1),
+    heroLine2: str(d.heroLine2),
+    intro: { photo: photo(d.intro?.photo), lead: str(d.intro?.lead), body: str(d.intro?.body), button: button(d.intro?.button) },
+    benefits: { heading: str(d.benefits?.heading), lines: list(d.benefits?.lines, str) },
+    cards: list(d.cards, card),
+    experience: {
+      photo: photo(d.experience?.photo),
+      heading: str(d.experience?.heading),
+      lead: str(d.experience?.lead),
+      body: str(d.experience?.body),
+      button: button(d.experience?.button),
+    },
+    services: list(d.services, card),
+  }),
+  coaching: (d, store) => ({
+    ...common(d, store),
+    showTestimonial: d.showTestimonial ?? true,
+    heroHeading: str(d.heroHeading),
+    intro: { photo: photo(d.intro?.photo), lead: str(d.intro?.lead), body: str(d.intro?.body) },
+    packages: list(d.packages, (p) => ({
+      heading: str(p.heading),
+      subheading: str(p.subheading),
+      lead: str(p.lead),
+      body: str(p.body),
+      price: str(p.price),
+      button: button(p.button),
+    })),
+  }),
+  bookACall: (d, store) => ({
+    ...common(d, store),
+    showTestimonial: d.showTestimonial ?? true,
+    heroHeading: str(d.heroHeading),
+    boxHeading: str(d.boxHeading),
+    optionsHeading: str(d.optionsHeading),
+    options: list(d.options, (o) => ({ option: (o.option || 'discovery') as BookingOption, label: str(o.label), sublabel: str(o.sublabel) })),
+  }),
+  story: bodyPage,
+  faq: (d, store) => ({
+    ...common(d, store),
+    showTestimonial: Boolean(d.showTestimonial),
+    heroHeading: str(d.heroHeading),
+    intro: d.intro ?? [],
+    questions: list(d.questions, (ref) => slugOf(store, ref)).filter((s): s is string => s !== null),
+  }),
+  reviews: (d, store) => ({ ...common(d, store), heroHeading: str(d.heroHeading), intro: str(d.intro) }),
+  consulting: bodyPage,
+  facilitation: bodyPage,
+  privacy: bodyPage,
+  terms: bodyPage,
 };
 
-export const pageSource = (key: PageKey, lang: Lang = 'en') => `${lang === 'fr' ? 'fr/' : ''}pages/${PAGE_FILES[key]}.yaml`;
+/** The document id of a page: where its content lives in Sanity. */
+export const pageSource = (key: PageKey, lang: Lang = 'en') => `page-${key}-${lang}`;
 
-const fr = <K extends string>(key: K, lang: Lang) => (lang === 'fr' ? `${key}Fr` : key) as K;
+function settingsDoc(store: ContentStore, id: string): Doc {
+  const doc = store.byId.get(id);
+  if (!doc) throw missing(id);
+  return doc;
+}
 
-export async function getSettings(): Promise<Settings> {
-  const settings = await reader.singletons.settings.read();
-  if (!settings) throw new Error('Missing content: src/content/settings.yaml');
-  return settings;
+const calendly = (v: any) => ({
+  coaching: strOrNull(v?.coaching),
+  discovery: strOrNull(v?.discovery),
+  facilitation: strOrNull(v?.facilitation),
+  consulting: strOrNull(v?.consulting),
+});
+const footer = (v: any) => ({
+  websiteLabel: str(v?.websiteLabel),
+  privacyLabel: str(v?.privacyLabel),
+  termsLabel: str(v?.termsLabel),
+  companyDetails: str(v?.companyDetails),
+});
+const blogCta = (v: any) => ({ text: str(v?.text), buttonLabel: str(v?.buttonLabel) });
+
+export async function getSettings(store?: ContentStore): Promise<Settings> {
+  store ??= await loadContent();
+  const d = settingsDoc(store, 'settings');
+  const defaultFabric = slugOf(store, d.defaultFabric);
+  return {
+    defaultFabric: defaultFabric ?? '',
+    calendly: calendly(d.calendly),
+    bookingFallback: str(d.bookingFallback),
+    contactEmail: str(d.contactEmail),
+    footer: footer(d.footer),
+    blogCta: blogCta(d.blogCta),
+    seo: seo(d.seo),
+    ogImage: photo(d.ogImage),
+  };
 }
 
 /** A page's content. A French page has the same fields as its English twin. */
-export async function getPage<K extends PageKey>(key: K, lang: Lang = 'en'): Promise<PageData[K]> {
-  const data = await reader.singletons[fr(key, lang)].read();
-  if (!data) throw new Error(`Missing content: src/content/${pageSource(key, lang)}`);
-  return data as unknown as PageData[K];
+export async function getPage<K extends PageKey>(key: K, lang: Lang = 'en', store?: ContentStore): Promise<PageData[K]> {
+  store ??= await loadContent();
+  const doc = store.byId.get(pageSource(key, lang));
+  if (!doc) throw missing(pageSource(key, lang));
+  return (READERS[key] as Reader<K>)(doc, store);
 }
 
 export type BookingLink = { url: string | null; fallback: boolean };
@@ -71,40 +180,55 @@ export function mergeCalendly(en: Links, frLinks: Links | null): Record<BookingO
 
 /** The settings that are words, in one language, plus that language's booking links. */
 export async function getTextSettings(lang: Lang = 'en') {
-  const settings = await getSettings();
+  const store = await loadContent();
+  const settings = await getSettings(store);
   if (lang === 'en') {
     const { bookingFallback, footer, seo, blogCta } = settings;
-    return { bookingFallback, footer, seo, blogCta, ogImageAlt: settings.ogImage.alt, calendly: mergeCalendly(settings.calendly, null) };
+    return { bookingFallback, footer, seo, blogCta, ogImageAlt: settings.ogImage?.alt ?? '', calendly: mergeCalendly(settings.calendly, null) };
   }
-  const french = await reader.singletons.settingsFr.read();
-  if (!french) throw new Error('Missing content: src/content/fr/settings.yaml');
-  const { bookingFallback, footer, seo, blogCta } = french;
+  const d = settingsDoc(store, 'settingsFr');
   return {
-    bookingFallback,
-    footer,
-    seo,
-    blogCta,
-    ogImageAlt: french.ogImageAlt || settings.ogImage.alt,
-    calendly: mergeCalendly(settings.calendly, french.calendly),
+    bookingFallback: str(d.bookingFallback),
+    footer: footer(d.footer),
+    seo: seo(d.seo),
+    blogCta: blogCta(d.blogCta),
+    ogImageAlt: str(d.ogImageAlt) || settings.ogImage?.alt || '',
+    calendly: mergeCalendly(settings.calendly, calendly(d.calendly)),
   };
 }
 
-export async function getTestimonials(lang: Lang = 'en'): Promise<Testimonial[]> {
-  const all = (await reader.collections[fr('testimonials', lang)].all()) as { slug: string; entry: Testimonial }[];
-  return all
-    .map(({ slug, entry }) => ({ ...entry, slug }))
+export async function getTestimonials(lang: Lang = 'en', store?: ContentStore): Promise<Testimonial[]> {
+  store ??= await loadContent();
+  return store
+    .ofType('testimonial', lang)
+    .map((d): Testimonial => ({
+      slug: str(d.slug?.current),
+      name: str(d.name),
+      role: strOrNull(d.role),
+      quote: str(d.quote),
+      homeFeature: Boolean(d.homeFeature),
+      reviewsPage: Boolean(d.reviewsPage),
+      // Only French testimonials carry the flag (Keystatic's French schema had it alone)
+      ...(lang === 'fr' ? { translated: Boolean(d.translated) } : {}),
+    }))
     .sort((a, b) => a.slug.localeCompare(b.slug));
 }
 
 export async function getFabric(slug?: string | null): Promise<Fabric> {
-  const wanted = slug || (await getSettings()).defaultFabric;
+  const store = await loadContent();
+  const wanted = slug || (await getSettings(store)).defaultFabric;
   if (!wanted) throw new Error('No fabric chosen and no default fabric set in Site settings.');
-  const fabric = await reader.collections.fabrics.read(wanted);
-  if (!fabric) throw new Error(`Missing fabric "${wanted}" (src/content/fabrics/${wanted}.yaml)`);
-  return { ...fabric, slug: wanted };
+  const d = store.ofType('fabric').find((f) => f.slug?.current === wanted);
+  if (!d) throw new Error(`Missing fabric "${wanted}"`);
+  const tile = image(d.tile);
+  if (!tile) throw new Error(`Fabric "${wanted}" has no tile image`);
+  return { slug: wanted, name: str(d.name), tile };
 }
 
 export async function getFaqs(lang: Lang = 'en'): Promise<Faq[]> {
-  const all = (await reader.collections[fr('faqs', lang)].all()) as { slug: string; entry: Faq }[];
-  return all.map(({ slug, entry }) => ({ ...entry, slug })).sort((a, b) => a.slug.localeCompare(b.slug));
+  const store = await loadContent();
+  return store
+    .ofType('faq', lang)
+    .map((d): Faq => ({ slug: str(d.slug?.current), question: str(d.question), answer: d.answer ?? [] }))
+    .sort((a, b) => a.slug.localeCompare(b.slug));
 }
