@@ -32,6 +32,21 @@ describe('imageSet', () => {
     expect(set.height).toBe(400);
   });
 
+  it('serves the cropped area, sized by the crop', () => {
+    // A quarter off the left of a 1600 × 1200 photo leaves 1200 × 1200.
+    const set = imageSet(jpg({ crop: { left: 0.25, right: 0, top: 0, bottom: 0 } }), [400, 1140]);
+    expect(set.src).toContain('rect=400,0,1200,1200');
+    expect(set.srcset!.split(', ')[0]).toContain('rect=400,0,1200,1200');
+    expect(set.width).toBe(1140);
+    expect(set.height).toBe(1140);
+  });
+
+  it('is unchanged by an empty crop', () => {
+    const plain = imageSet(jpg(), [1140]);
+    const cropped = imageSet(jpg({ crop: { left: 0, right: 0, top: 0, bottom: 0 } }), [1140]);
+    expect(cropped).toEqual(plain);
+  });
+
   it('builds a Sanity CDN url', () => {
     expect(imageUrl(jpg()).width(100).url()).toContain('cdn.sanity.io/images/');
   });
@@ -51,6 +66,31 @@ describe('focusPosition', () => {
   });
   it('is the centre keyword with no hotspot, as the old default was', () => {
     expect(focusPosition(jpg())).toBe('center');
+  });
+  it('rounds to two decimals, with no float noise', () => {
+    expect(at(0.29, 0.57)).toBe('29% 57%');
+    expect(at(0.123456, 0.9876)).toBe('12.35% 98.76%');
+  });
+
+  describe('with a crop', () => {
+    const crop = { left: 0.25, right: 0, top: 0.1, bottom: 0.1 };
+    const cropped = (hotspot?: { x: number; y: number }) =>
+      focusPosition(jpg({ crop, ...(hotspot ? { hotspot: { ...hotspot, width: 1, height: 1 } } : {}) }));
+
+    it('places the hotspot within the cropped area', () => {
+      // x: (0.5 - 0.25) / 0.75; y: (0.3 - 0.1) / 0.8
+      expect(cropped({ x: 0.5, y: 0.3 })).toBe('33.33% 25%');
+    });
+    it('still writes a keyword when the hotspot lands on one', () => {
+      // x: (0.625 - 0.25) / 0.75 = 0.5; y: (0.1 - 0.1) / 0.8 = 0
+      expect(cropped({ x: 0.625, y: 0.1 })).toBe('top');
+    });
+    it('holds a hotspot outside the crop to its edge', () => {
+      expect(cropped({ x: 0.1, y: 0.95 })).toBe('0% 100%');
+    });
+    it('is the centre of the crop with no hotspot', () => {
+      expect(cropped()).toBe('center');
+    });
   });
 });
 

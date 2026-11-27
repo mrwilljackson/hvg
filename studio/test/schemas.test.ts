@@ -57,6 +57,13 @@ describe('schemas', () => {
   });
 });
 
+describe('inline photos', () => {
+  it('have no crop or hotspot (Keystatic had neither for photos in text)', () => {
+    const inline = field(type('post'), 'content').of.find((m: any) => m.name === 'inlineImage');
+    expect(inline.options?.hotspot).toBe(false);
+  });
+});
+
 describe('slug notes', () => {
   const note = (t: string) => field(type(t), 'slug').description as string;
 

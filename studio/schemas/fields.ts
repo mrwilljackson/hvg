@@ -60,7 +60,7 @@ export const bookingSelect = (name: string, title: string, description: string) 
     initialValue: 'none',
   });
 
-/** A photo: the image with a required description, and a hotspot that says which part stays in view. */
+/** A photo: the image with a required description, an optional crop, and a hotspot that says which part stays in view. */
 export const photo = (name: string, title: string) =>
   defineField({
     name,
@@ -238,7 +238,8 @@ export const richText = (name: string, title: string, { faqBlock = true }: { faq
         type: 'image',
         name: 'inlineImage',
         title: 'Photo',
-        options: { hotspot: true },
+        // Shown whole: the site never crops a photo in text, so there is no crop or hotspot to set.
+        options: { hotspot: false },
         fields: [
           defineField({
             name: 'alt',

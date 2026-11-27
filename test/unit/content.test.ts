@@ -94,6 +94,17 @@ describe('unset fields read as the Keystatic reader gave them', () => {
   });
 });
 
+describe('photos', () => {
+  it('keep their crop and hotspot, so the image URL and focus follow the crop', async () => {
+    const edited = clone(docs);
+    const home = edited.find((d) => d._id === 'page-home-en')!;
+    home.intro.photo.crop = { _type: 'sanity.imageCrop', left: 0.25, right: 0, top: 0, bottom: 0 };
+    const page = await getPage('home', 'en', makeStore(edited));
+    expect(page.intro.photo?.crop).toEqual(home.intro.photo.crop);
+    expect(page.intro.photo?.hotspot).toEqual(home.intro.photo.hotspot);
+  });
+});
+
 describe('a missing document', () => {
   it('names the document when a French page is missing', async () => {
     const store = makeStore(docs.filter((d) => d._id !== 'page-faq-fr'));
