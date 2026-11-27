@@ -31,11 +31,23 @@ const list = <T>(v: unknown, map: (x: any) => T): T[] => (Array.isArray(v) ? v.m
 
 const missing = (id: string) => new Error(`Missing content: ${id}`);
 
-/** The slug of the document a reference points at. */
-function slugOf(store: ContentStore, ref: { _ref?: string } | null | undefined): string | null {
+/** Where a reference was written: the document holding it, and the field. */
+type RefSource = { doc: Doc; field: string };
+
+/**
+ * The slug of the document a reference points at. A reference to a draft (a
+ * weak reference Hannah made by picking an unpublished document) names the
+ * document and field that hold it, so the failed build says what to fix.
+ */
+function slugOf(store: ContentStore, ref: { _ref?: string } | null | undefined, from: RefSource): string | null {
   if (!ref?._ref) return null;
   const target = store.byId.get(ref._ref);
-  if (!target) throw missing(ref._ref);
+  if (!target) {
+    const where = from.doc._id === 'settings' ? 'Site settings' : 'the page';
+    throw new Error(
+      `"${from.doc._id}" (${from.field}) refers to "${ref._ref}", which is not published. Publish it, or remove it from ${where}.`,
+    );
+  }
   return str(target.slug?.current) || null;
 }
 
@@ -46,7 +58,7 @@ const button = (v: any): Button => ({ label: str(v?.label), href: strOrNull(v?.h
 const card = (v: any): Card => ({ heading: str(v?.heading), body: str(v?.body), button: button(v?.button) });
 
 type Reader<K extends PageKey> = (doc: Doc, store: ContentStore) => PageData[K];
-const common = (d: Doc, store: ContentStore) => ({ seo: seo(d.seo), fabric: slugOf(store, d.fabric) });
+const common = (d: Doc, store: ContentStore) => ({ seo: seo(d.seo), fabric: slugOf(store, d.fabric, { doc: d, field: 'fabric' }) });
 const bodyPage = (d: Doc, store: ContentStore): BodyPage => ({
   ...common(d, store),
   showTestimonial: Boolean(d.showTestimonial),
@@ -100,7 +112,7 @@ const READERS: { [K in PageKey]: Reader<K> } = {
     showTestimonial: Boolean(d.showTestimonial),
     heroHeading: str(d.heroHeading),
     intro: d.intro ?? [],
-    questions: list(d.questions, (ref) => slugOf(store, ref)).filter((s): s is string => s !== null),
+    questions: list(d.questions, (ref) => slugOf(store, ref, { doc: d, field: 'questions' })).filter((s): s is string => s !== null),
   }),
   reviews: (d, store) => ({ ...common(d, store), heroHeading: str(d.heroHeading), intro: str(d.intro) }),
   consulting: bodyPage,
@@ -135,7 +147,7 @@ const blogCta = (v: any) => ({ text: str(v?.text), buttonLabel: str(v?.buttonLab
 export async function getSettings(store?: ContentStore): Promise<Settings> {
   store ??= await loadContent();
   const d = settingsDoc(store, 'settings');
-  const defaultFabric = slugOf(store, d.defaultFabric);
+  const defaultFabric = slugOf(store, d.defaultFabric, { doc: d, field: 'defaultFabric' });
   return {
     defaultFabric: defaultFabric ?? '',
     calendly: calendly(d.calendly),

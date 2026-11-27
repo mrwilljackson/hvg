@@ -101,6 +101,35 @@ describe('a missing document', () => {
   });
 });
 
+describe('a reference to a document that is not published', () => {
+  const withRef = (id: string, edit: (d: Doc) => void) => {
+    const edited = clone(docs);
+    edit(edited.find((d) => d._id === id)!);
+    return makeStore(edited);
+  };
+
+  it("names the page, its fabric field and the missing fabric", async () => {
+    const store = withRef('page-coaching-en', (d) => (d.fabric = { _type: 'reference', _ref: 'draft-fabric-id', _weak: true }));
+    await expect(getPage('coaching', 'en', store)).rejects.toThrow(
+      '"page-coaching-en" (fabric) refers to "draft-fabric-id", which is not published. Publish it, or remove it from the page.',
+    );
+  });
+
+  it("names the FAQ page, its questions field and the missing FAQ", async () => {
+    const store = withRef('page-faq-en', (d) => d.questions.push({ _type: 'reference', _key: 'k', _ref: 'draft-faq-id', _weak: true }));
+    await expect(getPage('faq', 'en', store)).rejects.toThrow(
+      '"page-faq-en" (questions) refers to "draft-faq-id", which is not published. Publish it, or remove it from the page.',
+    );
+  });
+
+  it("names Site settings, its defaultFabric field and the missing fabric", async () => {
+    const store = withRef('settings', (d) => (d.defaultFabric = { _type: 'reference', _ref: 'draft-fabric-id', _weak: true }));
+    await expect(getSettings(store)).rejects.toThrow(
+      '"settings" (defaultFabric) refers to "draft-fabric-id", which is not published. Publish it, or remove it from Site settings.',
+    );
+  });
+});
+
 describe('getPosts', () => {
   it('lists published posts newest first, leaving out future-dated ones', async () => {
     const posts = await getPosts('en', new Date('2026-12-01'));
