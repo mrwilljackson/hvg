@@ -6,8 +6,8 @@ import type { Lang } from './i18n';
 export { CONTENT_QUERY };
 
 export const sanityConfig = {
-  projectId: import.meta.env.PUBLIC_SANITY_PROJECT_ID as string,
-  dataset: (import.meta.env.PUBLIC_SANITY_DATASET ?? 'production') as string,
+  projectId: (import.meta.env?.PUBLIC_SANITY_PROJECT_ID ?? process.env.PUBLIC_SANITY_PROJECT_ID) as string,
+  dataset: (import.meta.env?.PUBLIC_SANITY_DATASET ?? process.env.PUBLIC_SANITY_DATASET ?? 'production') as string,
 };
 
 export const client = createClient({

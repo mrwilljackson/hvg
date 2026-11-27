@@ -13,7 +13,7 @@
     "test": "npm run test:unit && npm run test:build",
     "check": "astro check",
     "map": "node scripts/map/make-map.mjs en scripts/map/out/en.svg && node scripts/map/make-map.mjs fr scripts/map/out/fr.svg",
-    "check:translations": "node scripts/check-translations.mjs",
+    "check:translations": "tsx scripts/check-translations.ts",
     "sanity:migrate": "tsx scripts/sanity/migrate.ts",
     "sanity:snapshot": "tsx scripts/sanity/snapshot.ts"
   },

@@ -1,35 +1,42 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { missingTranslations } from '../../scripts/check-translations.mjs';
+import { loadContent, makeStore, type Doc } from '../../src/lib/sanity';
+import { missingTranslations } from '../../scripts/check-translations';
 
-function fixture(files: Record<string, string>) {
-  const root = mkdtempSync(join(tmpdir(), 'translations-'));
-  for (const [path, text] of Object.entries(files)) {
-    mkdirSync(join(root, path, '..'), { recursive: true });
-    writeFileSync(join(root, path), text);
-  }
-  return root;
-}
+const faq = (language: string, slug: string, question: string): Doc => ({ _id: `faq-${language}-${slug}`, _type: 'faq', language, slug: { current: slug }, question });
+const person = (language: string, slug: string, name: string): Doc => ({ _id: `t-${language}-${slug}`, _type: 'testimonial', language, slug: { current: slug }, name });
+const post = (id: string, language: string, title: string, translationOf?: string): Doc => ({
+  _id: id,
+  _type: 'post',
+  language,
+  title,
+  ...(translationOf ? { translationOf: { _ref: translationOf } } : {}),
+});
 
 describe('missingTranslations', () => {
-  it('lists an English entry with no French version', () => {
-    const root = fixture({
-      'pages/home.yaml': 'a: 1\n',
-      'fr/pages/home.yaml': 'a: 1\n',
-      'faqs/how.yaml': 'q: 1\n',
-      'testimonials/anne.yaml': 'q: 1\n',
-      'fr/testimonials/anne.yaml': 'q: 1\n',
-      'posts/hello.mdoc': '---\ntitle: Hello\ndraft: false\n---\nHi\n',
-      'posts/paired.mdoc': '---\ntitle: Paired\ndraft: false\n---\nHi\n',
-      'posts/draft.mdoc': '---\ntitle: Draft\ndraft: true\n---\nHi\n',
-      'fr/posts/apparie.mdoc': '---\ntranslationOf: paired\ntitle: Apparié\ndraft: false\n---\nSalut\n',
-    });
-    expect(missingTranslations(root)).toEqual(['faqs/how.yaml has no French version', 'posts/hello.mdoc has no French version']);
+  it('lists English documents with no French twin, by English title', () => {
+    const store = makeStore([
+      { _id: 'page-home-en', _type: 'pageHome', language: 'en' },
+      { _id: 'page-home-fr', _type: 'pageHome', language: 'fr' },
+      { _id: 'page-bookACall-en', _type: 'pageBookACall', language: 'en' },
+      faq('en', 'book', 'How do I book?'),
+      faq('en', 'paired', 'Paired?'),
+      faq('fr', 'paired', 'Apparié ?'),
+      person('en', 'anne', 'Anne'),
+      person('fr', 'anne', 'Anne'),
+      person('en', 'bob', 'Bob'),
+      post('post-en-hello', 'en', 'Hello'),
+      post('post-en-paired', 'en', 'Paired post'),
+      post('random-id-xyz', 'fr', 'Article apparié', 'post-en-paired'),
+    ]);
+    expect(missingTranslations(store)).toEqual([
+      'Page "bookACall" has no French version',
+      'FAQ "How do I book?" has no French version',
+      'Testimonial "Bob" has no French version',
+      'Post "Hello" has no French version',
+    ]);
   });
 
-  it('finds nothing missing in the real content', () => {
-    expect(missingTranslations('src/content')).toEqual([]);
+  it('finds nothing missing in the real content', async () => {
+    expect(missingTranslations(await loadContent())).toEqual([]);
   });
 });
