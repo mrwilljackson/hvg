@@ -56,6 +56,8 @@ export function toPortableText(node: unknown, refs: PortableTextRefs): PortableT
         case 'text':
           return add(String(n.attributes.content), marks);
         case 'softbreak':
+          // Markdoc's softbreak transform renders a single space, not a line break
+          return add(' ', marks);
         case 'hardbreak':
           return add('\n', marks);
         case 'strong':

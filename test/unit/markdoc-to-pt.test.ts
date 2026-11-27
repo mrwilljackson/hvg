@@ -3,6 +3,7 @@ import { createReader } from '@keystatic/core/reader';
 import { describe, expect, it } from 'vitest';
 import keystaticConfig from '../../keystatic.config';
 import { toPortableText } from '../../scripts/sanity/markdoc-to-pt';
+import { renderRichText } from '../../src/lib/rich-text';
 
 const refs = {
   image: (p: string) => `image-${p}`,
@@ -23,6 +24,14 @@ describe('toPortableText', () => {
     expect(block.children.find((s: any) => s.text === 'it').marks).toEqual(['em']);
     expect(block.children.find((s: any) => s.text === 'link').marks).toEqual([block.markDefs[0]._key]);
     expect(block.children.map((s: any) => s.text).join('')).toBe('Hi bold and it and link.');
+  });
+
+  it('keeps a soft line break as the single space Markdoc rendered, and a hard break as a newline', () => {
+    const [soft] = convert('roadmap.\nI am here');
+    expect(soft.children.map((s: any) => s.text).join('')).toBe('roadmap. I am here');
+    expect(renderRichText([soft])).toBe('<article><p>roadmap. I am here</p></article>');
+    const [hard] = convert('roadmap.\\\nI am here');
+    expect(hard.children.map((s: any) => s.text).join('')).toBe('roadmap.\nI am here');
   });
 
   it('turns ## and ### into h2 and h3', () => {
@@ -76,11 +85,6 @@ describe('toPortableText', () => {
   it('keeps both marks on a link inside bold', () => {
     const [b] = convert('**[both](/x)**');
     expect(b.children[0].marks).toEqual(['strong', b.markDefs[0]._key]);
-  });
-
-  it('turns a soft line break into \\n in the span', () => {
-    const [b] = convert('one\ntwo');
-    expect(b.children.map((s: any) => s.text).join('')).toBe('one\ntwo');
   });
 
   it('keeps italic in a heading', () => {
