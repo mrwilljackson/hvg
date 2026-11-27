@@ -36,14 +36,25 @@ export function makeStore(docs: Doc[]): ContentStore {
 }
 
 let cached: Promise<ContentStore> | undefined;
+let cachedAt = 0;
 
-/** All the site's content, fetched once per build. Unit tests read the committed snapshot instead. */
+/**
+ * All the site's content, fetched once per build. Under `astro dev` the copy
+ * lasts only a few seconds, so a page reload shows what was just published.
+ * Unit tests read the committed snapshot instead.
+ */
 export function loadContent(): Promise<ContentStore> {
-  cached ??= (async () => {
-    const docs: Doc[] = process.env.CONTENT_SNAPSHOT
-      ? JSON.parse(await readFile('test/fixtures/content.json', 'utf8'))
-      : await client.fetch(CONTENT_QUERY);
-    return makeStore(docs);
-  })();
+  const stale = import.meta.env?.DEV && !process.env.CONTENT_SNAPSHOT && Date.now() - cachedAt > 2000;
+  if (!cached || stale) {
+    cachedAt = Date.now();
+    cached = fetchContent();
+  }
   return cached;
+}
+
+async function fetchContent(): Promise<ContentStore> {
+  const docs: Doc[] = process.env.CONTENT_SNAPSHOT
+    ? JSON.parse(await readFile('test/fixtures/content.json', 'utf8'))
+    : await client.fetch(CONTENT_QUERY);
+  return makeStore(docs);
 }
