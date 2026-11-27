@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { imageSet } from '../lib/images';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import BookCallBlock from '../components/blocks/BookCallBlock.astro';
@@ -25,12 +25,12 @@ const cta = (await getTextSettings(lang)).blogCta;
           <li class="col-md-6">
             <a class="post-card fabric-strip-bottom" href={postPath(post.slug, lang)}>
               {post.data.cover ? (
-                <Image
-                  src={post.data.cover.image}
+                <img
+                  {...imageSet(post.data.cover.image, [480, 960])}
                   alt={post.data.cover.alt}
-                  widths={[480, 960]}
                   sizes="(min-width: 1000px) 468px, 100vw"
                   loading={i < 2 ? 'eager' : 'lazy'}
+                  decoding="async"
                 />
               ) : (
                 <span class="post-card__fabric" aria-hidden="true" />

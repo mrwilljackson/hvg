@@ -1,6 +1,6 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
-import { Image } from 'astro:assets';
+import { imageSet } from '../lib/images';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
 import { formatDate } from '../lib/posts';
@@ -31,14 +31,14 @@ const { Content } = await render(post);
           <p class="post__meta"><a href={pathFor('blog', lang)}>blog</a> · <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date, lang)}</time></p>
           <h1 class="post__title">{post.data.title}</h1>
           {post.data.cover && (
-            <Image
+            <img
               class="post__cover"
-              src={post.data.cover.image}
+              {...imageSet(post.data.cover.image, [640, 1280])}
               alt={post.data.cover.alt}
-              widths={[640, 1280]}
               sizes="(min-width: 1000px) 632px, 100vw"
               loading="eager"
               fetchpriority="high"
+              decoding="async"
             />
           )}
           <div class="post__body">
