@@ -1,0 +1,101 @@
+# Sanity: deploys and editors
+
+Hannah edits the site in a hosted Sanity Studio. When she publishes, Sanity tells Vercel, and Vercel rebuilds the static site. No commit is involved. That matters because on Vercel's Hobby plan, only commits by the project owner deploy.
+
+Will does the setup below once. Hannah only needs the last section.
+
+## Where things live
+
+- The Studio is its own package in `studio/`. The site's Vercel build never installs it.
+- The site reads content from Sanity when it builds. The dataset is public, so the build needs no token.
+
+## Environment variables
+
+| Variable | Where | Used by |
+|---|---|---|
+| `PUBLIC_SANITY_PROJECT_ID` | `site/.env` and Vercel | the site build, `sanity:snapshot` |
+| `PUBLIC_SANITY_DATASET` | `site/.env` and Vercel (default `production`) | the site build, `sanity:snapshot` |
+| `SANITY_STUDIO_PROJECT_ID` | `studio/.env` | the Studio (`studio/sanity.config.ts`, `studio/sanity.cli.ts`) |
+| `SANITY_STUDIO_DATASET` | `studio/.env` | the Studio (default `production`) |
+| `SANITY_WRITE_TOKEN` | `site/.env` only | `npm run sanity:migrate` only |
+
+Both `.env` files are git-ignored. `site/.env.example` shows the site's variables.
+
+Never put `SANITY_WRITE_TOKEN` in Vercel or in the repo. Once the migration is final, Will can revoke the token in the Sanity project's API settings.
+
+## Set up the Studio
+
+1. Create `studio/.env` with `SANITY_STUDIO_PROJECT_ID` and `SANITY_STUDIO_DATASET`.
+2. Run the Studio locally. It opens at `http://localhost:3333`.
+
+   ```bash
+   cd studio
+   npm install
+   npm run dev
+   ```
+
+3. Deploy the hosted Studio. The command asks Will to choose a `*.sanity.studio` address.
+
+   ```bash
+   cd studio
+   npm run deploy
+   ```
+
+4. Add CORS origins. In the project at sanity.io/manage, open the API settings and add two origins: the hosted Studio address and `http://localhost:3333`. Tick the option to allow credentials for each.
+
+## Set up Vercel
+
+1. In the Vercel project's settings, add `PUBLIC_SANITY_PROJECT_ID` and `PUBLIC_SANITY_DATASET` as environment variables.
+2. In the project's Settings, then Git, create a Deploy Hook for the deploy branch. Copy its URL.
+
+The hook URL is a secret. Keep it only in the two dashboards. Never put it in the repo, a doc or a chat.
+
+## Set up the webhook
+
+Will creates the webhook at sanity.io/manage, under API, then Webhooks:
+
+1. Trigger on create, update and delete.
+2. Set the filter to:
+
+   ```
+   !(_id in path("drafts.**"))
+   ```
+
+   This ignores drafts, so only published changes rebuild the site.
+3. Set the URL to the Vercel deploy hook URL, with the method POST.
+
+## Invite Hannah
+
+Will invites Hannah by email in the project's members settings at sanity.io/manage, with the Editor role. She does not need a GitHub or Vercel account.
+
+## Check it works
+
+1. Hannah (or Will) publishes a small edit in the Studio.
+2. A Vercel deployment starts within a minute.
+3. The change is live when the deployment finishes.
+
+## Commands
+
+Run these from the `site/` folder.
+
+```bash
+npm run sanity:migrate      # one-off: copies the old content into Sanity (needs SANITY_WRITE_TOKEN)
+npm run sanity:snapshot     # refreshes test/fixtures/content.json
+npm run check:translations  # lists English content with no French version
+npm run map                 # regenerates the work map SVGs
+```
+
+**Snapshot.** Unit tests read `test/fixtures/content.json` (through `CONTENT_SNAPSHOT=1`), not the network. Run `npm run sanity:snapshot` after content changes that tests depend on, then commit the file.
+
+**Work map.** `npm run map` writes `scripts/map/out/en.svg` and `scripts/map/out/fr.svg`. Will uploads each by hand in the Studio: open the Story page in English or French, find the map in the Text field (a Photo block) and replace its image. Sanity serves SVGs as uploaded.
+
+## How Hannah edits and publishes
+
+This part is for Hannah.
+
+1. Open the Studio address Will sent you and sign in.
+2. Pick a page or content type from the menu. English and French each have their own group.
+3. Make your edit. Sanity saves a draft as you type.
+4. Click Publish. The site rebuilds and your change is live within a few minutes.
+
+Drafts never reach the site. Only published documents do. To see what English content still needs a French version, ask Will to run the translation check.
