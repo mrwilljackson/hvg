@@ -19,14 +19,13 @@ interface Props {
 }
 const { page: key, current, lang, route } = Astro.props;
 const data = await getPage(key, lang);
-const body = typeof data.body === 'string' ? data.body : undefined;
-const rich = typeof data.body === 'object' && data.body ? data.body.node : undefined;
-const html = rich ? renderRichText(rich, await richTextContext([{ node: rich, source: pageSource(key, lang) }], lang)) : undefined;
+const rich = data.body;
+const html = renderRichText(rich, await richTextContext([rich], lang), pageSource(key, lang));
 const pools = data.showTestimonial ? testimonialPools(await getTestimonials(lang)) : undefined;
 ---
 <BaseLayout seo={data.seo} fabric={data.fabric} current={current} lang={lang} route={route}>
   <Hero line1={data.heroHeading} />
-  <Placeholder body={body} html={html} />
+  <Placeholder html={html} />
   {pools && pools.other.length > 0 && (
     <section class="section">
       <div class="container">

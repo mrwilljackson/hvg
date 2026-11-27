@@ -2,7 +2,7 @@
 import { imageSet } from '../lib/images';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
-import BookCallBlock from '../components/blocks/BookCallBlock.astro';
+import { bookCallHtml } from '../lib/rich-text';
 import { formatDate, getPosts } from '../lib/posts';
 import { getTextSettings } from '../lib/content';
 import { postPath, t, type Lang } from '../lib/i18n';
@@ -45,7 +45,7 @@ const cta = (await getTextSettings(lang)).blogCta;
         ))}
       </ul>
       <div class="blog-cta">
-        <BookCallBlock text={cta?.text ?? ''} buttonLabel={cta?.buttonLabel || t(lang).bookACall} booking="discovery" />
+        <Fragment set:html={bookCallHtml({ text: cta?.text ?? '', buttonLabel: cta?.buttonLabel || t(lang).bookACall, booking: 'discovery' }, lang)} />
       </div>
     </div>
   </section>

@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
-import Markdoc from '@markdoc/markdoc';
 import { describe, expect, it, vi } from 'vitest';
-import { bookCallTag, quoteTag, renderRichText, tagHtml } from '../../src/lib/rich-text';
+import { bookCallHtml, quoteHtml, renderRichText } from '../../src/lib/rich-text';
+import { quoteBlock } from './pt';
 import { initBookACall } from '../../src/scripts/book-a-call';
 import { initRandomTestimonial } from '../../src/scripts/random-testimonial';
 import type { Testimonial } from '../../src/lib/content';
@@ -18,24 +18,23 @@ const anne: Testimonial = {
 
 describe('blocks in French text', () => {
   it('sends the book a call button to the French booking page', () => {
-    const html = tagHtml(bookCallTag({ text: 'Parlons-en.', buttonLabel: 'prendre rendez-vous', booking: 'coaching' }, 'fr'));
+    const html = bookCallHtml({ text: 'Parlons-en.', buttonLabel: 'prendre rendez-vous', booking: 'coaching' }, 'fr');
     expect(html).toContain('href="/fr/prendre-rendez-vous?type=coaching"');
   });
 
   it('falls back to French button wording when the label is empty', () => {
-    const html = tagHtml(bookCallTag({ text: 'Parlons-en.', buttonLabel: '', booking: 'none' }, 'fr'));
+    const html = bookCallHtml({ text: 'Parlons-en.', buttonLabel: '', booking: 'none' }, 'fr');
     expect(html).toContain('>prendre rendez-vous</a>');
-    expect(tagHtml(bookCallTag({ text: 'Hi', buttonLabel: '', booking: 'none' }))).toContain('>book a call here</a>');
+    expect(bookCallHtml({ text: 'Hi', buttonLabel: '', booking: 'none' })).toContain('>book a call here</a>');
   });
 
   it('notes a translated quote, and only a translated one', () => {
-    expect(tagHtml(quoteTag(anne, 'fr'))).toContain('Traduit de l’anglais'.replace('’', "'"));
-    expect(tagHtml(quoteTag({ ...anne, translated: false }, 'fr'))).not.toContain('Traduit');
+    expect(quoteHtml(anne, 'fr')).toContain('Traduit de l’anglais'.replace('’', "'"));
+    expect(quoteHtml({ ...anne, translated: false }, 'fr')).not.toContain('Traduit');
   });
 
   it('names the French list when a French quote points at a testimonial it lacks', () => {
-    const node = Markdoc.parse('{% quote testimonial="missing-one" /%}');
-    expect(() => renderRichText(node, { lang: 'fr', testimonials: {} })).toThrow(/French testimonials/);
+    expect(() => renderRichText([quoteBlock('testimonial-fr-missing-one')], { lang: 'fr', testimonials: {} }, 'page-story-fr')).toThrow(/French testimonials/);
   });
 });
 

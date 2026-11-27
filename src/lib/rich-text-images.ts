@@ -1,22 +1,11 @@
-import { getImage } from 'astro:assets';
-import { resolveImage } from './images';
+import type { PortableTextBlock } from '@portabletext/types';
+import { imageSet } from './images';
 import { imageSources, type RichTextImage } from './rich-text';
 
 /**
- * Optimised versions of every inline image in a rich-text field, for
- * renderRichText. `source` names the content file, for error messages.
+ * Optimised versions of every inline image in a rich-text field, keyed by
+ * Sanity asset id, for renderRichText. A drawing (SVG) gets no srcset.
  */
-export async function richTextImages(node: { type: string }, source: string): Promise<Record<string, RichTextImage>> {
-  const entries = await Promise.all(
-    imageSources(node).map(async (path) => {
-      const meta = resolveImage(path, source);
-      // A drawing (SVG) stays as it is: sharp at every size, with nothing to optimise
-      if (meta.format === 'svg') return [path, { src: meta.src, width: meta.width, height: meta.height }] as const;
-      const img = await getImage({ src: meta, widths: [640, 960, 1280], format: 'webp' });
-      const width = Number(img.attributes.width ?? meta.width);
-      const height = Number(img.attributes.height ?? meta.height);
-      return [path, { src: img.src, srcset: img.srcSet.attribute, width, height }] as const;
-    }),
-  );
-  return Object.fromEntries(entries);
+export function richTextImages(blocks: PortableTextBlock[]): Record<string, RichTextImage> {
+  return Object.fromEntries(imageSources(blocks).map((id) => [id, imageSet({ asset: { _ref: id } }, [640, 960, 1280])]));
 }

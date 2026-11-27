@@ -1,9 +1,11 @@
-import Markdoc, { type Config, type Node, type RenderableTreeNode } from '@markdoc/markdoc';
+import { toHTML, type PortableTextHtmlComponents } from '@portabletext/to-html';
+import type { PortableTextBlock } from '@portabletext/types';
+import Slugger from 'github-slugger';
 import { t as i18n, type Lang } from './i18n';
-import { bookingHref, BOOKING_OPTIONS, type BookingOption } from './booking';
-import type { Testimonial } from './content';
+import { bookingHref, type BookingOption } from './booking';
+import type { Testimonial } from './content-types';
 
-/** An optimised version of an inline image, keyed by the path Keystatic saved. */
+/** An optimised version of an inline image, keyed by its Sanity asset id. */
 export interface RichTextImage {
   src: string;
   srcset?: string;
@@ -15,173 +17,201 @@ export interface RichTextImage {
 export interface RichTextFaq {
   slug: string;
   question: string;
-  answer: AnyNode;
+  answer: PortableTextBlock[];
 }
 
 export interface RichTextContext {
   /** The language of the page the text is on (English when not given) */
   lang?: Lang;
+  /**
+   * Draw blog text the way Astro's Markdoc did: heading ids, self-closed breaks and
+   * rules, `&#39;` for apostrophes, and images without a srcset. Blocks inside it
+   * (quote, book a call, FAQ) are drawn as in page text, as they always were.
+   */
+  blog?: boolean;
+  /** Keyed by Sanity asset id */
   images?: Record<string, RichTextImage>;
+  /** Keyed by document id (`testimonial-<lang>-<slug>`), which a quote block references */
   testimonials?: Record<string, Testimonial>;
+  /** Keyed by document id (`faq-<lang>-<slug>`), which an FAQ block references */
   faqs?: Record<string, RichTextFaq>;
 }
 
-type AnyNode = { type: string };
-const walk = (node: AnyNode) => (node as unknown as Node).walk();
+type Block = { _type: string; _key?: string; [field: string]: any };
 
-/** Paths of every image in the text, in order (duplicates removed). */
-export function imageSources(node: AnyNode): string[] {
+/** Asset ids of every inline image in the text, in order (duplicates removed). */
+export function imageSources(blocks: PortableTextBlock[]): string[] {
   const found = new Set<string>();
-  for (const child of walk(node)) {
-    if (child.type === 'image' && typeof child.attributes.src === 'string') found.add(child.attributes.src);
-  }
+  for (const b of blocks as Block[]) if (b._type === 'inlineImage' && b.asset?._ref) found.add(b.asset._ref);
   return [...found];
 }
 
-/** Testimonials and FAQs picked in quote and FAQ blocks, in order (duplicates removed). */
-export function blockReferences(node: AnyNode): { testimonials: string[]; faqs: string[] } {
+/** Document ids of the testimonials and FAQs picked in quote and FAQ blocks, in order (duplicates removed). */
+export function blockReferences(blocks: PortableTextBlock[]): { testimonials: string[]; faqs: string[] } {
   const testimonials = new Set<string>();
   const faqs = new Set<string>();
-  for (const child of walk(node)) {
-    if (child.type !== 'tag') continue;
-    if (child.tag === 'quote' && child.attributes.testimonial) testimonials.add(String(child.attributes.testimonial));
-    if (child.tag === 'faq' && child.attributes.faq) faqs.add(String(child.attributes.faq));
+  for (const b of blocks as Block[]) {
+    if (b._type === 'quoteBlock' && b.testimonial?._ref) testimonials.add(b.testimonial._ref);
+    if (b._type === 'faqBlock' && b.faq?._ref) faqs.add(b.faq._ref);
   }
   return { testimonials: [...testimonials], faqs: [...faqs] };
 }
 
-const { Tag } = Markdoc;
+// Page text was drawn by Markdoc's HTML renderer: & < > " escaped, nothing else.
+const PAGE_ESCAPES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
+const escapePage = (s: string) => s.replace(/[&<>"]/g, (c) => PAGE_ESCAPES[c]);
+// Blog text was drawn by Astro, which also escapes the apostrophe.
+const BLOG_ESCAPES: Record<string, string> = { ...PAGE_ESCAPES, "'": '&#39;' };
+const escapeBlog = (s: string) => s.replace(/[&<>"']/g, (c) => BLOG_ESCAPES[c]);
 
 /** Quote block markup (shared by page text and blog posts). */
-export function quoteTag(t: Testimonial, lang: Lang = 'en') {
-  return new Tag('figure', { class: 'rt-quote fabric-strip-left' }, [
-    new Tag('blockquote', { class: 'rt-quote__text' }, [`“${t.quote}”`]),
-    new Tag('figcaption', { class: 'rt-quote__cite' }, [t.role ? `${t.name}, ${t.role}` : t.name]),
-    // A French quote Hannah hasn't yet checked with the client says it's a translation
-    ...(lang === 'fr' && t.translated ? [new Tag('p', { class: 'rt-quote__note' }, [i18n(lang).translatedNote])] : []),
-  ]);
-}
-
-/** One line per sentence; the last sentence (the invitation) is bold. */
-function ctaLines(text: string) {
-  const sentences = text.trim().split(/(?<=[.?!])\s+/);
-  return sentences.map((s, i) =>
-    new Tag('span', { class: i === sentences.length - 1 ? 'rt-cta__line rt-cta__line--last' : 'rt-cta__line' }, [s]),
+export function quoteHtml(t: Testimonial, lang: Lang = 'en'): string {
+  const cite = t.role ? `${t.name}, ${t.role}` : t.name;
+  // A French quote Hannah hasn't yet checked with the client says it's a translation
+  const note = lang === 'fr' && t.translated ? `<p class="rt-quote__note">${escapePage(i18n(lang).translatedNote)}</p>` : '';
+  return (
+    `<figure class="rt-quote fabric-strip-left">` +
+    `<blockquote class="rt-quote__text">${escapePage(`“${t.quote}”`)}</blockquote>` +
+    `<figcaption class="rt-quote__cite">${escapePage(cite)}</figcaption>` +
+    note +
+    `</figure>`
   );
 }
 
+/** One line per sentence; the last sentence (the invitation) is bold. */
+function ctaLines(text: string): string {
+  const sentences = text.trim().split(/(?<=[.?!])\s+/);
+  return sentences
+    .map((s, i) => `<span class="${i === sentences.length - 1 ? 'rt-cta__line rt-cta__line--last' : 'rt-cta__line'}">${escapePage(s)}</span>`)
+    .join('');
+}
+
 /** Book-a-call box markup (shared by page text and blog posts). */
-export function bookCallTag(
+export function bookCallHtml(
   { text, buttonLabel, booking }: { text?: string; buttonLabel?: string; booking?: string },
   lang: Lang = 'en',
-) {
+): string {
   const option = (booking ?? 'none') as BookingOption | 'none';
-  return new Tag('aside', { class: 'rt-cta fabric-strip-left' }, [
-    ...(text ? [new Tag('p', { class: 'rt-cta__text' }, ctaLines(String(text)))] : []),
-    new Tag('p', { class: 'rt-cta__action' }, [
-      new Tag('a', { class: 'button button--teal', href: bookingHref(option, lang) }, [String(buttonLabel || i18n(lang).bookACallButton)]),
-    ]),
-  ]);
+  const label = String(buttonLabel || i18n(lang).bookACallButton);
+  return (
+    `<aside class="rt-cta fabric-strip-left">` +
+    (text ? `<p class="rt-cta__text">${ctaLines(String(text))}</p>` : '') +
+    `<p class="rt-cta__action"><a class="button button--teal" href="${escapePage(bookingHref(option, lang))}">${escapePage(label)}</a></p>` +
+    `</aside>`
+  );
 }
 
 /** FAQ block markup (shared by page text and blog posts). */
-export function faqTag(f: RichTextFaq, ctx: RichTextContext) {
-  return new Tag('section', { class: 'rt-faq' }, [
-    new Tag('h3', { class: 'rt-faq__question' }, [f.question]),
-    new Tag('div', { class: 'rt-faq__answer' }, answerChildren(f.answer, ctx)),
-  ]);
+export function faqHtml(f: RichTextFaq, ctx: RichTextContext, source?: string): string {
+  return (
+    `<section class="rt-faq">` +
+    `<h3 class="rt-faq__question">${escapePage(f.question)}</h3>` +
+    `<div class="rt-faq__answer">${renderFaqAnswer(f.answer, ctx, source)}</div>` +
+    `</section>`
+  );
 }
 
-/** Render one block tag to HTML. */
-export const tagHtml = (tag: RenderableTreeNode) => Markdoc.renderers.html(tag);
+/** Join consecutive block-quote paragraphs into one quote, as the Markdoc blockquote they came from was. */
+function groupQuotes(blocks: PortableTextBlock[]): PortableTextBlock[] {
+  const out: Block[] = [];
+  for (const b of blocks as Block[]) {
+    const isQuote = b._type === 'block' && b.style === 'blockquote' && !b.listItem;
+    const last = out[out.length - 1];
+    if (isQuote && last?._type === 'blockquoteGroup') last.blocks.push({ ...b, style: 'normal' });
+    else if (isQuote) out.push({ _type: 'blockquoteGroup', _key: b._key, blocks: [{ ...b, style: 'normal' }] });
+    else out.push(b);
+  }
+  return out as unknown as PortableTextBlock[];
+}
 
-function buildConfig(ctx: RichTextContext, allowFaq: boolean): Config {
+const plainText = (b: { children?: any[] }): string => (b.children ?? []).map((c: any) => c.text ?? '').join('');
+
+type Flavour = { blog: boolean; allowFaq: boolean };
+
+function render(blocks: PortableTextBlock[], ctx: RichTextContext, source: string | undefined, flavour: Flavour): string {
   const { images = {}, testimonials = {}, faqs = {}, lang = 'en' } = ctx;
   const list = lang === 'fr' ? 'French ' : '';
-  return {
-    nodes: {
-      image: {
-        attributes: { src: { type: String }, alt: { type: String }, title: { type: String } },
-        transform(n) {
-          const path = String(n.attributes.src);
-          const img = images[path];
-          if (!img) throw new Error(`Inline image "${path}" has no optimised version. Re-upload it in Keystatic or fix the path.`);
-          return new Tag('img', {
-            src: img.src,
-            ...(img.srcset ? { srcset: img.srcset, sizes: '(min-width: 1000px) 632px, 100vw' } : {}),
-            width: img.width,
-            height: img.height,
-            alt: n.attributes.alt ?? '',
-            ...(n.attributes.title ? { title: n.attributes.title } : {}),
-            loading: 'lazy',
-            decoding: 'async',
-          });
-        },
-      },
+  const where = source ? `"${source}"` : 'rich text';
+  const escape = flavour.blog ? escapeBlog : escapePage;
+  const slugger = new Slugger();
+  const inner = (bs: PortableTextBlock[]) => render(bs, ctx, source, flavour);
+
+  const image = (v: Block) => {
+    const id = String(v.asset?._ref);
+    const img = images[id];
+    if (!img) throw new Error(`Inline image "${id}" in ${where} has no optimised version. Re-upload it in the Studio or fix the reference.`);
+    const alt = escape(String(v.alt ?? ''));
+    if (flavour.blog) {
+      return `<p><img src="${escape(img.src)}" alt="${alt}" loading="lazy" decoding="async" width="${img.width}" height="${img.height}"></p>`;
+    }
+    return (
+      `<p><img src="${escape(img.src)}"` +
+      (img.srcset ? ` srcset="${escape(img.srcset)}" sizes="(min-width: 1000px) 632px, 100vw"` : '') +
+      ` width="${img.width}" height="${img.height}" alt="${alt}"` +
+      (v.title ? ` title="${escape(String(v.title))}"` : '') +
+      ` loading="lazy" decoding="async"></p>`
+    );
+  };
+
+  const heading = (level: number) =>
+    (({ children, value }: any) =>
+      flavour.blog
+        ? `<h${level} id="${slugger.slug(plainText(value))}">${children}</h${level}>`
+        : `<h${level}>${children}</h${level}>`);
+
+  const components: Partial<PortableTextHtmlComponents> = {
+    escapeHTML: escape,
+    hardBreak: () => (flavour.blog ? '<br/>' : '<br>'),
+    block: {
+      normal: ({ children }) => `<p>${children}</p>`,
+      h2: heading(2),
+      h3: heading(3),
     },
-    tags: {
-      // Quote block: one of the existing testimonials, in the quote panel style
-      quote: {
-        selfClosing: true,
-        attributes: { testimonial: { type: String, required: true } },
-        transform(n) {
-          const slug = String(n.attributes.testimonial);
-          const t = testimonials[slug];
-          if (!t) throw new Error(`Quote block refers to testimonial "${slug}", which is not in the ${list}testimonials. Pick another in Keystatic.`);
-          return quoteTag(t, lang);
-        },
+    marks: {
+      strong: ({ children }) => `<strong>${children}</strong>`,
+      em: ({ children }) => `<em>${children}</em>`,
+      link: ({ children, value }) => `<a href="${escape(String(value?.href ?? ''))}">${children}</a>`,
+    },
+    types: {
+      divider: () => (flavour.blog ? '<hr/>' : '<hr>'),
+      inlineImage: ({ value }) => image(value as Block),
+      blockquoteGroup: ({ value }) => `<blockquote>${inner((value as Block).blocks as PortableTextBlock[])}</blockquote>`,
+      quoteBlock: ({ value }) => {
+        const id = String((value as Block).testimonial?._ref);
+        const t = testimonials[id];
+        if (!t) throw new Error(`Quote block in ${where} refers to testimonial "${id}", which is not among the published ${list}testimonials. Publish it, or pick another.`);
+        return quoteHtml(t, lang);
       },
-      // Book a call box: a line of text and a button preselecting a booking option
-      bookCall: {
-        selfClosing: true,
-        attributes: {
-          text: { type: String },
-          buttonLabel: { type: String },
-          booking: { type: String, matches: ['none', ...BOOKING_OPTIONS] },
-        },
-        transform(n) {
-          return bookCallTag(n.attributes, lang);
-        },
+      bookCallBlock: ({ value }) => bookCallHtml(value as any, lang),
+      faqBlock: ({ value }) => {
+        const id = String((value as Block).faq?._ref);
+        if (!flavour.allowFaq) throw new Error(`FAQ block "${id}" in ${where}: an FAQ answer cannot hold an FAQ block.`);
+        const f = faqs[id];
+        if (!f) throw new Error(`FAQ block in ${where} refers to FAQ "${id}", which is not among the published ${list}FAQs. Publish it, or pick another.`);
+        return faqHtml(f, ctx, id);
       },
-      ...(allowFaq
-        ? {
-            // FAQ block: one of the existing FAQs, question and answer
-            faq: {
-              selfClosing: true,
-              attributes: { faq: { type: String, required: true } },
-              transform(n) {
-                const slug = String(n.attributes.faq);
-                const f = faqs[slug];
-                if (!f) throw new Error(`FAQ block refers to FAQ "${slug}", which is not in the ${list}FAQs. Pick another in Keystatic.`);
-                return faqTag(f, ctx);
-              },
-            },
-          }
-        : {}),
     },
   };
-}
-
-/** An FAQ answer's rendered children (no FAQ blocks inside answers, so they can't nest). */
-function answerChildren(answer: AnyNode, ctx: RichTextContext): RenderableTreeNode[] {
-  const tree = Markdoc.transform(answer as unknown as Node, buildConfig(ctx, false));
-  return Markdoc.Tag.isTag(tree) ? tree.children : [tree];
+  return toHTML(groupQuotes(blocks), {
+    components,
+    onMissingComponent: (message) => {
+      throw new Error(`${message} (in ${where})`);
+    },
+  });
 }
 
 /**
- * Render rich text saved by Keystatic's formatting toolbar to HTML (text is escaped).
- * Inline images are swapped for their optimised versions; quote, book-a-call and
- * FAQ blocks are drawn in the site's styles. A missing image, testimonial or FAQ
- * stops the build with a message naming it.
- *
- * Keystatic bundles Markdoc 0.4, the site uses 0.5; their syntax trees have the
- * same shape, so the node is accepted structurally rather than by class.
+ * Render rich text (Portable Text) to HTML, in exactly the markup the Markdoc
+ * renderer drew: wrapped in `<article>`, text escaped. Inline images are swapped
+ * for their optimised versions; quote, book-a-call and FAQ blocks are drawn in
+ * the site's styles. A missing image, testimonial or FAQ stops the build with a
+ * message naming it and `source`, the document the text is in.
  */
-export function renderRichText(node: AnyNode, ctx: RichTextContext = {}): string {
-  return Markdoc.renderers.html(Markdoc.transform(node as unknown as Node, buildConfig(ctx, true)));
+export function renderRichText(blocks: PortableTextBlock[], ctx: RichTextContext = {}, source?: string): string {
+  return `<article>${render(blocks, ctx, source, { blog: Boolean(ctx.blog), allowFaq: true })}</article>`;
 }
 
-/** Render just an FAQ answer (for the FAQ page). */
-export function renderFaqAnswer(answer: AnyNode, ctx: RichTextContext = {}): string {
-  return Markdoc.renderers.html(answerChildren(answer, ctx));
+/** Render just an FAQ answer (for the FAQ page): no wrapper, and no FAQ blocks inside, so they can't nest. */
+export function renderFaqAnswer(blocks: PortableTextBlock[], ctx: RichTextContext = {}, source?: string): string {
+  return render(blocks, ctx, source, { blog: false, allowFaq: false });
 }

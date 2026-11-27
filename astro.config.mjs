@@ -1,6 +1,5 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import markdoc from '@astrojs/markdoc';
 import sitemap from '@astrojs/sitemap';
 import react from '@astrojs/react';
 import keystatic from '@keystatic/astro';
@@ -27,7 +26,7 @@ for (const route of Object.values(ROUTES)) {
 
 export default defineConfig({
   site: SITE,
-  integrations: [markdoc(), sitemap({
+  integrations: [sitemap({
       serialize(item) {
         const links = ALTERNATES.get(trim(new URL(item.url).pathname));
         return links ? { ...item, links } : item;

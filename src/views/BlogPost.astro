@@ -1,15 +1,16 @@
 ---
-import { render, type CollectionEntry } from 'astro:content';
 import { imageSet } from '../lib/images';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
-import { formatDate } from '../lib/posts';
+import { formatDate, type Post } from '../lib/posts';
+import { renderRichText } from '../lib/rich-text';
+import { richTextContext } from '../lib/rich-text-context';
 import { getTextSettings } from '../lib/content';
 import { pathFor, postPath, t, type Lang } from '../lib/i18n';
 import { switchTarget } from '../lib/post-twins';
 
 interface Props {
-  post: CollectionEntry<'posts'> | CollectionEntry<'postsFr'>;
+  post: Post;
   lang: Lang;
   /** The address of this post in the other language, if it has a published twin */
   twin: string | null;
@@ -21,7 +22,8 @@ const alternates: Partial<Record<Lang, string>> = { [lang]: postPath(post.slug, 
 if (twin) alternates[lang === 'en' ? 'fr' : 'en'] = twin;
 else alternates[lang === 'en' ? 'fr' : 'en'] = undefined;
 const switchTo = switchTarget(twin, lang);
-const { Content } = await render(post);
+const ctx = await richTextContext([post.body], lang);
+const bodyHtml = renderRichText(post.body, { ...ctx, blog: true }, `post-${lang}-${post.slug}`);
 ---
 <BaseLayout seo={{ title: post.data.title, description: post.data.summary }} current="blog" lang={lang} alternates={alternates} switchTo={switchTo}>
   <article class="post section">
@@ -41,9 +43,7 @@ const { Content } = await render(post);
               decoding="async"
             />
           )}
-          <div class="post__body">
-            <Content />
-          </div>
+          <div class="post__body" set:html={bodyHtml} />
           <aside class="post__cta fabric-strip-left">
             {cta?.text && <p class="lead">{cta.text}</p>}
             <p class="post__cta-action"><Button button={{ label: cta?.buttonLabel || t(lang).bookACall, booking: 'discovery' }} /></p>

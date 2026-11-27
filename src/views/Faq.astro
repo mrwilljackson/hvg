@@ -16,24 +16,18 @@ const { lang } = Astro.props;
 const page = await getPage('faq', lang);
 const allFaqs = await getFaqs(lang);
 
-// The FAQs picked for this page, in the order chosen in Keystatic
+// The FAQs picked for this page, in the order chosen in the Studio
 const faqs = page.questions.map((slug) => {
   const faq = allFaqs.find((f) => f.slug === slug);
-  if (!faq) throw new Error(`The FAQ page lists "${slug}", which no longer exists. Remove it in Keystatic (${lang === 'fr' ? 'FAQ (French)' : 'FAQ'} → Questions on this page).`);
+  if (!faq) throw new Error(`The FAQ page lists "${slug}", which no longer exists. Remove it in the Studio (FAQ page → Questions on this page).`);
   return faq;
 });
 
-const introNode = page.intro?.node;
-const ctx = await richTextContext(
-  [
-  ...(introNode ? [{ node: introNode, source: pageSource('faq', lang) }] : []),
-  ...faqs.map((f) => ({ node: f.answer.node, source: `${lang === 'fr' ? 'fr/' : ''}faqs/${f.slug}.yaml` })),
-  ],
-  lang,
-);
-const introHtml = introNode ? renderRichText(introNode, ctx) : '';
+const intro = page.intro;
+const ctx = await richTextContext([intro, ...faqs.map((f) => f.answer)], lang);
+const introHtml = intro.length ? renderRichText(intro, ctx, pageSource('faq', lang)) : '';
 const hasIntro = /<(p|h2|h3|ul|ol|figure|aside|section|img)\b/.test(introHtml);
-const items = faqs.map((f) => ({ slug: f.slug, question: f.question, html: renderFaqAnswer(f.answer.node, ctx) }));
+const items = faqs.map((f) => ({ slug: f.slug, question: f.question, html: renderFaqAnswer(f.answer, ctx, `faq-${lang}-${f.slug}`) }));
 
 // FAQ markup for Google: plain-text answers
 const plain = (html: string) =>
