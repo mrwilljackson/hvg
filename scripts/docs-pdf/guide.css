@@ -23,9 +23,10 @@ thead { display: table-header-group; }
 .cover__url { font-size: 14pt; font-weight: 600; border-top: 3px solid #fb7923; padding-top: 5mm; margin: 0 0 3mm; }
 .cover__url a { color: #303879; }
 .cover__date { font-size: 10pt; color: #6b7080; margin: 0; }
-h1#content-guide { display: none; }
+/* The doc's own top heading: the cover shows the title instead */
+body > h1 { display: none; }
 @page {
-  @bottom-left { content: "Content guide · commit {{REF}} ({{BRANCH}}) · {{DATE}}"; font: 8pt "Helvetica Neue", Helvetica, Arial, sans-serif; color: #6b7080; }
+  @bottom-left { content: "{{TITLE}} · {{VERSION}} · {{DATE}}"; font: 8pt "Helvetica Neue", Helvetica, Arial, sans-serif; color: #6b7080; }
   @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt "Helvetica Neue", Helvetica, Arial, sans-serif; color: #6b7080; }
 }
 @page :first { @bottom-left { content: none; } @bottom-right { content: none; } }

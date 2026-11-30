@@ -8,3 +8,4 @@ dist/
 # Local-only docs: the built content guide PDF and private access notes
 docs/content-guide.pdf
 docs/development-access.md
+docs/development-access.pdf
