@@ -4,3 +4,7 @@ dist/
 .superpowers/
 .DS_Store
 .env
+
+# Local-only docs: the built content guide PDF and private access notes
+docs/content-guide.pdf
+docs/development-access.md
