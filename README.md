@@ -20,3 +20,5 @@ npm test
 ## Content and deploys
 
 See [docs/sanity.md](docs/sanity.md) for the Studio, the deploy webhook, environment variables and how Hannah publishes.
+
+[docs/content-guide.md](docs/content-guide.md) lists every editable field and where it appears on the site. [docs/access.md](docs/access.md) lists the Studio, development site and dashboard addresses.

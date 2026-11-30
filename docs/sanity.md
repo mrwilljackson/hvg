@@ -2,7 +2,7 @@
 
 Hannah edits the site in a hosted Sanity Studio. When she publishes, Sanity tells Vercel, and Vercel rebuilds the static site. No commit is involved. That matters because on Vercel's Hobby plan, only commits by the project owner deploy.
 
-Will does the setup below once. Hannah only needs the last section.
+Will does the setup below once. Hannah only needs the last section. [content-guide.md](content-guide.md) describes every editable field, and [access.md](access.md) lists the addresses and sign-ins.
 
 ## Where things live
 
