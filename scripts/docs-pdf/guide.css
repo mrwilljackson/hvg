@@ -1,0 +1,31 @@
+@page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 10.5pt; line-height: 1.5; color: #121425; max-width: none; margin: 0; padding: 0; }
+h1 { font-size: 24pt; color: #303879; margin: 0 0 6pt; border-bottom: 3px solid #fb7923; padding-bottom: 6pt; }
+h2 { font-size: 15pt; color: #303879; margin: 20pt 0 6pt; break-after: avoid; }
+h3 { font-size: 12pt; color: #00898b; margin: 14pt 0 4pt; break-after: avoid; }
+p, ul { margin: 0 0 7pt; }
+li { margin-bottom: 2pt; }
+a { color: #00898b; text-decoration: none; }
+code { font-family: Menlo, monospace; font-size: 9pt; background: #f2f3f5; padding: 1px 4px; border-radius: 3px; }
+pre { background: #f2f3f5; padding: 8pt; border-radius: 4px; }
+pre code { padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt; font-size: 9.5pt; break-inside: auto; }
+tr { break-inside: avoid; }
+th, td { text-align: left; vertical-align: top; padding: 5pt 7pt; border-bottom: 1px solid #dde0e6; }
+th { background: #303879; color: #fff; font-weight: 600; }
+td:first-child { width: 32%; }
+thead { display: table-header-group; }
+.cover { height: 255mm; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; break-after: page; }
+.cover__logo { width: 60mm; height: 60mm; margin-bottom: 14mm; }
+.cover__eyebrow { font-size: 11pt; letter-spacing: 0.12em; text-transform: uppercase; color: #00898b; margin: 0 0 4mm; }
+.cover__title { font-size: 40pt; border: 0; padding: 0; margin: 0 0 6mm; }
+.cover__sub { font-size: 13pt; color: #444a5c; max-width: 120mm; margin: 0 0 14mm; }
+.cover__url { font-size: 14pt; font-weight: 600; border-top: 3px solid #fb7923; padding-top: 5mm; margin: 0 0 3mm; }
+.cover__url a { color: #303879; }
+.cover__date { font-size: 10pt; color: #6b7080; margin: 0; }
+h1#content-guide { display: none; }
+@page {
+  @bottom-left { content: "Content guide · commit {{REF}} ({{BRANCH}}) · {{DATE}}"; font: 8pt "Helvetica Neue", Helvetica, Arial, sans-serif; color: #6b7080; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt "Helvetica Neue", Helvetica, Arial, sans-serif; color: #6b7080; }
+}
+@page :first { @bottom-left { content: none; } @bottom-right { content: none; } }

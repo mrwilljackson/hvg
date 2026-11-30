@@ -87,7 +87,10 @@ Run these from the `site/` folder.
 npm run sanity:snapshot     # refreshes test/fixtures/content.json
 npm run check:translations  # lists English content with no French version
 npm run map                 # regenerates the work map SVGs
+npm run docs:pdf            # builds docs/content-guide.pdf
 ```
+
+**Content guide PDF.** `npm run docs:pdf` writes `docs/content-guide.pdf` from `docs/content-guide.md`, with a title page and a footer on each page naming the commit and the date it was built. It needs pandoc (`brew install pandoc`) and Google Chrome. Commit any edits to the guide first, so the commit in the footer matches the text. The script warns if the guide has uncommitted edits. The template files are in `scripts/docs-pdf/`.
 
 **Snapshot.** Unit tests, and the blog and French blog build tests for their expectations, read `test/fixtures/content.json` (through `CONTENT_SNAPSHOT=1`), not the network. Run `npm run sanity:snapshot` after content changes that tests depend on, then commit the file. If the build tests fail after Hannah edits content, run `npm run sanity:snapshot` and commit.
 

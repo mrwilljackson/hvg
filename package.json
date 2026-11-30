@@ -14,7 +14,8 @@
     "check": "astro check",
     "map": "node scripts/map/make-map.mjs en scripts/map/out/en.svg && node scripts/map/make-map.mjs fr scripts/map/out/fr.svg",
     "check:translations": "tsx scripts/check-translations.ts",
-    "sanity:snapshot": "tsx scripts/sanity/snapshot.ts"
+    "sanity:snapshot": "tsx scripts/sanity/snapshot.ts",
+    "docs:pdf": "bash scripts/docs-pdf/build.sh"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",
