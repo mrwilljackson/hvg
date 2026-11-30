@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import logo from '../assets/logo/hg-logo.png';
+import logo from '../assets/logo/hglogo2x.png';
 import FabricBand from './FabricBand.astro';
 import { getTextSettings } from '../lib/content';
 import { pathFor, t, type Lang } from '../lib/i18n';
@@ -16,7 +16,7 @@ const words = t(lang).footer;
   <div class="site-footer__wash">
     <div class="container site-footer__inner">
       <a href={pathFor('home', lang)} class="site-footer__home">
-        <Image src={logo} alt="Hannah Gibbin" width={72} height={76} />
+        <Image src={logo} alt="Hannah Gibbin" width={76} height={76} />
       </a>
       {footer.websiteLabel && <a class="site-footer__site" href={pathFor('home', lang)}>{footer.websiteLabel}</a>}
       <ul class="site-footer__links">
