@@ -83,6 +83,30 @@ Use it for:
 
 Vercel's Hobby plan only deploys commits authored by the project owner. Commit to this repository as the owner.
 
+## Monitoring and troubleshooting
+
+The site is static. Sanity stores the content and Vercel builds the pages from it, so most problems show up in Vercel rather than in Sanity. No single dashboard covers everything.
+
+### Where to look
+
+| Place | What it shows | Where |
+|---|---|---|
+| Document history | Every revision of a document: who changed it, when, and what changed. You can restore an earlier version. The free plan keeps only a short window. | Studio → open the document → history (clock) icon |
+| Webhook attempts log | Each delivery of the rebuild webhook, with its time and response status. A failed or missing delivery means Vercel was never asked to rebuild. | sanity.io/manage → project → API → Webhooks → open the webhook |
+| Usage | API requests, bandwidth, document count and asset storage against the plan's limits | sanity.io/manage → project → Usage |
+| Build logs | Why a build failed. When content breaks a rule the site depends on, the log names the document and the field. | Vercel → Deployments → open a deployment |
+| Failed-deploy notifications | An email when a deployment fails | Vercel → account settings → Notifications |
+
+A failed build leaves the site on its last good build, so a failure stays quiet unless someone looks. Turn on Vercel's failed-deploy emails. That's the one alert most worth having.
+
+Sanity's audit logs and request logs are paid-plan features, mostly Enterprise, and this project doesn't have them. Vercel's runtime logs exist, but a static site does almost nothing at runtime, so they stay mostly empty.
+
+### When something goes wrong
+
+1. **A published edit isn't on the site.** Check the webhook attempts log first. If the delivery succeeded, check the latest build in Vercel. If there was no delivery, start a redeploy by hand in Vercel.
+2. **The build failed.** Read the Vercel build log, which names the document and the field. Fix the content in the Studio and publish again. A common cause is a page that still points at a deleted FAQ or testimonial.
+3. **Content looks wrong.** Open the document's history in the Studio to see what changed and when, and restore the earlier version if needed.
+
 ## Local environment files
 
 The site and Studio read their Sanity settings from two git-ignored files. Never commit either one.
