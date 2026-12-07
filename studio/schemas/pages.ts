@@ -14,6 +14,7 @@ export const PAGE_TYPES = {
   facilitation: 'pageFacilitation',
   privacy: 'pagePrivacy',
   terms: 'pageTerms',
+  legal: 'pageLegal',
 } as const;
 export type PageKey = keyof typeof PAGE_TYPES;
 
@@ -130,6 +131,7 @@ export const pageTypes = [
   placeholder('facilitation', 'Facilitation'),
   placeholder('privacy', 'Privacy policy'),
   placeholder('terms', 'Terms of use'),
+  placeholder('legal', 'Legal notice'),
 
   page('reviews', 'Reviews', [seo(), fabricRef(), heading(), txt('intro', 'Introduction')]),
 ];

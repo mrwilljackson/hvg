@@ -14,6 +14,7 @@ export const CONTENT_TYPES = [
   'pageFacilitation',
   'pagePrivacy',
   'pageTerms',
+  'pageLegal',
   'settings',
   'settingsFr',
   'faq',

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { getPosts } from '../../src/lib/posts';
 import { getFaqs, getPage, getTestimonials, getTextSettings, type PageKey } from '../../src/lib/content';
 
-const PAGES: PageKey[] = ['home', 'coaching', 'bookACall', 'story', 'faq', 'reviews', 'consulting', 'facilitation', 'privacy', 'terms'];
+const PAGES: PageKey[] = ['home', 'coaching', 'bookACall', 'story', 'faq', 'reviews', 'consulting', 'facilitation', 'privacy', 'terms', 'legal'];
 
 // Fields that hold settings, not words
 const NOT_WORDS = new Set(['image', 'focus', 'fabric', 'booking', 'href', 'option', 'showTestimonial', 'homeFeature', 'reviewsPage', 'translated', 'questions', 'name', 'slug', 'asset', 'hotspot', 'crop', 'style', 'level', 'listItem', 'marks']);

@@ -3,7 +3,7 @@ import { photo } from '../schemas/fields';
 import { PAGE_TYPES } from '../schemas/pages';
 import { schemaTypes } from '../schemas';
 
-const PAGE_KEYS = ['home', 'coaching', 'bookACall', 'story', 'faq', 'reviews', 'consulting', 'facilitation', 'privacy', 'terms'];
+const PAGE_KEYS = ['home', 'coaching', 'bookACall', 'story', 'faq', 'reviews', 'consulting', 'facilitation', 'privacy', 'terms', 'legal'];
 
 const type = (name: string): any => {
   const found = (schemaTypes as any[]).find((t) => t.name === name);

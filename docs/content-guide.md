@@ -15,9 +15,9 @@ For setup, deploys and webhooks, see [sanity.md](sanity.md). For addresses and s
 
 | Menu group | What it holds |
 |---|---|
-| English pages | One document per page: Home, Coaching, Book a call, Story, FAQ, Reviews, Consulting, Facilitation, Privacy policy, Terms of use |
+| English pages | One document per page: Home, Coaching, Book a call, Story, FAQ, Reviews, Consulting, Facilitation, Privacy policy, Terms of use, Legal notice |
 | English content | Lists: FAQs, Testimonials, Blog posts |
-| French pages | The same ten pages, in French |
+| French pages | The same eleven pages, in French |
 | French content | FAQs, Testimonials and Blog posts in French |
 | Settings | Site settings, French settings, Fabrics |
 
@@ -39,6 +39,7 @@ Pages and settings each exist exactly once per language. They can't be created o
 | Book a call | `/book-a-call` | `/fr/prendre-rendez-vous` |
 | Privacy policy | `/privacy` | `/fr/confidentialite` |
 | Terms of use | `/terms` | `/fr/conditions` |
+| Legal notice | `/legal-notice` | `/fr/mentions-legales` |
 
 Addresses are fixed in the code and can't be changed in the Studio.
 
@@ -158,9 +159,9 @@ The questions also go to Google as structured FAQ data, so they can appear as ex
 
 The quotes listed below the introduction are every testimonial in the same language ticked "Reviews page".
 
-### Story, Consulting, Facilitation, Privacy policy, Terms of use
+### Story, Consulting, Facilitation, Privacy policy, Terms of use, Legal notice
 
-These five pages have the same fields:
+These six pages have the same fields:
 
 | Field | Where it appears |
 |---|---|
@@ -232,7 +233,7 @@ Fabrics are shared by both languages. Pages choose one under "Page fabric", and 
 | Calendly booking links: Coaching, Discovery call, Facilitation, Consulting | The calendar each booking option opens on the English Book a call page. These are also the fallback for French when a French link is empty. |
 | Message when a booking link is missing | Shown in the English booking box when a calendar can't be shown |
 | Contact email | Shown after that message as a mail link, in both languages |
-| Footer: Website address shown in the footer, Privacy link text, Terms link text, Registered company details | The English footer. Empty link text falls back to "Privacy" and "Terms". |
+| Footer: Website address shown in the footer, Privacy link text, Terms link text, Legal notice link text | The English footer. The three link texts are the links along the bottom, left to right. "Legal notice link text" is usually the registered company details, and always links to the Legal notice page. Empty link texts fall back to "privacy policy", "terms of use" and "legal notice". |
 | Book a call box on the blog: Text, Button text | The box at the end of every English post and the bottom of the English blog page |
 | Search engines: Page title, Short description | The default title and description for English pages that have none of their own |
 | Image shown when the site is shared on social media | The preview image when any page is shared on social media or in a message, for both languages. It has a required description. |

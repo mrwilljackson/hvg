@@ -26,7 +26,7 @@ const footer = () =>
       str('websiteLabel', 'Website address shown in the footer'),
       str('privacyLabel', 'Privacy link text'),
       str('termsLabel', 'Terms link text'),
-      txt('companyDetails', 'Registered company details'),
+      txt('companyDetails', 'Legal notice link text', { description: 'The right-most footer link, to the Legal notice page. Usually the registered company details. Empty shows "legal notice".' }),
     ],
   });
 

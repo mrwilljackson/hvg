@@ -117,3 +117,10 @@ describe('privacy policy', () => {
     expect(m).toMatch(/<a href="\/terms">Terms of use<\/a>/);
   });
 });
+
+describe('legal notice', () => {
+  it('has its own page in each language, with its heading', () => {
+    expect(main('/legal-notice')).toMatch(/<h1[^>]*>[\s\S]*Legal notice/);
+    expect(main('/fr/mentions-legales')).toMatch(/<h1[^>]*>[\s\S]*Mentions légales/);
+  });
+});

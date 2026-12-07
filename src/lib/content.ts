@@ -119,6 +119,7 @@ const READERS: { [K in PageKey]: Reader<K> } = {
   facilitation: bodyPage,
   privacy: bodyPage,
   terms: bodyPage,
+  legal: bodyPage,
 };
 
 /** The document id of a page: where its content lives in Sanity. */

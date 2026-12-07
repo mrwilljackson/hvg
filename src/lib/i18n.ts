@@ -16,7 +16,8 @@ export type RouteKey =
   | 'blog'
   | 'bookACall'
   | 'privacy'
-  | 'terms';
+  | 'terms'
+  | 'legal';
 
 /** Each page's address in each language. English addresses never change. */
 export const ROUTES: Record<RouteKey, Record<Lang, string>> = {
@@ -31,6 +32,7 @@ export const ROUTES: Record<RouteKey, Record<Lang, string>> = {
   bookACall: { en: '/book-a-call', fr: '/fr/prendre-rendez-vous' },
   privacy: { en: '/privacy', fr: '/fr/confidentialite' },
   terms: { en: '/terms', fr: '/fr/conditions' },
+  legal: { en: '/legal-notice', fr: '/fr/mentions-legales' },
 };
 
 export const pathFor = (key: RouteKey, lang: Lang): string => ROUTES[key][lang];
@@ -58,7 +60,7 @@ const en = {
   englishCalendarNote: 'The calendar below is in English.',
   translatedNote: 'Translated from English',
   rssDescription: 'Updates and reflections from Hannah Gibbin, coach and mentor for humanitarian leaders.',
-  footer: { privacy: 'privacy policy', terms: 'terms of use' },
+  footer: { privacy: 'privacy policy', terms: 'terms of use', legal: 'legal notice' },
 };
 
 export type Dictionary = typeof en;
@@ -81,7 +83,7 @@ const fr: Dictionary = {
   englishCalendarNote: 'Le calendrier ci-dessous est en anglais.',
   translatedNote: "Traduit de l'anglais",
   rssDescription: 'Actualités et réflexions de Hannah Gibbin, coach et mentor pour les leaders humanitaires.',
-  footer: { privacy: 'politique de confidentialité', terms: "conditions d'utilisation" },
+  footer: { privacy: 'politique de confidentialité', terms: "conditions d'utilisation", legal: 'mentions légales' },
 };
 
 const DICTIONARIES: Record<Lang, Dictionary> = { en, fr };

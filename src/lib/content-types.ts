@@ -57,7 +57,7 @@ export type FaqPage = Common & {
 
 export type ReviewsPage = Common & { heroHeading: string; intro: string };
 
-/** Story, consulting, facilitation, privacy and terms share one shape. */
+/** Story, consulting, facilitation, privacy, terms and legal notice share one shape. */
 export type BodyPage = Common & { showTestimonial: boolean; heroHeading: string; body: RichText };
 
 export type PageData = {
@@ -71,6 +71,7 @@ export type PageData = {
   facilitation: BodyPage;
   privacy: BodyPage;
   terms: BodyPage;
+  legal: BodyPage;
 };
 export type PageKey = keyof PageData;
 

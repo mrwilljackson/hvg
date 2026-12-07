@@ -20,6 +20,7 @@ const PAGES: [PageKey, string][] = [
   ['facilitation', 'Facilitation'],
   ['privacy', 'Privacy policy'],
   ['terms', 'Terms of use'],
+  ['legal', 'Legal notice'],
 ];
 
 const pages = (lang: Lang): MenuItem[] =>

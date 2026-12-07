@@ -45,4 +45,11 @@ describe('site shell', () => {
     expect(footer).toContain('href="/privacy"');
     expect(footer).toContain('href="/terms"');
   });
+
+  it('always links to the legal notice from the footer', () => {
+    const footer = html.match(/<footer[\s\S]*<\/footer>/)?.[0] ?? '';
+    expect(footer).toMatch(/<a class="site-footer__company"[^>]* href="\/legal-notice"/);
+    const fr = page('/fr').match(/<footer[\s\S]*<\/footer>/)?.[0] ?? '';
+    expect(fr).toMatch(/<a class="site-footer__company"[^>]* href="\/fr\/mentions-legales"/);
+  });
 });

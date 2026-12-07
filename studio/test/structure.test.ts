@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { getTemplates } from '../templates';
 import { MENU, structure } from '../structure';
 
-const KEYS = ['home', 'coaching', 'bookACall', 'story', 'faq', 'reviews', 'consulting', 'facilitation', 'privacy', 'terms'];
+const KEYS = ['home', 'coaching', 'bookACall', 'story', 'faq', 'reviews', 'consulting', 'facilitation', 'privacy', 'terms', 'legal'];
 const DEFAULTS = ['faq', 'testimonial', 'post', 'fabric'].map((t) => ({ id: t, title: t, schemaType: t, value: {} }));
 const group = (title: string) => MENU.find((g) => g.title === title)!;
 
@@ -11,7 +11,7 @@ describe('Studio menu', () => {
     expect(MENU.map((g) => g.title)).toEqual(['English pages', 'English content', 'French pages', 'French content', 'Settings']);
   });
 
-  it('lists the ten pages per language with singleton ids', () => {
+  it('lists the eleven pages per language with singleton ids', () => {
     for (const [title, lang] of [['English pages', 'en'], ['French pages', 'fr']] as const) {
       const items = group(title).items;
       expect(items.map((i) => (i.kind === 'document' ? i.id : null))).toEqual(KEYS.map((k) => `page-${k}-${lang}`));

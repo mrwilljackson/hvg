@@ -1,5 +1,49 @@
 [
   {
+    "_createdAt": "2026-12-07T11:04:48Z",
+    "_id": "16d2b586-f698-43e0-ba2d-ab49b4754c87",
+    "_rev": "sPkDmX6NOVrCDDayw1hUWL",
+    "_system": {
+      "base": {
+        "id": "16d2b586-f698-43e0-ba2d-ab49b4754c87",
+        "rev": "f6yGg6VVsvIbBkjjqUBn9Q"
+      }
+    },
+    "_type": "fabric",
+    "_updatedAt": "2026-12-07T11:19:17Z",
+    "name": "Fabric 08",
+    "slug": {
+      "_type": "slug",
+      "current": "fabric-08"
+    },
+    "tile": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-04835a75f8337afa6df6ddb3e6d7096f1c3b7807-4032x3024-png",
+        "_type": "reference"
+      }
+    }
+  },
+  {
+    "_createdAt": "2026-12-07T11:19:36Z",
+    "_id": "1780794c-4982-4a35-aff8-92066976dc93",
+    "_rev": "f6yGg6VVsvIbBkjjqUCd98",
+    "_type": "fabric",
+    "_updatedAt": "2026-12-07T11:20:46Z",
+    "name": "Fabric 09",
+    "slug": {
+      "_type": "slug",
+      "current": "fabric-09"
+    },
+    "tile": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-13579c5d2db37d4bf6e9246ef7be3ca4036cefe6-4032x3024-png",
+        "_type": "reference"
+      }
+    }
+  },
+  {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "fabric-fabric-01",
     "_rev": "B8D4SUiEstg8qeaXErQdLV",
@@ -491,9 +535,15 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-bookACall-en",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "jfCiCofg7wvEZel4PajMWq",
+    "_system": {
+      "base": {
+        "id": "page-bookACall-en",
+        "rev": "B8D4SUiEstg8qeaXErQdLV"
+      }
+    },
     "_type": "pageBookACall",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-07T10:52:05Z",
     "boxHeading": "Use this form to get in touch with Hannah:",
     "fabric": {
       "_ref": "fabric-fabric-06",
@@ -529,7 +579,7 @@
     ],
     "optionsHeading": "I'm interested in booking:",
     "seo": {
-      "description": "Book a discovery call, coaching, facilitation or consulting with Hannah Gibbin.",
+      "description": "Book a discovery call, coaching, mentoring, facilitation or consulting with Hannah Gibbin.",
       "title": "Book a call"
     },
     "showTestimonial": true
@@ -583,9 +633,15 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-coaching-en",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "VEZH4c77LGRStFE6uqXYHf",
+    "_system": {
+      "base": {
+        "id": "page-coaching-en",
+        "rev": "B8D4SUiEstg8qeaXErQdLV"
+      }
+    },
     "_type": "pageCoaching",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-07T10:50:05Z",
     "fabric": {
       "_ref": "fabric-fabric-04",
       "_type": "reference"
@@ -613,19 +669,6 @@
     "language": "en",
     "packages": [
       {
-        "_key": "item-0",
-        "body": "Regular one-to-one coaching to help you navigate complex challenges, make the most of your skills, and find a more sustainable approach to leadership.",
-        "button": {
-          "booking": "coaching",
-          "href": "",
-          "label": "book a call here"
-        },
-        "heading": "Leadership coaching partnership",
-        "lead": "You want to make a lasting change in how you lead and work.",
-        "price": "Starts from 1,800 euros for 12, 60 minute sessions and the availability of support via whatsapp between sessions.",
-        "subheading": "6 or 12 months"
-      },
-      {
         "_key": "item-1",
         "body": "Focused coaching to help you manage uncertainty, build confidence and create a proactive, practical plan to navigate that change.",
         "button": {
@@ -635,8 +678,21 @@
         },
         "heading": "90-day leadership transition programme",
         "lead": "You're facing a significant personal or professional change.",
-        "price": "Starts from 950 euros for 6, 60 minute sessions and the availability of support via whatsapp between sessions.",
+        "price": "Starts from 950 euros for 6, 60 minute sessions.",
         "subheading": "3 months"
+      },
+      {
+        "_key": "item-0",
+        "body": "Regular one-to-one coaching to help you navigate complex challenges, make the most of your skills, and find a more sustainable approach to leadership.",
+        "button": {
+          "booking": "coaching",
+          "href": "",
+          "label": "book a call here"
+        },
+        "heading": "Leadership coaching partnership",
+        "lead": "You want to make a lasting change in how you lead.",
+        "price": "Starts from 1,800 euros for 12, 60 minute sessions.",
+        "subheading": "6 or 12 months"
       },
       {
         "_key": "item-2",
@@ -662,11 +718,11 @@
         "heading": "Not sure which path is right for you?",
         "lead": "Let's have a discovery call so we can figure this out together.",
         "price": "",
-        "subheading": "book a call now!"
+        "subheading": "Book a call now!"
       }
     ],
     "seo": {
-      "description": "Tailored coaching for sustainable leadership: partnerships, a 90-day transition programme and one-off breakthrough sessions for humanitarian leaders.",
+      "description": "Tailored coaching for sustainable leadership: partnerships, collaboration, a 90-day transition programme and one-off breakthrough sessions for humanitarian leaders.",
       "title": "Leadership coaching"
     },
     "showTestimonial": true
@@ -765,9 +821,15 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-consulting-en",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "f6yGg6VVsvIbBkjjqUDYpu",
+    "_system": {
+      "base": {
+        "id": "page-consulting-en",
+        "rev": "VEZH4c77LGRStFE6uqmLFA"
+      }
+    },
     "_type": "pageConsulting",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-07T11:33:48Z",
     "body": [
       {
         "_key": "k2",
@@ -777,7 +839,7 @@
             "_key": "k1",
             "_type": "span",
             "marks": [],
-            "text": "Purpose-driven consulting and facilitation"
+            "text": "Purpose-driven consulting"
           }
         ],
         "markDefs": [],
@@ -791,7 +853,7 @@
             "_key": "k3",
             "_type": "span",
             "marks": [],
-            "text": "A strategic review? A change management process? Your next strategic roundtable?"
+            "text": "A strategic review? A change management process? Your next annual planning cycle?"
           }
         ],
         "markDefs": [],
@@ -819,7 +881,7 @@
             "_key": "k7",
             "_type": "span",
             "marks": [],
-            "text": "As an independent consultant and facilitator I translate your institutional needs into an actionable roadmap. I'm based in Senegal and I work with clients globally."
+            "text": "As an independent consultant and facilitator I translate your institutional needs into an actionable roadmap. I'm based in Senegal and I work with clients around the world."
           }
         ],
         "markDefs": [],
@@ -833,10 +895,14 @@
         "text": "Interested to journey together? Let’s have a conversation."
       }
     ],
+    "fabric": {
+      "_ref": "fabric-fabric-02",
+      "_type": "reference"
+    },
     "heroHeading": "Consulting",
     "language": "en",
     "seo": {
-      "description": "",
+      "description": "Hannah Gibbin is a humanitarian, development leader and consultant with 20 years’ experience working with multi-cultural teams across countries from Bolivia to Senegal, and a deep expertise in West and Central Africa",
       "title": "Consulting"
     },
     "showTestimonial": false
@@ -923,9 +989,15 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-facilitation-en",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "bScXduWyTgQFYhD3wlAygL",
+    "_system": {
+      "base": {
+        "id": "page-facilitation-en",
+        "rev": "bScXduWyTgQFYhD3wlAkAj"
+      }
+    },
     "_type": "pageFacilitation",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-07T13:41:54Z",
     "body": [
       {
         "_key": "k3",
@@ -957,11 +1029,20 @@
             "_key": "k4",
             "_type": "span",
             "marks": [],
-            "text": "I design and run the sessions your organisation can’t afford to get wrong: strategy retreats, team away days, partner workshops, reviews after a response, and planning sessions when the context has changed and the plan hasn’t."
+            "text": "I design and run the sessions your organisation can’t afford to get wrong: strategy retreats, team away days, partner workshops, reviews after a response, and planning sessions when the context has changed but the plan hasn’t."
           }
         ],
         "markDefs": [],
         "style": "normal"
+      },
+      {
+        "_key": "33b294ae092f",
+        "_type": "inlineImage",
+        "alt": "Hannah facilitating a strategic roundtable at the Embassy of Sweden with UNFPA",
+        "asset": {
+          "_ref": "image-55f8c11768bc63cc313797b883a18ec1596a1cbf-3360x2240-jpg",
+          "_type": "reference"
+        }
       },
       {
         "_key": "k7",
@@ -1059,7 +1140,7 @@
             "_key": "k18",
             "_type": "span",
             "marks": [],
-            "text": " I use small groups, structured rounds and anonymous input when hierarchy or politics make people cautious. Quieter colleagues, national staff, partners, people joining on a weak connection and people working in their second or third language all get a real chance to contribute."
+            "text": " I use small groups, structured rounds and anonymous input when hierarchy or politics make people cautious. Quieter colleagues, partners, people joining on a weak connection and people working in their second or third language all get a real chance to contribute."
           }
         ],
         "markDefs": [],
@@ -1088,150 +1169,12 @@
         "style": "normal"
       },
       {
-        "_key": "k23",
+        "_key": "33789325228a",
         "_type": "quoteBlock",
         "testimonial": {
-          "_ref": "testimonial-en-roseline-safe-space",
+          "_ref": "testimonial-en-roseline-listened-to",
           "_type": "reference"
         }
-      },
-      {
-        "_key": "k25",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k24",
-            "_type": "span",
-            "marks": [],
-            "text": "Why humanitarian experience makes a difference"
-          }
-        ],
-        "markDefs": [],
-        "style": "h3"
-      },
-      {
-        "_key": "k27",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k26",
-            "_type": "span",
-            "marks": [],
-            "text": "I spent 20 years as a humanitarian and development leader, across countries from Bolivia to Senegal, with deep experience of West and Central Africa. That changes what I can do in the room."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k30",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k28",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "You don’t have to explain your world."
-          },
-          {
-            "_key": "k29",
-            "_type": "span",
-            "marks": [],
-            "text": " I know how coordination meetings, donor reporting cycles, security constraints and high staff turnover shape what’s possible. We can get to the real issues in the first hour, not the third."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k33",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k31",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "I can work at the pace of a crisis."
-          },
-          {
-            "_key": "k32",
-            "_type": "span",
-            "marks": [],
-            "text": " After a sudden-onset emergency, a team may only be able to give two hours, at short notice, with information still changing. I design sessions that work within those limits instead of pretending they don’t exist."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k36",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k34",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "I understand the power dynamics."
-          },
-          {
-            "_key": "k35",
-            "_type": "span",
-            "marks": [],
-            "text": " Headquarters and country office. International and national staff. International NGOs and local partners. Donors and the organisations they fund. I design sessions so these differences don’t decide whose voice counts."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k39",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k37",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "I know what tired teams look like."
-          },
-          {
-            "_key": "k38",
-            "_type": "span",
-            "marks": [],
-            "text": " I’ve led teams through gruelling responses myself. People may arrive straight from a hard deployment, carrying stress or grief. I pace the work accordingly, and I know when pushing harder will cost more than it gains."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k42",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k40",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "Reviews that change the next response."
-          },
-          {
-            "_key": "k41",
-            "_type": "span",
-            "marks": [],
-            "text": " Lessons-learned exercises often produce a report that nobody reads. I run after-action reviews that are honest without assigning blame, and that end with specific changes someone has agreed to make."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
       },
       {
         "_key": "k44",
@@ -1360,6 +1303,22 @@
         "style": "normal"
       },
       {
+        "_key": "dd601dbd540a",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "b531ab2efdd5",
+            "_type": "span",
+            "marks": [],
+            "text": "A strategic round table with donors and partners"
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
         "_key": "k60",
         "_type": "block",
         "children": [
@@ -1381,7 +1340,7 @@
             "_key": "k61",
             "_type": "span",
             "marks": [],
-            "text": "I’m based in Senegal and work with organisations around the world. I facilitate in person across West and Central Africa and further afield. My online sessions are designed to work on low bandwidth, for teams spread across offices and time zones."
+            "text": "I’m based in Senegal and work with organisations around the world. I facilitate in person across West and Central Africa and further afield, in English and in French. "
           }
         ],
         "markDefs": [],
@@ -1917,9 +1876,19 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-faq-en",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "HBVP5i0dTeyhq8xmjNysDQ",
+    "_system": {
+      "base": {
+        "id": "page-faq-en",
+        "rev": "B8D4SUiEstg8qeaXErQdLV"
+      }
+    },
     "_type": "pageFaq",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-07T11:26:06Z",
+    "fabric": {
+      "_ref": "1780794c-4982-4a35-aff8-92066976dc93",
+      "_type": "reference"
+    },
     "heroHeading": "Frequently asked:",
     "intro": [
       {
@@ -2021,9 +1990,15 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-home-en",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "f6yGg6VVsvIbBkjjqU6VxI",
+    "_system": {
+      "base": {
+        "id": "page-home-en",
+        "rev": "jfCiCofg7wvEZel4PaezMI"
+      }
+    },
     "_type": "pageHome",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-07T10:43:26Z",
     "benefits": {
       "heading": "Benefit from my experiences:",
       "lines": [
@@ -2117,7 +2092,7 @@
     "services": [
       {
         "_key": "item-0",
-        "body": "What if a crisis is not a catastrophe, but the best opportunity for transformation? A crisis creates something that is otherwise difficult to manufacture: urgency. However, during a crisis, few resources are available to implement …",
+        "body": "What if a crisis is not a catastrophe, but the best opportunity for transformation? A crisis creates urgency. However, during a crisis, few resources are available to implement …",
         "button": {
           "booking": "none",
           "href": "/consulting",
@@ -2127,7 +2102,7 @@
       },
       {
         "_key": "item-1",
-        "body": "In any collaborative setting, like a business meeting, workshop, or team discussion, effective Facilitation is key to achieving successful outcomes. Facilitation is the art of guiding groups towards their goals …",
+        "body": "In any collaborative setting, like a round table, workshop, or team discussion, effective facilitation is key to achieving successful outcomes. Facilitation is the art of guiding groups towards their goals …",
         "button": {
           "booking": "none",
           "href": "/facilitation",
@@ -2257,6 +2232,64 @@
       }
     ],
     "showTestimonial": true
+  },
+  {
+    "_createdAt": "2026-12-07T13:54:59Z",
+    "_id": "page-legal-en",
+    "_rev": "xuOil9OmPCx3p8x7WRthDe",
+    "_type": "pageLegal",
+    "_updatedAt": "2026-12-07T13:54:59Z",
+    "body": [
+      {
+        "_key": "lgen1",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "lgen1s",
+            "_type": "span",
+            "marks": [],
+            "text": "The legal notice for this site is coming soon."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      }
+    ],
+    "heroHeading": "Legal notice",
+    "language": "en",
+    "seo": {
+      "title": "Legal notice"
+    },
+    "showTestimonial": false
+  },
+  {
+    "_createdAt": "2026-12-07T13:55:01Z",
+    "_id": "page-legal-fr",
+    "_rev": "bScXduWyTgQFYhD3wlDmMv",
+    "_type": "pageLegal",
+    "_updatedAt": "2026-12-07T13:55:01Z",
+    "body": [
+      {
+        "_key": "lgfr1",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "lgfr1s",
+            "_type": "span",
+            "marks": [],
+            "text": "Les mentions légales de ce site seront bientôt disponibles."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      }
+    ],
+    "heroHeading": "Mentions légales",
+    "language": "fr",
+    "seo": {
+      "title": "Mentions légales"
+    },
+    "showTestimonial": false
   },
   {
     "_createdAt": "2026-11-27T09:26:19Z",
@@ -3885,11 +3918,16 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-reviews-en",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "rsnzqcRfmavL42fT9q1TKf",
+    "_system": {
+      "base": {
+        "id": "page-reviews-en",
+        "rev": "rsnzqcRfmavL42fT9q1REn"
+      }
+    },
     "_type": "pageReviews",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-11-27T11:36:46Z",
     "heroHeading": "What clients say",
-    "intro": "",
     "language": "en",
     "seo": {
       "description": "What clients say about coaching with Hannah Gibbin.",
@@ -3913,9 +3951,15 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-story-en",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "rIR9En9UwmjBRv4c5lL1j3",
+    "_system": {
+      "base": {
+        "id": "page-story-en",
+        "rev": "f6yGg6VVsvIbBkjjqUADTD"
+      }
+    },
     "_type": "pageStory",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-07T11:11:23Z",
     "body": [
       {
         "_key": "k2",
@@ -4075,9 +4119,13 @@
         "_type": "bookCallBlock",
         "booking": "none",
         "buttonLabel": "book a call here",
-        "text": "Interested to journey together? Let’s have a conversation."
+        "text": "Interested to journey together? \nLet’s have a conversation."
       }
     ],
+    "fabric": {
+      "_ref": "16d2b586-f698-43e0-ba2d-ab49b4754c87",
+      "_type": "reference"
+    },
     "heroHeading": "My story",
     "language": "en",
     "seo": {
@@ -6277,9 +6325,15 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "settings",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "xuOil9OmPCx3p8x7WRK4Le",
+    "_system": {
+      "base": {
+        "id": "settings",
+        "rev": "B8D4SUiEstg8qeaXErQdLV"
+      }
+    },
     "_type": "settings",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-07T12:41:42Z",
     "blogCta": {
       "buttonLabel": "book a call here",
       "text": "Interested to journey together? Let's have a conversation to explore what working together might look like."
@@ -6292,7 +6346,7 @@
       "_type": "reference"
     },
     "footer": {
-      "companyDetails": "company details here?",
+      "companyDetails": "legal notice",
       "privacyLabel": "privacy policy",
       "termsLabel": "terms of use",
       "websiteLabel": "www.hannahgibbin.com"

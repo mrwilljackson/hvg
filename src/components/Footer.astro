@@ -22,7 +22,7 @@ const words = t(lang).footer;
       <ul class="site-footer__links">
         <li><a href={pathFor('privacy', lang)}>{footer.privacyLabel || words.privacy}</a></li>
         <li><a href={pathFor('terms', lang)}>{footer.termsLabel || words.terms}</a></li>
-        {footer.companyDetails && <li class="site-footer__company">{footer.companyDetails}</li>}
+        <li><a class="site-footer__company" href={pathFor('legal', lang)}>{footer.companyDetails || words.legal}</a></li>
       </ul>
     </div>
   </div>
@@ -57,7 +57,7 @@ const words = t(lang).footer;
   }
   .site-footer__links a { color: var(--ink); text-decoration: none; display: inline-block; padding-block: 12px; }
   .site-footer__links a:hover { color: var(--teal); }
-  .site-footer__company { padding-block: 12px; white-space: pre-line; }
+  .site-footer__company { white-space: pre-line; }
   @media (max-width: 767px) {
     .site-footer__links { justify-content: center; flex-direction: column; align-items: center; gap: 0; }
   }

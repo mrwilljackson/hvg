@@ -21,8 +21,8 @@ describe('coaching page', () => {
 
   it('shows the four packages in order', () => {
     const order = [
-      'Leadership coaching partnership',
       '90-day leadership transition programme',
+      'Leadership coaching partnership',
       'One-off leadership breakthrough session',
       'Not sure which path is right for you?',
     ].map((h) => main.indexOf(h));

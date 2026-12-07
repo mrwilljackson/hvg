@@ -16,6 +16,7 @@ const TODAY: Record<RouteKey, string> = {
   bookACall: '/book-a-call',
   privacy: '/privacy',
   terms: '/terms',
+  legal: '/legal-notice',
 };
 
 describe('routes', () => {
@@ -33,6 +34,7 @@ describe('routes', () => {
     expect(pathFor('bookACall', 'fr')).toBe('/fr/prendre-rendez-vous');
     expect(pathFor('privacy', 'fr')).toBe('/fr/confidentialite');
     expect(pathFor('terms', 'fr')).toBe('/fr/conditions');
+    expect(pathFor('legal', 'fr')).toBe('/fr/mentions-legales');
   });
 
   it('builds post addresses per language', () => {
