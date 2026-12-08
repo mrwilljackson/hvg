@@ -16,12 +16,12 @@ For setup, deploys and webhooks, see [sanity.md](sanity.md). For addresses and s
 | Menu group | What it holds |
 |---|---|
 | English pages | One document per page: Home, Coaching, Book a call, Story, FAQ, Reviews, Consulting, Facilitation, Privacy policy, Terms of use, Legal notice |
-| English content | Lists: FAQs, Testimonials, Blog posts |
+| English content | Lists: FAQs, Reviews, Blog posts |
 | French pages | The same eleven pages, in French |
-| French content | FAQs, Testimonials and Blog posts in French |
+| French content | FAQs, Reviews and Blog posts in French |
 | Settings | Site settings, French settings, Fabrics |
 
-Pages and settings each exist exactly once per language. They can't be created or deleted, only edited. FAQs, testimonials, blog posts and fabrics are lists: you can add and delete them freely. A new item takes the language of the menu group it was created in.
+Pages and settings each exist exactly once per language. They can't be created or deleted, only edited. FAQs, reviews, blog posts and fabrics are lists: you can add and delete them freely. A new item takes the language of the menu group it was created in.
 
 ## Page addresses
 
@@ -56,12 +56,12 @@ Every page has a "Search engines" group.
 
 The fabric is the patterned textile used for the coloured bands, strips and washes on a page. Pick one from the Fabrics list. If it's empty, the page uses the "Default fabric" from Site settings.
 
-### Show a testimonial on this page
+### Show a review on this page
 
 When ticked, the page shows one quote, picked at random each time someone loads the page.
 
-- On the Home page, the quote comes from testimonials ticked "Home page feature".
-- On every other page, it comes from testimonials that are **not** ticked "Home page feature".
+- On the Home page, the quote comes from reviews ticked "Home page feature".
+- On every other page, it comes from reviews that are **not** ticked "Home page feature".
 
 Nothing shows if the matching list is empty. The Reviews page doesn't have this option, because it lists quotes itself.
 
@@ -98,11 +98,11 @@ You can also insert these blocks between paragraphs:
 |---|---|
 | Divider | A horizontal line |
 | Photo | A photo at full width, never cropped. It has a required description, an optional "Tooltip" (shown on hover on pages but not in blog posts) and an optional "Photo credit" shown under it. |
-| Quote | One testimonial, picked from the list in the same language, in the quote-panel style |
+| Quote | One review, picked from the list in the same language, in the quote-panel style |
 | Book a call box | A line of text and a "book a call" button. If "Button text" is empty, the button says "book a call here", or "prendre rendez-vous" in French. |
 | FAQ | One FAQ's question and answer, picked from the list in the same language. Not offered inside an FAQ answer. |
 
-Quote and FAQ blocks only offer items in the same language as the document. Create the testimonial or FAQ first, then insert it.
+Quote and FAQ blocks only offer items in the same language as the document. Create the review or FAQ first, then insert it.
 
 ## Pages
 
@@ -112,7 +112,7 @@ Quote and FAQ blocks only offer items in the same language as the document. Crea
 |---|---|
 | Heading, first line / Heading, second line | The large headline at the top, over two lines |
 | Introduction: Photo, Opening paragraph (bold), Text, Button | The first block under the headline: the photo on the left, the bold paragraph, the text and a button |
-| Show a testimonial on this page | A quote from the "Home page feature" testimonials, under the introduction |
+| Show a review on this page | A quote from the "Home page feature" reviews, under the introduction |
 | "Benefit from my experiences" section: Heading, Lines | A centred heading followed by short lines in teal. The lines cycle through three sizes in order: small, large, medium. |
 | Cards below the benefits | Orange cards in pairs. Each has a heading, text and a button. |
 | Field experience section: Photo, Heading, Opening paragraph, Text, Button | A panel with the photo on the right |
@@ -125,7 +125,7 @@ Quote and FAQ blocks only offer items in the same language as the document. Crea
 | Page heading | The headline |
 | Introduction: Photo, Opening paragraph (bold), Text | The first block, with the photo on the right |
 | Coaching packages | Cards in pairs. Each has a Heading, a Length (for example "6 or 12 months"), an Opening line (bold), Text, Price and a Button. |
-| Show a testimonial on this page | A quote under the packages |
+| Show a review on this page | A quote under the packages |
 
 ### Book a call
 
@@ -135,7 +135,7 @@ Quote and FAQ blocks only offer items in the same language as the document. Crea
 | Heading inside the booking box | The heading at the top of the white booking box |
 | Label above the options | The small label above the option buttons |
 | Booking options | One button per option, in the order listed. Each has a Booking option (which Calendly link it opens), a Title and Small text under the title. |
-| Show a testimonial on this page | A quote under the booking box |
+| Show a review on this page | A quote under the booking box |
 
 The booking box loads the Calendly calendar for the selected option. The calendar links come from Site settings (English) or French settings (French). If a link is missing or the calendar fails to load, the box shows "Message when a booking link is missing", followed by the "Contact email" from Site settings.
 
@@ -148,7 +148,7 @@ A link to this page can pre-select an option, such as `/book-a-call?type=coachin
 | Page heading | The headline |
 | Introduction (optional) | Rich text above the questions |
 | Questions on this page | The questions shown, in the order listed. Pick them from the FAQs list and drag to reorder. An FAQ that isn't picked here doesn't appear on this page. |
-| Show a testimonial on this page | A quote at the end |
+| Show a review on this page | A quote at the end |
 
 The questions also go to Google as structured FAQ data, so they can appear as expandable answers in search results.
 
@@ -159,7 +159,7 @@ The questions also go to Google as structured FAQ data, so they can appear as ex
 | Page heading | The headline |
 | Introduction | The opening paragraph |
 
-The quotes listed below the introduction are every testimonial in the same language ticked "Reviews page".
+The quotes listed below the introduction are every review in the same language ticked "Reviews page".
 
 ### Story, Consulting, Facilitation, Privacy policy, Terms of use, Legal notice
 
@@ -169,7 +169,7 @@ These six pages have the same fields:
 |---|---|
 | Page heading | The headline |
 | Text | The whole page body, in rich text |
-| Show a testimonial on this page | A quote at the end. It's off by default. |
+| Show a review on this page | A quote at the end. It's off by default. |
 
 The Story page's map is a Photo block inside "Text". It's made with `npm run map` and uploaded by hand. See [sanity.md](sanity.md#commands).
 
@@ -187,23 +187,23 @@ An FAQ appears in two places: on the FAQ page, when it's picked under "Questions
 
 Deleting an FAQ that a page still uses stops the build. Remove it from the page first.
 
-### Testimonials
+### Reviews
 
-Under **Testimonials** in each language there are four lists:
+Under **Reviews** in each language there are four lists:
 
 | List | Holds |
 |---|---|
-| On the reviews page | Testimonials ticked "Reviews page" |
-| On the home page | Testimonials ticked "Home page feature" |
-| Not on home or reviews | Testimonials with neither ticked. These still appear at random on the other pages that show a quote. |
-| All testimonials | Every testimonial. Create new ones here, so they start in the right language. |
+| On the reviews page | Reviews ticked "Reviews page" |
+| On the home page | Reviews ticked "Home page feature" |
+| Not on home or reviews | Reviews with neither ticked. These still appear at random on the other pages that show a quote. |
+| All reviews | Every review. Create new ones here, so they start in the right language. |
 
-Ticking or unticking a box moves a testimonial between the first three lists. In those three, drag testimonials into the order you want. The order is shared between the lists, and the Reviews page lists its quotes in that order. The home page still shows one of its quotes at random, so the order doesn't change it.
+Ticking or unticking a box moves a review between the first three lists. In those three, drag reviews into the order you want. The order is shared between the lists, and the Reviews page lists its quotes in that order. The home page still shows one of its quotes at random, so the order doesn't change it.
 
 | Field | What it does |
 |---|---|
 | Name | The person's name under the quote |
-| File name | Must be unique in its language. A French testimonial uses exactly the same file name as its English version. |
+| File name | Must be unique in its language. A French review uses exactly the same file name as its English version. |
 | Role and organisation | Shown under the name |
 | Quote | The quote itself |
 | Home page feature | Puts the quote in the pool for the Home page. Quotes ticked here are left out of the pool for other pages. |
@@ -281,4 +281,4 @@ To see which English content has no French version, run this from the `site/` fo
 npm run check:translations
 ```
 
-Pages pair by being the same page. FAQs and testimonials pair by having the same file name. Blog posts pair through "English version of this post".
+Pages pair by being the same page. FAQs and reviews pair by having the same file name. Blog posts pair through "English version of this post".

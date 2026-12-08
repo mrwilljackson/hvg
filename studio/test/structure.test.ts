@@ -35,7 +35,7 @@ describe('Studio menu', () => {
   it('splits testimonials into where they show, in each language', () => {
     for (const lang of ['en', 'fr'] as const) {
       const views = testimonialViews(lang);
-      expect(views.map((v) => v.title)).toEqual(['On the reviews page', 'On the home page', 'Not on home or reviews', 'All testimonials']);
+      expect(views.map((v) => v.title)).toEqual(['On the reviews page', 'On the home page', 'Not on home or reviews', 'All reviews']);
       expect(views.map((v) => v.orderable)).toEqual([true, true, true, false]);
       for (const v of views) expect(v.filter.startsWith(`language == "${lang}"`)).toBe(true);
       expect(views[0].filter).toContain('reviewsPage == true');
@@ -83,7 +83,7 @@ describe('Studio menu', () => {
     expect(faqs.initialValueTemplates.map((t: any) => t.templateId)).toEqual(['faq-en']);
 
     const testimonials = child(en.items[1], 1);
-    expect(testimonials.items.map((i: any) => i.title)).toEqual(['On the reviews page', 'On the home page', 'Not on home or reviews', 'All testimonials']);
+    expect(testimonials.items.map((i: any) => i.title)).toEqual(['On the reviews page', 'On the home page', 'Not on home or reviews', 'All reviews']);
     const all = child(testimonials.items[3], 3);
     expect(all.options.filter).toBe('_type == "testimonial" && language == "en"');
     expect(all.initialValueTemplates.map((t: any) => t.templateId)).toEqual(['testimonial-en']);

@@ -138,7 +138,7 @@ export const fabricRef = () =>
   });
 
 export const showTestimonial = (initialValue: boolean) =>
-  tick('showTestimonial', 'Show a testimonial on this page', { initialValue });
+  tick('showTestimonial', 'Show a review on this page', { initialValue });
 
 /** An array member: a heading, text and a button. */
 export const card = (title: string) =>
@@ -285,8 +285,8 @@ export const richText = (name: string, title: string, { faqBlock = true }: { faq
         type: 'object',
         name: 'quoteBlock',
         title: 'Quote',
-        description: 'One of the testimonials, shown in the quote panel style.',
-        fields: [sameLanguageRef('testimonial', 'Testimonial', 'testimonial', { required: true })],
+        description: 'One of the reviews, shown in the quote panel style.',
+        fields: [sameLanguageRef('testimonial', 'Review', 'testimonial', { required: true })],
         preview: { prepare: () => ({ title: 'Quote' }) },
       }),
       defineArrayMember({

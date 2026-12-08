@@ -19,7 +19,7 @@ export const faq = defineType({
 
 export const testimonial = defineType({
   name: 'testimonial',
-  title: 'Testimonial',
+  title: 'Review',
   type: 'document',
   fields: [
     language(),
@@ -35,7 +35,7 @@ export const testimonial = defineType({
       }),
       hidden: frenchOnly,
     }),
-    // The order Hannah drags testimonials into (Testimonials → On the reviews page). Hidden.
+    // The order Hannah drags testimonials into (Reviews → On the reviews page). Hidden.
     orderRankField({ type: 'testimonial' }),
   ],
   orderings: [orderRankOrdering],

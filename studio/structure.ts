@@ -39,14 +39,14 @@ const list = (lang: Lang, title: string, type: string): MenuItem => ({
 
 const content = (lang: Lang): MenuItem[] => [
   list(lang, 'FAQs', 'faq'),
-  { kind: 'testimonials', title: 'Testimonials', type: 'testimonial', lang, template: `testimonial-${lang}` },
+  { kind: 'testimonials', title: 'Reviews', type: 'testimonial', lang, template: `testimonial-${lang}` },
   list(lang, 'Blog posts', 'post'),
 ];
 
 /**
- * Testimonials, split by where they show. The first three can be dragged into order;
+ * Testimonials ("Reviews" in the Studio), split by where they show. The first three can be dragged into order;
  * the order is shared, and the Reviews page lists its quotes in it. New testimonials
- * are made in "All testimonials", which starts them in the right language.
+ * are made in "All reviews", which starts them in the right language.
  */
 export const testimonialViews = (lang: Lang) => {
   const inLang = `language == "${lang}"`;
@@ -54,7 +54,7 @@ export const testimonialViews = (lang: Lang) => {
     { id: 'reviews', title: 'On the reviews page', filter: `${inLang} && reviewsPage == true`, orderable: true },
     { id: 'home', title: 'On the home page', filter: `${inLang} && homeFeature == true`, orderable: true },
     { id: 'unassigned', title: 'Not on home or reviews', filter: `${inLang} && homeFeature != true && reviewsPage != true`, orderable: true },
-    { id: 'all', title: 'All testimonials', filter: inLang, orderable: false },
+    { id: 'all', title: 'All reviews', filter: inLang, orderable: false },
   ];
 };
 
@@ -113,7 +113,7 @@ export const structure: StructureResolver = (S, context) =>
                                     id: `testimonials-${v.id}-${item.lang}`,
                                     title: v.title,
                                     filter: v.filter,
-                                    // Made in "All testimonials" instead, which sets the language
+                                    // Made in "All reviews" instead, which sets the language
                                     createIntent: false,
                                     S,
                                     context,
