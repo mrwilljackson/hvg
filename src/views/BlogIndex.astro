@@ -1,12 +1,11 @@
 ---
-import { imageSet } from '../lib/images';
-import Img from '../components/Img.astro';
+import PostCard from '../components/PostCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import { bookCallHtml } from '../lib/rich-text';
-import { formatDate, getPosts } from '../lib/posts';
+import { getPosts } from '../lib/posts';
 import { getTextSettings } from '../lib/content';
-import { postPath, t, type Lang } from '../lib/i18n';
+import { t, type Lang } from '../lib/i18n';
 
 interface Props {
   lang: Lang;
@@ -24,23 +23,7 @@ const cta = (await getTextSettings(lang)).blogCta;
       <ul class="grid posts">
         {posts.map((post, i) => (
           <li class="col-md-6">
-            <a class="post-card fabric-strip-bottom" href={postPath(post.slug, lang)}>
-              {post.data.cover ? (
-                <Img
-                  {...imageSet(post.data.cover.image, [480, 960])}
-                  alt={post.data.cover.alt}
-                  sizes="(min-width: 1000px) 468px, 100vw"
-                  loading={i < 2 ? 'eager' : 'lazy'}
-                />
-              ) : (
-                <span class="post-card__fabric" aria-hidden="true" />
-              )}
-              <span class="post-card__text">
-                <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date, lang)}</time>
-                <span class="post-card__title">{post.data.title}</span>
-                {post.data.summary && <span class="post-card__summary">{post.data.summary}</span>}
-              </span>
-            </a>
+            <PostCard post={post} lang={lang} eager={i < 2} />
           </li>
         ))}
       </ul>
@@ -60,22 +43,4 @@ const cta = (await getTextSettings(lang)).blogCta;
       padding-inline: var(--text-start) calc(100% / 12 + var(--gutter) / 12 + var(--quote-inset-end));
     }
   }
-  .post-card {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    background: var(--card-bg);
-    border: 1px solid #f0f0f2;
-    border-radius: var(--radius);
-    color: var(--ink);
-    text-decoration: none;
-    padding-bottom: var(--card-strip);
-  }
-  .post-card :global(img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-  /* A post with no cover photo shows the page's fabric in the photo's place */
-  .post-card__fabric { display: block; aspect-ratio: 3 / 2; background: var(--fabric) center / var(--fabric-size) repeat; }
-  .post-card__text { display: grid; gap: var(--space-1); padding: var(--card-pad); }
-  .post-card time { font-size: 0.875rem; color: var(--teal); }
-  .post-card__title { font-size: 1.375rem; font-weight: 600; color: var(--navy); line-height: 1.3; }
-  .post-card:hover .post-card__title { color: var(--teal); }
 </style>

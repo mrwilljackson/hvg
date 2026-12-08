@@ -1,0 +1,63 @@
+---
+import { imageSet } from '../lib/images';
+import Img from './Img.astro';
+import PhotoCredit from './PhotoCredit.astro';
+import { formatDate, type Post } from '../lib/posts';
+import { postPath, type Lang } from '../lib/i18n';
+
+interface Props {
+  post: Post;
+  lang: Lang;
+  /** Load the cover straight away (the first cards on the page) */
+  eager: boolean;
+}
+const { post, lang, eager } = Astro.props;
+const cover = post.data.cover;
+const coverImg = cover && {
+  ...imageSet(cover.image, [480, 960]),
+  alt: cover.alt,
+  sizes: '(min-width: 1000px) 468px, 100vw',
+  loading: eager ? ('eager' as const) : ('lazy' as const),
+};
+---
+<a class="post-card fabric-strip-bottom" href={postPath(post.slug, lang)}>
+  {cover ? (cover.credit ? (
+    <figure class="post-card__photo">
+      <Img {...coverImg} />
+      <PhotoCredit credit={cover.credit} />
+    </figure>
+  ) : (
+    <Img {...coverImg} />
+  )) : (
+    <span class="post-card__fabric" aria-hidden="true" />
+  )}
+  <span class="post-card__text">
+    <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date, lang)}</time>
+    <span class="post-card__title">{post.data.title}</span>
+    {post.data.summary && <span class="post-card__summary">{post.data.summary}</span>}
+  </span>
+</a>
+
+<style>
+  .post-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--card-bg);
+    border: 1px solid #f0f0f2;
+    border-radius: var(--radius);
+    color: var(--ink);
+    text-decoration: none;
+    padding-bottom: var(--card-strip);
+  }
+  .post-card :global(img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  /* With a credit, it sits just under the photo, lined up with the text below */
+  .post-card__photo { margin: 0; }
+  .post-card__photo :global(.photo-credit) { padding-inline: var(--card-pad); }
+  /* A post with no cover photo shows the page's fabric in the photo's place */
+  .post-card__fabric { display: block; aspect-ratio: 3 / 2; background: var(--fabric) center / var(--fabric-size) repeat; }
+  .post-card__text { display: grid; gap: var(--space-1); padding: var(--card-pad); }
+  .post-card time { font-size: 0.875rem; color: var(--teal); }
+  .post-card__title { font-size: 1.375rem; font-weight: 600; color: var(--navy); line-height: 1.3; }
+  .post-card:hover .post-card__title { color: var(--teal); }
+</style>
