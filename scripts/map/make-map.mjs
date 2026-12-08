@@ -27,18 +27,24 @@ const C = { ink: '#121425', navy: '#303879', teal: '#01b5b8', orange: '#fb7923',
 const PAIRS = [
   { from: 'Bolivia', to: 'Ecuador', bend: -0.5 },
   { from: 'Spain', to: 'United Kingdom', bend: 0.5 },
-  { from: 'Dem. Rep. Congo', to: 'Sierra Leone', bend: -0.28 },
+  { from: 'Dem. Rep. Congo', to: 'Sierra Leone', bend: -0.4 },
   { from: 'Cameroon', to: 'Senegal', bend: 0.3 },
+  { from: 'United Kingdom', to: 'Dem. Rep. Congo', bend: -0.22 },
+  { from: 'Dem. Rep. Congo', to: 'Ethiopia', bend: -0.3 },
+  { from: 'Ethiopia', to: 'Mozambique', bend: -0.3 },
+  { from: 'Mozambique', to: 'Dem. Rep. Congo', bend: -0.3 },
 ];
 const LABELS = {
   Bolivia: { text: { en: 'Bolivia', fr: 'Bolivie' }, dx: 38, dy: 8, anchor: 'start' },
   Ecuador: { text: { en: 'Ecuador', fr: 'Équateur' }, dx: -26, dy: 0, anchor: 'end' },
   Spain: { text: { en: 'Spain', fr: 'Espagne' }, dx: -30, dy: 26, anchor: 'end' },
   'United Kingdom': { text: { en: 'United Kingdom', fr: 'Royaume-Uni' }, dx: -26, dy: -12, anchor: 'end' },
-  'Dem. Rep. Congo': { text: { en: 'DR Congo', fr: 'RD Congo' }, dx: 40, dy: 14, anchor: 'start' },
+  'Dem. Rep. Congo': { text: { en: 'DR Congo', fr: 'RD Congo' }, dx: -24, dy: 44, anchor: 'end' },
   'Sierra Leone': { text: { en: 'Sierra Leone', fr: 'Sierra Leone' }, dx: -22, dy: 18, anchor: 'end' },
-  Cameroon: { text: { en: 'Cameroon', fr: 'Cameroun' }, dx: 26, dy: -16, anchor: 'start' },
+  Cameroon: { text: { en: 'Cameroon', fr: 'Cameroun' }, dx: -8, dy: 30, anchor: 'end' },
   Senegal: { text: { en: 'Senegal', fr: 'Sénégal' }, dx: -26, dy: -6, anchor: 'end' },
+  Ethiopia: { text: { en: 'Ethiopia', fr: 'Éthiopie' }, dx: 26, dy: -12, anchor: 'start' },
+  Mozambique: { text: { en: 'Mozambique', fr: 'Mozambique' }, dx: 26, dy: 20, anchor: 'start' },
 };
 // Phone: the map is shown about 350px wide, so labels are drawn at twice the size
 // and placed where the bigger text has room. The SVG switches between the two sets
@@ -48,10 +54,12 @@ const PHONE_LABELS = {
   Ecuador: { dx: -170, dy: -42, anchor: 'start' },
   Spain: { dx: -34, dy: 46, anchor: 'end' },
   'United Kingdom': { dx: -34, dy: -24, anchor: 'end', text: { en: 'UK', fr: 'R.-U.' } },
-  'Dem. Rep. Congo': { dx: -110, dy: 82, anchor: 'start' },
+  'Dem. Rep. Congo': { dx: -30, dy: 64, anchor: 'end' },
   'Sierra Leone': { dx: -30, dy: 48, anchor: 'end' },
-  Cameroon: { dx: 30, dy: -32, anchor: 'start' },
-  Senegal: { dx: -34, dy: -18, anchor: 'end' },
+  Cameroon: { dx: 96, dy: -76, anchor: 'end' },
+  Senegal: { dx: -30, dy: -46, anchor: 'end' },
+  Ethiopia: { dx: -30, dy: -70, anchor: 'start' },
+  Mozambique: { dx: -30, dy: 56, anchor: 'end' },
 };
 const PHONE_SIZE = 46;
 const NAMES = new Set(PAIRS.flatMap((p) => [p.from, p.to]));
@@ -59,8 +67,8 @@ const byName = new Map(countries.map((f) => [f.properties.name, f]));
 for (const n of NAMES) if (!byName.has(n)) throw new Error(`No country named ${n}`);
 
 const W = 1200, H = 760, PAD = 24;
-// Frame: from the Pacific coast of South America to East Africa, southern Bolivia to northern Scotland
-const frame = { type: 'MultiPoint', coordinates: [[-88, -26], [40, -26], [-88, 60], [40, 60]] };
+// Frame: from the Pacific coast of South America to the Horn of Africa, southern Mozambique to northern Scotland
+const frame = { type: 'MultiPoint', coordinates: [[-88, -30], [52, -30], [-88, 60], [52, 60]] };
 const projection = geoNaturalEarth1().fitExtent([[PAD, PAD], [W - PAD, H - PAD]], frame);
 const path = geoPath(projection).digits(1);
 // Only countries that reach into the frame, so the file stays small
@@ -83,8 +91,8 @@ function arc(a, b, bend) {
 const arcs = PAIRS.map((p) => `<path d="${arc(point(p.from), point(p.to), p.bend)}"/>`).join('\n    ');
 const dots = [...NAMES].map((n) => { const [x, y] = point(n); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6"/>`; }).join('\n    ');
 const TITLE = {
-  en: 'Map of where Hannah has worked: Bolivia to Ecuador, Spain to the United Kingdom, DR Congo to Sierra Leone, and Cameroon to Senegal',
-  fr: "Carte des pays où Hannah a travaillé : de la Bolivie à l'Équateur, de l'Espagne au Royaume-Uni, de la RD Congo à la Sierra Leone, et du Cameroun au Sénégal",
+  en: 'Map of where Hannah has worked: Bolivia to Ecuador, Spain to the United Kingdom, DR Congo to Sierra Leone, Cameroon to Senegal, the United Kingdom to DR Congo, DR Congo to Ethiopia, Ethiopia to Mozambique, and Mozambique to DR Congo',
+  fr: "Carte des pays où Hannah a travaillé : de la Bolivie à l'Équateur, de l'Espagne au Royaume-Uni, de la RD Congo à la Sierra Leone, du Cameroun au Sénégal, du Royaume-Uni à la RD Congo, de la RD Congo à l'Éthiopie, de l'Éthiopie au Mozambique, et du Mozambique à la RD Congo",
 };
 const SIZE = 22;
 const labelPaths = (place, size) => [...NAMES].map((n) => {
