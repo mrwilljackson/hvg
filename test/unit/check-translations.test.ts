@@ -36,7 +36,9 @@ describe('missingTranslations', () => {
     ]);
   });
 
-  it('finds nothing missing in the real content', async () => {
-    expect(missingTranslations(await loadContent())).toEqual([]);
+  // Hannah may publish English content before its French version, so only the
+  // pages, which always exist in both languages, are checked in the real content
+  it('finds every page paired in the real content', async () => {
+    expect(missingTranslations(await loadContent()).filter((line) => line.startsWith('Page '))).toEqual([]);
   });
 });

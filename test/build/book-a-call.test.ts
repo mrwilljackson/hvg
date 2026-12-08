@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { embeddedPool, page } from './helpers';
+import { embeddedPool, otherPoolSize, page } from './helpers';
 
 const html = page('/book-a-call');
 const main = html.match(/<main[\s\S]*<\/main>/)?.[0] ?? '';
@@ -19,8 +19,8 @@ describe('book a call page', () => {
     expect(main).toContain('Online booking is opening soon');
   });
 
-  it('rotates through every quote except the home feature', () => {
-    expect(embeddedPool(main)).toHaveLength(10);
+  it('rotates through every quote except the home feature', async () => {
+    expect(embeddedPool(main)).toHaveLength(await otherPoolSize());
   });
 });
 

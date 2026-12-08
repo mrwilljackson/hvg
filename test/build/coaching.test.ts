@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { embeddedPool, hrefs, page } from './helpers';
+import { embeddedPool, hrefs, otherPoolSize, page } from './helpers';
 
 const html = page('/coaching');
 const main = html.match(/<main[\s\S]*<\/main>/)?.[0] ?? '';
@@ -36,9 +36,9 @@ describe('coaching page', () => {
     expect(links.filter((h) => h === '/book-a-call?type=discovery')).toHaveLength(1);
   });
 
-  it('rotates through every quote except the home feature', () => {
+  it('rotates through every quote except the home feature', async () => {
     const pool = embeddedPool(main);
-    expect(pool).toHaveLength(10);
+    expect(pool).toHaveLength(await otherPoolSize());
     expect(pool.some((q) => q.quote.startsWith('I was really surprised by how much clarity'))).toBe(false);
   });
 });

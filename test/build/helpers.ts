@@ -15,3 +15,9 @@ export const embeddedPool = (html: string): { quote: string }[] => {
   return m ? JSON.parse(m[1]) : [];
 };
 export const hrefs = (html: string) => [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+
+/** How many English quotes the other pages rotate through: every one not ticked for the home page. */
+export async function otherPoolSize(): Promise<number> {
+  const docs = (await import('../fixtures/content.json')).default as { _type: string; language?: string; homeFeature?: boolean }[];
+  return docs.filter((d) => d._type === 'testimonial' && d.language === 'en' && !d.homeFeature).length;
+}

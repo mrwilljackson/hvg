@@ -1,3 +1,4 @@
+import { orderRankField, orderRankOrdering } from '@sanity/orderable-document-list';
 import { defineField, defineType } from 'sanity';
 import { language, photoCredit, required, richText, FAQ_SLUG_NOTE, POST_SLUG_NOTE, slug, str, TESTIMONIAL_SLUG_NOTE, tick, txt } from './fields';
 
@@ -34,7 +35,10 @@ export const testimonial = defineType({
       }),
       hidden: frenchOnly,
     }),
+    // The order Hannah drags testimonials into (Testimonials → On the reviews page). Hidden.
+    orderRankField({ type: 'testimonial' }),
   ],
+  orderings: [orderRankOrdering],
   preview: { select: { title: 'name', subtitle: 'quote' } },
 });
 

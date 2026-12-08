@@ -41,7 +41,8 @@ describe('content helpers', () => {
 
   it('returns testimonials with their slugs', async () => {
     const all = await getTestimonials();
-    expect(all).toHaveLength(11);
+    expect(all).toHaveLength(docs.filter((d) => d._type === 'testimonial' && d.language === 'en').length);
+    expect(all.length).toBeGreaterThan(0);
     expect(all[0]).toHaveProperty('slug');
     expect(all[0]).toHaveProperty('quote');
   });
@@ -175,5 +176,17 @@ describe('getPosts', () => {
         expect(find(p.id).slug.current).toBe(p.slug);
       }
     }
+  });
+});
+
+describe('testimonial order', () => {
+  // The order Hannah drags testimonials into in the Studio (orderRank), with
+  // any not yet ranked after them, by file name
+  it('follows orderRank, then puts unranked ones last by file name', async () => {
+    const edited = clone(docs).filter((d) => !(d._type === 'testimonial' && d.language === 'en'));
+    const t = (slug: string, orderRank?: string) => ({ _id: slug, _type: 'testimonial', language: 'en', slug: { current: slug }, name: slug, quote: 'q', ...(orderRank ? { orderRank } : {}) });
+    edited.push(t('a-last', '0|i0000g:'), t('b-first', '0|i00007:'), t('d-unranked'), t('c-unranked'));
+    const read = await getTestimonials('en', makeStore(edited as Doc[]));
+    expect(read.map((x) => x.slug)).toEqual(['b-first', 'a-last', 'c-unranked', 'd-unranked']);
   });
 });

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { getTemplates } from '../templates';
-import { MENU, structure } from '../structure';
+import { MENU, structure, testimonialViews } from '../structure';
 
 const KEYS = ['home', 'coaching', 'bookACall', 'story', 'faq', 'reviews', 'consulting', 'facilitation', 'privacy', 'terms', 'legal'];
 const DEFAULTS = ['faq', 'testimonial', 'post', 'fabric'].map((t) => ({ id: t, title: t, schemaType: t, value: {} }));
@@ -21,13 +21,26 @@ describe('Studio menu', () => {
   it('lists per-language content with a language filter and template', () => {
     for (const [title, lang] of [['English content', 'en'], ['French content', 'fr']] as const) {
       const items = group(title).items;
-      expect(items.map((i) => (i.kind === 'list' ? i.type : null))).toEqual(['faq', 'testimonial', 'post']);
+      expect(items.map((i) => (i.kind === 'list' || i.kind === 'testimonials' ? i.type : null))).toEqual(['faq', 'testimonial', 'post']);
       for (const i of items) {
+        if (i.kind === 'testimonials') continue;
         if (i.kind !== 'list') throw new Error('expected list');
         expect(i.filter).toBe('_type == $t && language == "' + lang + '"');
         expect(i.params).toEqual({ t: i.type });
         expect(i.template).toBe(`${i.type}-${lang}`);
       }
+    }
+  });
+
+  it('splits testimonials into where they show, in each language', () => {
+    for (const lang of ['en', 'fr'] as const) {
+      const views = testimonialViews(lang);
+      expect(views.map((v) => v.title)).toEqual(['On the reviews page', 'On the home page', 'Not on home or reviews', 'All testimonials']);
+      expect(views.map((v) => v.orderable)).toEqual([true, true, true, false]);
+      for (const v of views) expect(v.filter.startsWith(`language == "${lang}"`)).toBe(true);
+      expect(views[0].filter).toContain('reviewsPage == true');
+      expect(views[1].filter).toContain('homeFeature == true');
+      expect(views[2].filter).toContain('homeFeature != true && reviewsPage != true');
     }
   });
 
@@ -51,7 +64,7 @@ describe('Studio menu', () => {
       i18n: { t: (k: string) => k },
     } as never;
     const S = createStructureBuilder({ source } as never);
-    const root = structure(S, {} as never) as { serialize: (o?: unknown) => { items: { title: string }[] } };
+    const root = structure(S, { schema: (source as any).schema, getClient: () => ({}) } as never) as { serialize: (o?: unknown) => { items: { title: string }[] } };
     const out = root.serialize({ path: [], index: 0 }) as any;
     expect(out.items.map((i: any) => i.title)).toEqual(MENU.map((g) => g.title));
     const child = (item: any, _i: number) => item.child;
@@ -68,6 +81,12 @@ describe('Studio menu', () => {
     const faqs = child(en.items[0], 0);
     expect(faqs.options.filter).toBe('_type == $t && language == "en"');
     expect(faqs.initialValueTemplates.map((t: any) => t.templateId)).toEqual(['faq-en']);
+
+    const testimonials = child(en.items[1], 1);
+    expect(testimonials.items.map((i: any) => i.title)).toEqual(['On the reviews page', 'On the home page', 'Not on home or reviews', 'All testimonials']);
+    const all = child(testimonials.items[3], 3);
+    expect(all.options.filter).toBe('_type == "testimonial" && language == "en"');
+    expect(all.initialValueTemplates.map((t: any) => t.templateId)).toEqual(['testimonial-en']);
   });
 });
 

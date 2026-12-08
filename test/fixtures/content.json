@@ -1,5 +1,24 @@
 [
   {
+    "_createdAt": "2026-12-07T16:49:11Z",
+    "_id": "00c12671-6bc5-4656-bb7e-d6d3b87ff444",
+    "_rev": "TAQ2MJn6Gwm4FPcBqcBLmX",
+    "_type": "fabric",
+    "_updatedAt": "2026-12-07T16:50:51Z",
+    "name": "Fabric 10",
+    "slug": {
+      "_type": "slug",
+      "current": "fabric-10"
+    },
+    "tile": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-8e9f464f4a108e05846e0ac970c83a1efd615f7e-4032x3024-png",
+        "_type": "reference"
+      }
+    }
+  },
+  {
     "_createdAt": "2026-12-07T11:04:48Z",
     "_id": "16d2b586-f698-43e0-ba2d-ab49b4754c87",
     "_rev": "sPkDmX6NOVrCDDayw1hUWL",
@@ -25,6 +44,25 @@
     }
   },
   {
+    "_createdAt": "2026-12-08T10:25:09Z",
+    "_id": "1704c743-bd13-432c-94a7-31a5e9ea9ec1",
+    "_rev": "bScXduWyTgQFYhD3wqAZZn",
+    "_type": "fabric",
+    "_updatedAt": "2026-12-08T10:25:59Z",
+    "name": "Fabric 12",
+    "slug": {
+      "_type": "slug",
+      "current": "fabric-12"
+    },
+    "tile": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-50ea90cde89de012c1c55e558191897005a9fd80-4032x3024-png",
+        "_type": "reference"
+      }
+    }
+  },
+  {
     "_createdAt": "2026-12-07T11:19:36Z",
     "_id": "1780794c-4982-4a35-aff8-92066976dc93",
     "_rev": "f6yGg6VVsvIbBkjjqUCd98",
@@ -39,6 +77,82 @@
       "_type": "image",
       "asset": {
         "_ref": "image-13579c5d2db37d4bf6e9246ef7be3ca4036cefe6-4032x3024-png",
+        "_type": "reference"
+      }
+    }
+  },
+  {
+    "_createdAt": "2026-12-08T10:28:22Z",
+    "_id": "4ada8f54-2af4-4477-935d-f1ca27d38571",
+    "_rev": "TrNhMDyguRmh9VRXufnUeN",
+    "_type": "fabric",
+    "_updatedAt": "2026-12-08T10:29:07Z",
+    "name": "Fabric 13",
+    "slug": {
+      "_type": "slug",
+      "current": "fabric-13"
+    },
+    "tile": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-89c7eb2f24fb60cc7897fb0927ebd210b942ad8e-4032x3024-png",
+        "_type": "reference"
+      }
+    }
+  },
+  {
+    "_createdAt": "2026-12-07T13:55:46Z",
+    "_id": "6e377a89-e659-428d-8a47-c01e7a142df4",
+    "_rev": "7uiVWaGN3rko78bN3SSPW1",
+    "_type": "testimonial",
+    "_updatedAt": "2026-12-08T12:02:02Z",
+    "homeFeature": false,
+    "language": "en",
+    "name": "Ann-Sofie",
+    "orderRank": "0|100008:",
+    "quote": "With professionalism, deep understanding of the issues, and strong moderation skills, Hannah guided a rich and engaging discussion that brought together diverse perspectives, and fostered meaningful exchange amongst various partners such as civil society organizations, UN partners and the diplomatic corps.",
+    "reviewsPage": false,
+    "role": "Regional Development Cooperation Coordinator, Swedish Embassy in Dakar",
+    "slug": {
+      "_type": "slug",
+      "current": "ann-sofie"
+    },
+    "translated": false
+  },
+  {
+    "_createdAt": "2026-12-07T13:59:00Z",
+    "_id": "d281a873-9398-4ed3-98ff-14d3cc75b443",
+    "_rev": "7uiVWaGN3rko78bN3SSPW1",
+    "_type": "testimonial",
+    "_updatedAt": "2026-12-08T12:02:02Z",
+    "homeFeature": false,
+    "language": "en",
+    "name": "Ann-Sofie",
+    "orderRank": "0|10000o:",
+    "quote": "We highly recommend Hannah as a facilitator of high-level dialogues on complex and sensitive topics related to humanitarian aid and development. \n",
+    "reviewsPage": false,
+    "role": "Regional Development Cooperation Coordinator, Swedish Embassy in Dakar",
+    "slug": {
+      "_type": "slug",
+      "current": "ann-sofie 2"
+    },
+    "translated": false
+  },
+  {
+    "_createdAt": "2026-12-07T16:52:38Z",
+    "_id": "e550b077-ebd6-443e-8504-2260e76e31d0",
+    "_rev": "bScXduWyTgQFYhD3wm4i43",
+    "_type": "fabric",
+    "_updatedAt": "2026-12-07T16:53:18Z",
+    "name": "Fabric 11",
+    "slug": {
+      "_type": "slug",
+      "current": "fabric-11"
+    },
+    "tile": {
+      "_type": "image",
+      "asset": {
+        "_ref": "image-4c099077c60a15e0023e39718a4bd66a728817a4-3595x3022-png",
         "_type": "reference"
       }
     }
@@ -730,9 +844,15 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-coaching-fr",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "29EmJAw5ZFJrq7uCEtvMI5",
+    "_system": {
+      "base": {
+        "id": "page-coaching-fr",
+        "rev": "B8D4SUiEstg8qeaXErQdLV"
+      }
+    },
     "_type": "pageCoaching",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-08T11:53:04Z",
     "fabric": {
       "_ref": "fabric-fabric-04",
       "_type": "reference"
@@ -740,7 +860,7 @@
     "heroHeading": "Un coaching sur mesure pour un leadership durable",
     "intro": {
       "body": "À partir de là, je vous écoute attentivement, je vous guide dans une démarche d'expérimentation créative et je vous aide à trouver votre propre voie. Les séances sont une occasion rare de prendre du recul, de penser clairement et d'être honnête sur ce que vous devriez faire ensuite.",
-      "lead": "Chaque séance commence par un espace sûr — un lieu pour explorer ce qui vous préoccupe, ou ce qui vous retient, sans jugement.",
+      "lead": "Chaque séance commence par un espace sûr — de la place pour explorer ce qui vous préoccupe, ou ce qui vous retient, sans jugement.",
       "photo": {
         "_type": "image",
         "alt": "Hannah assise dans un fauteuil, souriante, qui parle en faisant des gestes",
@@ -760,19 +880,6 @@
     "language": "fr",
     "packages": [
       {
-        "_key": "item-0",
-        "body": "Un coaching individuel régulier pour vous aider à relever des défis complexes, tirer le meilleur de vos compétences et trouver une approche du leadership plus durable.",
-        "button": {
-          "booking": "coaching",
-          "href": "",
-          "label": "prendre rendez-vous"
-        },
-        "heading": "Partenariat de coaching en leadership",
-        "lead": "Vous voulez changer durablement votre manière de diriger et de travailler.",
-        "price": "À partir de 1 800 euros pour 12 séances de 60 minutes, avec un soutien possible par WhatsApp entre les séances.",
-        "subheading": "6 ou 12 mois"
-      },
-      {
         "_key": "item-1",
         "body": "Un coaching ciblé pour vous aider à gérer l'incertitude, renforcer votre confiance et bâtir un plan concret et proactif pour traverser ce changement.",
         "button": {
@@ -782,12 +889,25 @@
         },
         "heading": "Programme de transition en leadership de 90 jours",
         "lead": "Vous faites face à un changement personnel ou professionnel important.",
-        "price": "À partir de 950 euros pour 6 séances de 60 minutes, avec un soutien possible par WhatsApp entre les séances.",
+        "price": "À partir de 950 euros pour 6 séances de 60 minutes.",
         "subheading": "3 mois"
       },
       {
+        "_key": "item-0",
+        "body": "Un coaching individuel régulier pour vous aider à relever des défis complexes, tirer le meilleur de vos compétences et trouver une approche du leadership plus durable.",
+        "button": {
+          "booking": "coaching",
+          "href": "",
+          "label": "prendre rendez-vous"
+        },
+        "heading": "Partenariat de coaching en leadership",
+        "lead": "Vous souhaitez transformer durablement votre manière de diriger.",
+        "price": "À partir de 1 800 euros pour 12 séances de 60 minutes, avec un soutien possible par WhatsApp entre les séances.",
+        "subheading": "6 ou 12 mois"
+      },
+      {
         "_key": "item-2",
-        "body": "Une séance ciblée pour explorer la question, envisager vos options et définir des prochaines étapes concrètes.",
+        "body": "Une séance ciblée pour explorer la problématique, envisager vos options et définir des prochaines étapes concrètes.",
         "button": {
           "booking": "coaching",
           "href": "",
@@ -821,15 +941,15 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-consulting-en",
-    "_rev": "f6yGg6VVsvIbBkjjqUDYpu",
+    "_rev": "xuOil9OmPCx3p8x7WTS2DS",
     "_system": {
       "base": {
         "id": "page-consulting-en",
-        "rev": "VEZH4c77LGRStFE6uqmLFA"
+        "rev": "f6yGg6VVsvIbBkjjqUDYpu"
       }
     },
     "_type": "pageConsulting",
-    "_updatedAt": "2026-12-07T11:33:48Z",
+    "_updatedAt": "2026-12-07T16:54:34Z",
     "body": [
       {
         "_key": "k2",
@@ -896,7 +1016,7 @@
       }
     ],
     "fabric": {
-      "_ref": "fabric-fabric-02",
+      "_ref": "00c12671-6bc5-4656-bb7e-d6d3b87ff444",
       "_type": "reference"
     },
     "heroHeading": "Consulting",
@@ -989,15 +1109,15 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-facilitation-en",
-    "_rev": "bScXduWyTgQFYhD3wlAygL",
+    "_rev": "xuOil9OmPCx3p8x7WTNzJ0",
     "_system": {
       "base": {
         "id": "page-facilitation-en",
-        "rev": "bScXduWyTgQFYhD3wlAkAj"
+        "rev": "bScXduWyTgQFYhD3wm1aIT"
       }
     },
     "_type": "pageFacilitation",
-    "_updatedAt": "2026-12-07T13:41:54Z",
+    "_updatedAt": "2026-12-07T16:42:00Z",
     "body": [
       {
         "_key": "k3",
@@ -1029,7 +1149,7 @@
             "_key": "k4",
             "_type": "span",
             "marks": [],
-            "text": "I design and run the sessions your organisation can’t afford to get wrong: strategy retreats, team away days, partner workshops, reviews after a response, and planning sessions when the context has changed but the plan hasn’t."
+            "text": "I design and run the sessions your organisation can’t afford to get wrong: strategy retreats, team away days, partner workshops, roundtable discussions, and planning sessions when the context has changed but the plan hasn’t."
           }
         ],
         "markDefs": [],
@@ -1172,7 +1292,7 @@
         "_key": "33789325228a",
         "_type": "quoteBlock",
         "testimonial": {
-          "_ref": "testimonial-en-roseline-listened-to",
+          "_ref": "6e377a89-e659-428d-8a47-c01e7a142df4",
           "_type": "reference"
         }
       },
@@ -1310,7 +1430,7 @@
             "_key": "b531ab2efdd5",
             "_type": "span",
             "marks": [],
-            "text": "A strategic round table with donors and partners"
+            "text": "Strategic round table with donors and partners"
           }
         ],
         "level": 1,
@@ -1368,10 +1488,14 @@
         "text": "Interested to journey together? Let’s have a conversation."
       }
     ],
+    "fabric": {
+      "_ref": "fabric-fabric-05",
+      "_type": "reference"
+    },
     "heroHeading": "Facilitation",
     "language": "en",
     "seo": {
-      "description": "",
+      "description": "Hannah Gibbin is a humanitarian, development leader, facilitator and consultant with 20 years’ experience working with multi-cultural teams across countries from Bolivia to Senegal, and a deep expertise in West and Central Africa",
       "title": "Facilitation for humanitarian and development teams"
     },
     "showTestimonial": false
@@ -2116,9 +2240,15 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-home-fr",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "7uiVWaGN3rko78bN3SCNRY",
+    "_system": {
+      "base": {
+        "id": "page-home-fr",
+        "rev": "B8D4SUiEstg8qeaXErQdLV"
+      }
+    },
     "_type": "pageHome",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-08T10:49:15Z",
     "benefits": {
       "heading": "Profitez de mon expérience :",
       "lines": [
@@ -2212,7 +2342,7 @@
     "services": [
       {
         "_key": "item-0",
-        "body": "Et si une crise n'était pas une catastrophe, mais la meilleure occasion de se transformer ? Une crise crée ce qu'il est autrement difficile de provoquer : l'urgence. Pourtant, en pleine crise, peu de ressources sont disponibles pour mettre en œuvre …",
+        "body": "Et si une crise n'était pas une catastrophe, mais la meilleure occasion de se transformer ? Une crise crée de l'urgence. Pourtant, en pleine crise, peu de ressources sont disponibles pour mettre en œuvre …",
         "button": {
           "booking": "none",
           "href": "/fr/conseil",
@@ -2222,7 +2352,7 @@
       },
       {
         "_key": "item-1",
-        "body": "Dans tout cadre collaboratif, qu'il s'agisse d'une réunion, d'un atelier ou d'une discussion d'équipe, une bonne facilitation est la clé de résultats réussis. La facilitation est l'art de guider les groupes vers leurs objectifs …",
+        "body": "Dans tout cadre collaboratif, qu'il s'agisse d'une table-rond, d'un atelier ou d'une discussion d'équipe, une bonne facilitation est la clé de résultats réussis. La facilitation est l'art de guider les groupes vers leurs objectifs …",
         "button": {
           "booking": "none",
           "href": "/fr/facilitation",
@@ -2236,19 +2366,95 @@
   {
     "_createdAt": "2026-12-07T13:54:59Z",
     "_id": "page-legal-en",
-    "_rev": "xuOil9OmPCx3p8x7WRthDe",
+    "_rev": "TAQ2MJn6Gwm4FPcBqc6xqm",
+    "_system": {
+      "base": {
+        "id": "page-legal-en",
+        "rev": "xuOil9OmPCx3p8x7WS6yVC"
+      }
+    },
     "_type": "pageLegal",
-    "_updatedAt": "2026-12-07T13:54:59Z",
+    "_updatedAt": "2026-12-07T16:17:17Z",
     "body": [
       {
         "_key": "lgen1",
         "_type": "block",
         "children": [
           {
-            "_key": "lgen1s",
+            "_key": "k3",
             "_type": "span",
             "marks": [],
-            "text": "The legal notice for this site is coming soon."
+            "text": "This website is run by Hannah Gibbin trading as a Sole Proprietorship ("
+          },
+          {
+            "_key": "7333d0f8b9fc",
+            "_type": "span",
+            "marks": [
+              "em"
+            ],
+            "text": "Entreprise Individuelle"
+          },
+          {
+            "_key": "228a0e4cc812",
+            "_type": "span",
+            "marks": [],
+            "text": "). "
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "23e692951a57",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "228a0e4cc812",
+            "_type": "span",
+            "marks": [],
+            "text": "Registered in Dakar, Senegal: RCCM - SN DKR 2026 A 42853 ; NINEA - 013504354. "
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "fd358c8c9567",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "228a0e4cc812",
+            "_type": "span",
+            "marks": [],
+            "text": "Contact: hannah@hannahgibbin.com "
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "c0076d7ae881",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "228a0e4cc812",
+            "_type": "span",
+            "marks": [],
+            "text": "I'm responsible for the content of this website.\n\nThe web host is:"
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "76f3f24b9586",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "247847023dad",
+            "_type": "span",
+            "marks": [],
+            "text": "Vercel Inc.\n440 N Barranca Ave #4133\nCovina, CA 91723\nUnited States"
           }
         ],
         "markDefs": [],
@@ -2258,6 +2464,7 @@
     "heroHeading": "Legal notice",
     "language": "en",
     "seo": {
+      "description": "Legally required details for Senegal",
       "title": "Legal notice"
     },
     "showTestimonial": false
@@ -2294,9 +2501,15 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-privacy-en",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "xuOil9OmPCx3p8x7WTABOs",
+    "_system": {
+      "base": {
+        "id": "page-privacy-en",
+        "rev": "bScXduWyTgQFYhD3wlNXlf"
+      }
+    },
     "_type": "pagePrivacy",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-07T16:14:41Z",
     "body": [
       {
         "_key": "k2",
@@ -2320,7 +2533,7 @@
             "_key": "k3",
             "_type": "span",
             "marks": [],
-            "text": "This website is run by Hannah Gibbin [trading as / registered as: business name, registration number and country], based in Senegal (\"I\", \"me\", \"my\"). I'm responsible for the personal information collected through this website."
+            "text": "This website is run by Hannah Gibbin trading as a Sole Proprietorship (Entreprise Individuelle), registered in Dakar, Senegal. (“I”, “me”, “my”). I'm responsible for the personal information collected through this website."
           }
         ],
         "markDefs": [],
@@ -2334,7 +2547,7 @@
             "_key": "k5",
             "_type": "span",
             "marks": [],
-            "text": "This policy explains what information I collect, why I collect it, and what you can do about it. If you have any questions, email me at [email address]."
+            "text": "This policy explains what information I collect, why I collect it, and what you can do about it. If you have any questions, email me at hannah@hannahgibbin.com."
           }
         ],
         "markDefs": [],
@@ -2450,7 +2663,7 @@
             "_key": "k21",
             "_type": "span",
             "marks": [],
-            "text": " The company that hosts this website, [hosting provider, e.g. Vercel], keeps short-term technical logs, such as your IP address, browser type and the pages you visited. These are used to keep the site running and secure. I don't use them to identify you."
+            "text": " The company that hosts this website, Vercel, keeps short-term technical logs, such as your IP address, browser type and the pages you visited. These are used to keep the site running and secure. I don't use them to identify you."
           }
         ],
         "markDefs": [],
@@ -2768,7 +2981,7 @@
             "_key": "k64",
             "_type": "span",
             "marks": [],
-            "text": "[email provider]"
+            "text": "Proton email provider"
           }
         ],
         "level": 1,
@@ -2784,7 +2997,7 @@
             "_key": "k66",
             "_type": "span",
             "marks": [],
-            "text": "[video call service, e.g. Zoom or Google Meet]"
+            "text": "video call services, including Zoom & Google Meet"
           }
         ],
         "level": 1,
@@ -2800,7 +3013,7 @@
             "_key": "k68",
             "_type": "span",
             "marks": [],
-            "text": "[accountant or bookkeeping service]"
+            "text": "my accountant"
           }
         ],
         "level": 1,
@@ -2816,7 +3029,7 @@
             "_key": "k70",
             "_type": "span",
             "marks": [],
-            "text": "[hosting provider, e.g. Vercel], for the technical logs above"
+            "text": "hosting provider, Vercel, for the technical logs above"
           }
         ],
         "level": 1,
@@ -2874,7 +3087,7 @@
             "_key": "k78",
             "_type": "span",
             "marks": [],
-            "text": "I keep booking details and emails for [period, e.g. two years] after our last contact, unless we start working together. I keep client records for [period, e.g. six years] after our work ends, to meet accounting and legal requirements. After that, I delete them securely."
+            "text": "I keep booking details and emails for two years after our last contact, unless we start working together. I keep client records for six years after our work ends, to meet accounting and legal requirements. After that, I delete them securely."
           }
         ],
         "markDefs": [],
@@ -2996,7 +3209,7 @@
             "_key": "k94",
             "_type": "span",
             "marks": [],
-            "text": "Email me at [email address] and I'll reply within [period, e.g. one month]. You can also complain to your local data protection authority. In Senegal, that's [the relevant authority, e.g. the Commission de Protection des Données Personnelles]."
+            "text": "Email me at hannah@hannahgibbin.com and I'll reply within one month. You can also complain to your local data protection authority. In Senegal, that's the Commission de Protection des Données Personnelles."
           }
         ],
         "markDefs": [],
@@ -3088,7 +3301,7 @@
             "marks": [
               "em"
             ],
-            "text": "Last updated: [date]"
+            "text": "Last updated: 7th December 2026"
           }
         ],
         "markDefs": [],
@@ -3918,15 +4131,19 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-reviews-en",
-    "_rev": "rsnzqcRfmavL42fT9q1TKf",
+    "_rev": "7uiVWaGN3rko78bN3SBFbR",
     "_system": {
       "base": {
         "id": "page-reviews-en",
-        "rev": "rsnzqcRfmavL42fT9q1REn"
+        "rev": "29EmJAw5ZFJrq7uCEto2mm"
       }
     },
     "_type": "pageReviews",
-    "_updatedAt": "2026-11-27T11:36:46Z",
+    "_updatedAt": "2026-12-08T10:45:04Z",
+    "fabric": {
+      "_ref": "1704c743-bd13-432c-94a7-31a5e9ea9ec1",
+      "_type": "reference"
+    },
     "heroHeading": "What clients say",
     "language": "en",
     "seo": {
@@ -3951,15 +4168,15 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-story-en",
-    "_rev": "rIR9En9UwmjBRv4c5lL1j3",
+    "_rev": "XhvcaAYhuVsvwHZVRVV1VI",
     "_system": {
       "base": {
         "id": "page-story-en",
-        "rev": "f6yGg6VVsvIbBkjjqUADTD"
+        "rev": "rIR9En9UwmjBRv4c5lL1j3"
       }
     },
     "_type": "pageStory",
-    "_updatedAt": "2026-12-07T11:11:23Z",
+    "_updatedAt": "2026-12-08T11:24:22Z",
     "body": [
       {
         "_key": "k2",
@@ -4010,9 +4227,9 @@
       {
         "_key": "k7",
         "_type": "inlineImage",
-        "alt": "Map of where Hannah has worked: Bolivia to Ecuador, Spain to the United Kingdom, DR Congo to Sierra Leone, and Cameroon to Senegal",
+        "alt": "Map of where Hannah has worked: Bolivia to Ecuador, Spain to the United Kingdom, DR Congo to Sierra Leone, Cameroon to Senegal, the United Kingdom to DR Congo, DR Congo to Ethiopia, Ethiopia to Mozambique, and Mozambique to DR Congo",
         "asset": {
-          "_ref": "image-4c06c230e4d03eb0d339bcd7242007a2cd8013e7-1200x760-svg",
+          "_ref": "image-c5a00e58993af835c7a8daf8a06e48d3bf14cff4-1200x760-svg",
           "_type": "reference"
         }
       },
@@ -4137,9 +4354,15 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-story-fr",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "29EmJAw5ZFJrq7uCEtvl5t",
+    "_system": {
+      "base": {
+        "id": "page-story-fr",
+        "rev": "XhvcaAYhuVsvwHZVRVV1bO"
+      }
+    },
     "_type": "pageStory",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-08T11:55:09Z",
     "body": [
       {
         "_key": "k2",
@@ -4190,9 +4413,9 @@
       {
         "_key": "k7",
         "_type": "inlineImage",
-        "alt": "Carte des pays où Hannah a travaillé : de la Bolivie à l'Équateur, de l'Espagne au Royaume-Uni, de la RD Congo à la Sierra Leone, et du Cameroun au Sénégal",
+        "alt": "Carte des pays où Hannah a travaillé : de la Bolivie à l'Équateur, de l'Espagne au Royaume-Uni, de la RD Congo à la Sierra Leone, du Cameroun au Sénégal, du Royaume-Uni à la RD Congo, de la RD Congo à l'Éthiopie, de l'Éthiopie au Mozambique, et du Mozambique à la RD Congo",
         "asset": {
-          "_ref": "image-92becf15126f7881d31441ec86fa1c14f3185f4e-1200x760-svg",
+          "_ref": "image-277d8425984738da77aaec7246fd23641e60e4c1-1200x760-svg",
           "_type": "reference"
         }
       },
@@ -4302,6 +4525,10 @@
         "text": "Envie de faire route ensemble ? Parlons-en."
       }
     ],
+    "fabric": {
+      "_ref": "16d2b586-f698-43e0-ba2d-ab49b4754c87",
+      "_type": "reference"
+    },
     "heroHeading": "Mon parcours",
     "language": "fr",
     "seo": {
@@ -4313,9 +4540,15 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-terms-en",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "xuOil9OmPCx3p8x7WSQmzK",
+    "_system": {
+      "base": {
+        "id": "page-terms-en",
+        "rev": "B8D4SUiEstg8qeaXErQdLV"
+      }
+    },
     "_type": "pageTerms",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-07T14:55:13Z",
     "body": [
       {
         "_key": "k2",
@@ -4336,10 +4569,10 @@
         "_type": "block",
         "children": [
           {
-            "_key": "k3",
+            "_key": "6f1d865caa07",
             "_type": "span",
             "marks": [],
-            "text": "This website is run by Hannah Gibbin [trading as / registered as: business name, registration number and country], based in Senegal (“I”, “me”, “my”). By using this website, you agree to these terms. If you don’t agree, please don’t use the site."
+            "text": "This website is run by Hannah Gibbin trading as a Sole Proprietorship (Entreprise Individuelle), registered in Dakar, Senegal: RCCM - SN DKR 2026 A 42853 ; NINEA - 013504354. (“I”, “me”, “my”). If you don’t agree, please don’t use the site."
           }
         ],
         "markDefs": [],
@@ -4737,7 +4970,7 @@
             "_key": "k60",
             "_type": "span",
             "marks": [],
-            "text": "These terms are governed by the law of [country]. Any dispute will be settled by the courts of [country]."
+            "text": "These terms are governed by the law of Senegal. Any dispute will be settled by the courts of Senegal."
           }
         ],
         "markDefs": [],
@@ -4765,7 +4998,7 @@
             "_key": "k64",
             "_type": "span",
             "marks": [],
-            "text": "If you have any questions about these terms, email me at [email address]."
+            "text": "If you have any questions about these terms, email me at hannah@hannahgibbin.com."
           }
         ],
         "markDefs": [],
@@ -4781,7 +5014,7 @@
             "marks": [
               "em"
             ],
-            "text": "Last updated: [date]"
+            "text": "Last updated: 7th December 2026"
           }
         ],
         "markDefs": [],
@@ -4791,7 +5024,7 @@
     "heroHeading": "Terms of use",
     "language": "en",
     "seo": {
-      "description": "This website is run by Hannah Gibbin [trading as / registered as: business name, registration number and country], based in Senegal (“I”, “me”, “my”). By using this website, you agree to these terms. If you don’t agree, please don’t use the site.",
+      "description": "This website is run by Hannah Gibbin trading as a Sole Proprietorship (Entreprise Individuelle), registered in Dakar, Senegal: RCCM - SN DKR 2026 A 42853 ; NINEA - 013504354. (“I”, “me”, “my”). By using this website, you agree to these terms. If you don’t agree, please don’t use the site.",
       "title": "Terms of use"
     },
     "showTestimonial": false
@@ -6398,12 +6631,13 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-en-anne-framework",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "7uiVWaGN3rko78bN3SSPW1",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-08T12:02:02Z",
     "homeFeature": false,
     "language": "en",
     "name": "Anne",
+    "orderRank": "0|100014:",
     "quote": "What worked especially well for me was the framework you put in place, which was clear and consistent. I knew what quality of support I could expect, and I knew that the issues I brought would not be minimized.",
     "reviewsPage": false,
     "role": "Deputy Country Director, International NGO",
@@ -6415,12 +6649,13 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-en-anne-own-answers",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "7uiVWaGN3rko78bN3SSPW1",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-08T12:02:02Z",
     "homeFeature": false,
     "language": "en",
     "name": "Anne",
+    "orderRank": "0|10001k:",
     "quote": "Rather than giving immediate answers, you helped me find my own answers, which made the outcomes feel both practical and empowering.",
     "reviewsPage": false,
     "role": "Deputy Country Director, International NGO",
@@ -6432,12 +6667,13 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-en-anne-thoughts-ordered",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "7uiVWaGN3rko78bN3SSPW1",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-08T12:02:02Z",
     "homeFeature": false,
     "language": "en",
     "name": "Anne",
+    "orderRank": "0|100020:",
     "quote": "It feels like my thoughts become more ordered and my worries less heavy. Your way of listening and asking the right questions helps me slow down, step back, and see the situation more clearly.",
     "reviewsPage": true,
     "role": "Deputy Country Director, International NGO",
@@ -6449,12 +6685,13 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-en-magda-safe-space",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "7uiVWaGN3rko78bN3SSPW1",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-08T12:02:02Z",
     "homeFeature": false,
     "language": "en",
     "name": "Magda",
+    "orderRank": "0|10002g:",
     "quote": "From the first meeting, I felt it was a safe space where we could speak openly. You lead the sessions in a way that makes the conversation flow naturally, even for an introvert like me.",
     "reviewsPage": true,
     "role": "Regional Finance expert, International NGO",
@@ -6466,12 +6703,13 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-en-roseline-clarity",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "7uiVWaGN3rko78bN3SSPW1",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-08T12:02:02Z",
     "homeFeature": true,
     "language": "en",
     "name": "Roseline",
+    "orderRank": "0|10002w:",
     "quote": "I was really surprised by how much clarity I gained in a relatively short time. I came in feeling quite scattered, and little by little, things became more structured and easier to navigate.",
     "reviewsPage": false,
     "role": "Deputy Country Director, International NGO",
@@ -6483,12 +6721,13 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-en-roseline-exhaling",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "7uiVWaGN3rko78bN3SSPW1",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-08T12:02:02Z",
     "homeFeature": false,
     "language": "en",
     "name": "Roseline",
+    "orderRank": "0|10003c:",
     "quote": "It felt like exhaling.",
     "reviewsPage": false,
     "role": "Deputy Country Director, International NGO",
@@ -6500,12 +6739,13 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-en-roseline-listened-to",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "7uiVWaGN3rko78bN3SSPW1",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-08T12:02:02Z",
     "homeFeature": false,
     "language": "en",
     "name": "Roseline",
+    "orderRank": "0|10003s:",
     "quote": "There is something powerful about being listened to without agenda — it really helps thoughts untangle themselves.",
     "reviewsPage": true,
     "role": "Deputy Country Director, International NGO",
@@ -6517,12 +6757,13 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-en-roseline-owning-decisions",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "7uiVWaGN3rko78bN3SSPW1",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-08T12:02:02Z",
     "homeFeature": false,
     "language": "en",
     "name": "Roseline",
+    "orderRank": "0|100048:",
     "quote": "I am more at ease owning my decisions and taking full responsibility for them, including their consequences. I approach situations with more perspective and less emotional reactivity.",
     "reviewsPage": false,
     "role": "Deputy Country Director, International NGO",
@@ -6534,12 +6775,13 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-en-roseline-safe-space",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "7uiVWaGN3rko78bN3SSPW1",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-08T12:02:02Z",
     "homeFeature": false,
     "language": "en",
     "name": "Roseline",
+    "orderRank": "0|10004o:",
     "quote": "Each session genuinely felt like a safe and supportive space. I could share openly what I was thinking, what I was afraid of, even things I was not ready to say elsewhere. I never felt judged.",
     "reviewsPage": false,
     "role": "Deputy Country Director, International NGO",
@@ -6551,12 +6793,13 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-en-violette-confidence",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "7uiVWaGN3rko78bN3SSPW1",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-08T12:02:02Z",
     "homeFeature": false,
     "language": "en",
     "name": "Violette",
+    "orderRank": "0|100054:",
     "quote": "I did not expect coaching conversations to have such a positive impact on my confidence and mindset.",
     "reviewsPage": true,
     "role": "Program Manager, International NGO",
@@ -6568,12 +6811,13 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-en-violette-guides-discussions",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "7uiVWaGN3rko78bN3SSPW1",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-08T12:02:02Z",
     "homeFeature": false,
     "language": "en",
     "name": "Violette",
+    "orderRank": "0|10005k:",
     "quote": "Hannah is a very good coach who guides discussions effectively while still allowing me to explore my own ideas and solutions. Her questions are thoughtful and engaging.",
     "reviewsPage": true,
     "role": "Program Manager, International NGO",
@@ -6585,12 +6829,13 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-fr-anne-framework",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "7uiVWaGN3rko78bN3SSPW1",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-08T12:02:02Z",
     "homeFeature": false,
     "language": "fr",
     "name": "Anne",
+    "orderRank": "0|100060:",
     "quote": "Ce qui a particulièrement bien fonctionné pour moi, c’est le cadre que vous avez mis en place, clair et constant. Je savais quelle qualité d’accompagnement je pouvais attendre, et je savais que les questions que j’apportais ne seraient pas minimisées.",
     "reviewsPage": false,
     "role": "Directrice pays adjointe, ONG internationale",
@@ -6603,12 +6848,13 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-fr-anne-own-answers",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "7uiVWaGN3rko78bN3SSPW1",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-08T12:02:02Z",
     "homeFeature": false,
     "language": "fr",
     "name": "Anne",
+    "orderRank": "0|10006g:",
     "quote": "Plutôt que de me donner des réponses immédiates, vous m’avez aidée à trouver mes propres réponses, ce qui a rendu les résultats à la fois concrets et porteurs d’autonomie.",
     "reviewsPage": false,
     "role": "Directrice pays adjointe, ONG internationale",
@@ -6621,12 +6867,13 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-fr-anne-thoughts-ordered",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "7uiVWaGN3rko78bN3SSPW1",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-08T12:02:02Z",
     "homeFeature": false,
     "language": "fr",
     "name": "Anne",
+    "orderRank": "0|10006w:",
     "quote": "J’ai le sentiment que mes pensées deviennent plus ordonnées et mes inquiétudes moins lourdes. Votre façon d’écouter et de poser les bonnes questions m’aide à ralentir, à prendre du recul et à voir la situation plus clairement.",
     "reviewsPage": true,
     "role": "Directrice pays adjointe, ONG internationale",
@@ -6639,12 +6886,13 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-fr-magda-safe-space",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "7uiVWaGN3rko78bN3SSPW1",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-08T12:02:02Z",
     "homeFeature": false,
     "language": "fr",
     "name": "Magda",
+    "orderRank": "0|10007c:",
     "quote": "Dès la première rencontre, j’ai senti que c’était un espace sûr où nous pouvions parler ouvertement. Vous menez les séances de telle sorte que la conversation coule naturellement, même pour une introvertie comme moi.",
     "reviewsPage": true,
     "role": "Experte financière régionale, ONG internationale",
@@ -6657,12 +6905,13 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-fr-roseline-clarity",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "7uiVWaGN3rko78bN3SSPW1",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-08T12:02:02Z",
     "homeFeature": true,
     "language": "fr",
     "name": "Roseline",
+    "orderRank": "0|10007s:",
     "quote": "J’ai été vraiment surprise par la clarté que j’ai gagnée en un temps relativement court. Je suis arrivée en me sentant assez dispersée et, petit à petit, les choses sont devenues plus structurées et plus faciles à gérer.",
     "reviewsPage": false,
     "role": "Directrice pays adjointe, ONG internationale",
@@ -6675,12 +6924,13 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-fr-roseline-exhaling",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "7uiVWaGN3rko78bN3SSPW1",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-08T12:02:02Z",
     "homeFeature": false,
     "language": "fr",
     "name": "Roseline",
+    "orderRank": "0|100088:",
     "quote": "C’était comme pouvoir enfin expirer.",
     "reviewsPage": false,
     "role": "Directrice pays adjointe, ONG internationale",
@@ -6693,12 +6943,13 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-fr-roseline-listened-to",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "7uiVWaGN3rko78bN3SSPW1",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-08T12:02:02Z",
     "homeFeature": false,
     "language": "fr",
     "name": "Roseline",
+    "orderRank": "0|10008o:",
     "quote": "Il y a quelque chose de puissant dans le fait d’être écoutée sans arrière-pensée : cela aide vraiment les pensées à se démêler d’elles-mêmes.",
     "reviewsPage": true,
     "role": "Directrice pays adjointe, ONG internationale",
@@ -6711,12 +6962,13 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-fr-roseline-owning-decisions",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "7uiVWaGN3rko78bN3SSPW1",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-08T12:02:02Z",
     "homeFeature": false,
     "language": "fr",
     "name": "Roseline",
+    "orderRank": "0|100094:",
     "quote": "Je suis plus à l’aise pour assumer mes décisions et en prendre l’entière responsabilité, y compris leurs conséquences. J’aborde les situations avec plus de recul et moins de réactivité émotionnelle.",
     "reviewsPage": false,
     "role": "Directrice pays adjointe, ONG internationale",
@@ -6729,12 +6981,13 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-fr-roseline-safe-space",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "7uiVWaGN3rko78bN3SSPW1",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-08T12:02:02Z",
     "homeFeature": false,
     "language": "fr",
     "name": "Roseline",
+    "orderRank": "0|10009k:",
     "quote": "Chaque séance a vraiment été un espace sûr et bienveillant. Je pouvais partager ouvertement ce que je pensais, ce qui me faisait peur, et même des choses que je n’étais pas prête à dire ailleurs. Je ne me suis jamais sentie jugée.",
     "reviewsPage": false,
     "role": "Directrice pays adjointe, ONG internationale",
@@ -6747,12 +7000,13 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-fr-violette-confidence",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "7uiVWaGN3rko78bN3SSPW1",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-08T12:02:02Z",
     "homeFeature": false,
     "language": "fr",
     "name": "Violette",
+    "orderRank": "0|1000a0:",
     "quote": "Je ne m’attendais pas à ce que des conversations de coaching aient un effet aussi positif sur ma confiance et mon état d’esprit.",
     "reviewsPage": true,
     "role": "Responsable de programme, ONG internationale",
@@ -6765,12 +7019,13 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-fr-violette-guides-discussions",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "7uiVWaGN3rko78bN3SSPW1",
     "_type": "testimonial",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-08T12:02:02Z",
     "homeFeature": false,
     "language": "fr",
     "name": "Violette",
+    "orderRank": "0|1000ag:",
     "quote": "Hannah est une très bonne coach qui guide les échanges avec efficacité tout en me laissant explorer mes propres idées et solutions. Ses questions sont réfléchies et stimulantes.",
     "reviewsPage": true,
     "role": "Responsable de programme, ONG internationale",

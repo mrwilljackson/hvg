@@ -212,6 +212,15 @@ export async function getTextSettings(lang: Lang = 'en') {
 
 export async function getTestimonials(lang: Lang = 'en', store?: ContentStore): Promise<Testimonial[]> {
   store ??= await loadContent();
+  // The order Hannah drags them into in the Studio; any not yet ranked go last, by file name
+  const rank = new Map(store.ofType('testimonial', lang).map((d) => [d._id, typeof d.orderRank === 'string' ? d.orderRank : null]));
+  const byRank = (a: Testimonial, b: Testimonial) => {
+    const ra = rank.get(a.id) ?? null;
+    const rb = rank.get(b.id) ?? null;
+    if (ra !== null && rb !== null && ra !== rb) return ra < rb ? -1 : 1;
+    if ((ra === null) !== (rb === null)) return ra === null ? 1 : -1;
+    return a.slug.localeCompare(b.slug);
+  };
   return store
     .ofType('testimonial', lang)
     .map((d): Testimonial => ({
@@ -225,7 +234,7 @@ export async function getTestimonials(lang: Lang = 'en', store?: ContentStore): 
       // Only French testimonials carry the flag (Keystatic's French schema had it alone)
       ...(lang === 'fr' ? { translated: Boolean(d.translated) } : {}),
     }))
-    .sort((a, b) => a.slug.localeCompare(b.slug));
+    .sort(byRank);
 }
 
 export async function getFabric(slug?: string | null): Promise<Fabric> {
