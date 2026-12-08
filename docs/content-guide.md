@@ -189,6 +189,17 @@ Deleting an FAQ that a page still uses stops the build. Remove it from the page 
 
 ### Testimonials
 
+Under **Testimonials** in each language there are four lists:
+
+| List | Holds |
+|---|---|
+| On the reviews page | Testimonials ticked "Reviews page" |
+| On the home page | Testimonials ticked "Home page feature" |
+| Not on home or reviews | Testimonials with neither ticked. These still appear at random on the other pages that show a quote. |
+| All testimonials | Every testimonial. Create new ones here, so they start in the right language. |
+
+Ticking or unticking a box moves a testimonial between the first three lists. In those three, drag testimonials into the order you want. The order is shared between the lists, and the Reviews page lists its quotes in that order. The home page still shows one of its quotes at random, so the order doesn't change it.
+
 | Field | What it does |
 |---|---|
 | Name | The person's name under the quote |
