@@ -24,5 +24,5 @@ export const faqBlock = (id: string) => ({ _type: 'faqBlock', _key: key(), faq: 
 export const bookCallBlock = (attrs: { text?: string; buttonLabel?: string; booking?: string }) =>
   ({ _type: 'bookCallBlock', _key: key(), ...attrs }) as unknown as PortableTextBlock;
 export const divider = () => ({ _type: 'divider', _key: key() }) as unknown as PortableTextBlock;
-export const inlineImage = (assetId: string, alt: string, title?: string) =>
-  ({ _type: 'inlineImage', _key: key(), asset: ref(assetId), alt, ...(title ? { title } : {}) }) as unknown as PortableTextBlock;
+export const inlineImage = (assetId: string, alt: string, title?: string, credit?: string) =>
+  ({ _type: 'inlineImage', _key: key(), asset: ref(assetId), alt, ...(title ? { title } : {}), ...(credit !== undefined ? { credit } : {}) }) as unknown as PortableTextBlock;

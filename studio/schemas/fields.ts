@@ -60,8 +60,21 @@ export const bookingSelect = (name: string, title: string, description: string) 
     initialValue: 'none',
   });
 
-/** A photo: the image with a required description, an optional crop, and a hotspot that says which part stays in view. */
-export const photo = (name: string, title: string) =>
+/** The optional credit shown in small grey text under a photo on the site. */
+export const photoCredit = (title = 'Photo credit (optional)') =>
+  defineField({
+    name: 'credit',
+    title,
+    type: 'string',
+    description:
+      'Shown in small grey text under the photo, e.g. "© Jane Doe" or "Photo: Jane Doe / UNICEF". Leave empty for Hannah\'s own or commissioned photos.',
+  });
+
+/**
+ * A photo: the image with a required description, an optional crop, and a hotspot that says which part stays in view.
+ * Photos shown on the site also take a credit; the social sharing image, never shown, does not (`credit: false`).
+ */
+export const photo = (name: string, title: string, { credit = true }: { credit?: boolean } = {}) =>
   defineField({
     name,
     title,
@@ -76,6 +89,7 @@ export const photo = (name: string, title: string) =>
         description: 'Describe the photo for people who cannot see it, e.g. "Hannah smiling at her desk".',
         validation: required,
       }),
+      ...(credit ? [photoCredit()] : []),
     ],
   });
 
@@ -264,6 +278,7 @@ export const richText = (name: string, title: string, { faqBlock = true }: { faq
             type: 'string',
             description: 'Shown when someone hovers over the photo on a page. Blog posts do not show it.',
           }),
+          photoCredit(),
         ],
       }),
       defineArrayMember({

@@ -53,7 +53,7 @@ function slugOf(store: ContentStore, ref: { _ref?: string } | null | undefined, 
 
 const seo = (v: any): Seo => ({ title: str(v?.title), description: str(v?.description) });
 const image = (v: any): SanityImage | null => (v?.asset?._ref ? v : null);
-const photo = (v: any): Photo | null => (v?.asset?._ref ? { ...v, alt: str(v.alt) } : null);
+const photo = (v: any): Photo | null => (v?.asset?._ref ? { ...v, alt: str(v.alt), credit: str(v.credit).trim() } : null);
 const button = (v: any): Button => ({ label: str(v?.label), href: strOrNull(v?.href), booking: v?.booking || 'none' });
 const card = (v: any): Card => ({ heading: str(v?.heading), body: str(v?.body), button: button(v?.button) });
 

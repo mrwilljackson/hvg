@@ -1,5 +1,5 @@
 import { defineField, defineType } from 'sanity';
-import { language, required, richText, FAQ_SLUG_NOTE, POST_SLUG_NOTE, slug, str, TESTIMONIAL_SLUG_NOTE, tick, txt } from './fields';
+import { language, photoCredit, required, richText, FAQ_SLUG_NOTE, POST_SLUG_NOTE, slug, str, TESTIMONIAL_SLUG_NOTE, tick, txt } from './fields';
 
 const frenchOnly = ({ document }: { document?: { [key: string]: unknown } }) => document?.language !== 'fr';
 
@@ -76,6 +76,7 @@ export const post = defineType({
         str('alt', 'Description of the photo', {
           description: 'For people using screen readers. Leave empty if there is no photo.',
         }),
+        photoCredit('Cover photo credit (optional)'),
       ],
     }),
     richText('content', 'Post'),

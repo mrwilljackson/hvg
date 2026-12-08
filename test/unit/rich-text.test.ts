@@ -107,6 +107,25 @@ describe('inline images in rich text', () => {
     expect(html).toBe('<article><p><img src="/m.webp" alt="Map" loading="lazy" decoding="async" width="1600" height="1066"></p></article>');
   });
 
+  it('puts a credit under the photo, as the figure caption', () => {
+    const html = renderRichText([inlineImage(asset, 'Map', undefined, '© Jane & Co')], { images: { [asset]: { src: '/m.svg', width: 1200, height: 760 } } });
+    expect(html).toBe(
+      '<article><figure class="rt-photo"><img src="/m.svg" width="1200" height="760" alt="Map" loading="lazy" decoding="async"><figcaption class="photo-credit">© Jane &amp; Co</figcaption></figure></article>',
+    );
+  });
+
+  it('puts a credit under a blog photo too', () => {
+    const html = renderRichText([inlineImage(asset, 'Map', undefined, 'Photo: Jane')], { blog: true, images: { [asset]: { src: '/m.webp', width: 1600, height: 1066 } } });
+    expect(html).toBe(
+      '<article><figure class="rt-photo"><img src="/m.webp" alt="Map" loading="lazy" decoding="async" width="1600" height="1066"><figcaption class="photo-credit">Photo: Jane</figcaption></figure></article>',
+    );
+  });
+
+  it('draws a photo whose credit is blank exactly as one with no credit', () => {
+    const html = renderRichText([inlineImage(asset, 'Map', undefined, '   ')], { images: { [asset]: { src: '/m.svg', width: 1200, height: 760 } } });
+    expect(html).toBe('<article><p><img src="/m.svg" width="1200" height="760" alt="Map" loading="lazy" decoding="async"></p></article>');
+  });
+
   it('refuses to output an image that has no optimised version, naming the asset', () => {
     expect(() => renderRichText(blocks, {}, 'page-story-en')).toThrow(/image-4c06c230.*page-story-en|page-story-en.*image-4c06c230/s);
   });

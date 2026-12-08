@@ -103,6 +103,16 @@ describe('photos', () => {
     expect(page.intro.photo?.crop).toEqual(home.intro.photo.crop);
     expect(page.intro.photo?.hotspot).toEqual(home.intro.photo.hotspot);
   });
+
+  it('read the photo credit, trimmed, and an empty one when there is none', async () => {
+    const edited = clone(docs);
+    const home = edited.find((d) => d._id === 'page-home-en')!;
+    home.intro.photo.credit = '  © Jane Doe ';
+    delete home.experience.photo.credit;
+    const page = await getPage('home', 'en', makeStore(edited));
+    expect(page.intro.photo?.credit).toBe('© Jane Doe');
+    expect(page.experience.photo?.credit).toBe('');
+  });
 });
 
 describe('a missing document', () => {

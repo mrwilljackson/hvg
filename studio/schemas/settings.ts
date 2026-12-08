@@ -48,7 +48,7 @@ export const settings = defineType({
     footer(),
     blogCta(),
     seo(),
-    photo('ogImage', 'Image shown when the site is shared on social media'),
+    photo('ogImage', 'Image shown when the site is shared on social media', { credit: false }),
   ],
 });
 

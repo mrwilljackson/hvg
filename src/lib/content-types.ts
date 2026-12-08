@@ -9,8 +9,8 @@ export type SanityImage = {
   crop?: { top: number; bottom: number; left: number; right: number };
 };
 
-/** A photo with its description (the description sits on the image object itself). */
-export type Photo = SanityImage & { alt: string };
+/** A photo with its description and credit (both sit on the image object itself). An empty credit shows nothing. */
+export type Photo = SanityImage & { alt: string; credit: string };
 
 export type RichText = PortableTextBlock[];
 

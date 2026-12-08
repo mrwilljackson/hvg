@@ -1,0 +1,9 @@
+---
+// A photo's credit, as the caption of the <figure> it sits in. Screen readers
+// announce it with the photo. An empty credit draws nothing, so the figure stays as it was.
+interface Props {
+  credit?: string;
+}
+const credit = (Astro.props.credit ?? '').trim();
+---
+{credit && <figcaption class="photo-credit">{credit}</figcaption>}

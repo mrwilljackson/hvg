@@ -101,3 +101,7 @@
 .rt-cta__action { margin: var(--space-3) 0 0; text-align: center; }
 .rt-faq { margin-block: var(--space-5); }
 .rich-text .rt-faq__question { margin: 0 0 var(--space-1); }
+
+/* A photo in text with a credit: the figure takes the photo's spacing, so the credit sits close under it */
+.rich-text .rt-photo { margin: var(--space-4) 0; text-align: center; }
+.rich-text .rt-photo img { margin: 0 auto; }

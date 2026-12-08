@@ -36,3 +36,16 @@ describe('formatDate', () => {
     expect(formatDate(new Date('2026-11-24'))).toBe('24 November 2026');
   });
 });
+
+describe('cover photo credit', () => {
+  it('reads the credit with the cover, trimmed, and empty when there is none', async () => {
+    const { makeStore } = await import('../../src/lib/sanity');
+    const docs = JSON.parse(JSON.stringify((await import('../fixtures/content.json')).default));
+    const posts = docs.filter((d: any) => d._type === 'post' && d.language === 'en' && d.cover?.image?.asset?._ref);
+    posts[0].cover.credit = ' Photo: Jane Doe ';
+    for (const p of posts.slice(1)) delete p.cover.credit;
+    const read = await getPosts('en', new Date('2030-01-01'), makeStore(docs));
+    expect(read.find((p) => p.id === posts[0]._id)?.data.cover?.credit).toBe('Photo: Jane Doe');
+    if (posts[1]) expect(read.find((p) => p.id === posts[1]._id)?.data.cover?.credit).toBe('');
+  });
+});

@@ -141,16 +141,18 @@ function render(blocks: PortableTextBlock[], ctx: RichTextContext, source: strin
     const img = images[id];
     if (!img) throw new Error(`Inline image "${id}" in ${where} has no optimised version. Re-upload it in the Studio or fix the reference.`);
     const alt = escape(String(v.alt ?? ''));
-    if (flavour.blog) {
-      return `<p><img src="${escape(img.src)}" alt="${alt}" loading="lazy" decoding="async" width="${img.width}" height="${img.height}"></p>`;
-    }
-    return (
-      `<p><img src="${escape(img.src)}"` +
-      (img.srcset ? ` srcset="${escape(img.srcset)}" sizes="(min-width: 1000px) 632px, 100vw"` : '') +
-      ` width="${img.width}" height="${img.height}" alt="${alt}"` +
-      (v.title ? ` title="${escape(String(v.title))}"` : '') +
-      ` loading="lazy" decoding="async"></p>`
-    );
+    const tag = flavour.blog
+      ? `<img src="${escape(img.src)}" alt="${alt}" loading="lazy" decoding="async" width="${img.width}" height="${img.height}">`
+      : `<img src="${escape(img.src)}"` +
+        (img.srcset ? ` srcset="${escape(img.srcset)}" sizes="(min-width: 1000px) 632px, 100vw"` : '') +
+        ` width="${img.width}" height="${img.height}" alt="${alt}"` +
+        (v.title ? ` title="${escape(String(v.title))}"` : '') +
+        ` loading="lazy" decoding="async">`;
+    // A credit makes the photo a figure, with the credit as its caption. Without one
+    // the photo keeps the markup it has always had.
+    const credit = String(v.credit ?? '').trim();
+    if (!credit) return `<p>${tag}</p>`;
+    return `<figure class="rt-photo">${tag}<figcaption class="photo-credit">${escape(credit)}</figcaption></figure>`;
   };
 
   const heading = (level: number) =>

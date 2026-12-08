@@ -73,6 +73,8 @@ The large heading at the top of the page. It's required.
 
 Every photo needs a "Description of the photo". Screen readers read it out, and it shows if the image fails to load. Click the photo to set the hotspot, the part of the photo that should stay in view when the site crops it to fit a layout.
 
+Every photo shown on the site also has an optional **"Photo credit"** ("Cover photo credit" on a blog post). Whatever is typed there shows in small grey text under the photo, e.g. "© Jane Doe" or "Photo: Jane Doe / UNICEF", and screen readers read it as the photo's caption. Leave it empty for Hannah's own or commissioned photos: nothing is shown and the photo looks as it always has. English and French pages each have their own credit, so add it in both. Blog cards on the blog page don't show credits; the post itself does.
+
 ### Buttons
 
 A button has three fields:
@@ -95,7 +97,7 @@ You can also insert these blocks between paragraphs:
 | Block | What it shows |
 |---|---|
 | Divider | A horizontal line |
-| Photo | A photo at full width, never cropped. It has a required description and an optional "Tooltip", shown on hover on pages but not in blog posts. |
+| Photo | A photo at full width, never cropped. It has a required description, an optional "Tooltip" (shown on hover on pages but not in blog posts) and an optional "Photo credit" shown under it. |
 | Quote | One testimonial, picked from the list in the same language, in the quote-panel style |
 | Book a call box | A line of text and a "book a call" button. If "Button text" is empty, the button says "book a call here", or "prendre rendez-vous" in French. |
 | FAQ | One FAQ's question and answer, picked from the list in the same language. Not offered inside an FAQ answer. |
