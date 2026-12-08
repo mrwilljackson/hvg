@@ -35,7 +35,7 @@ It opens at http://localhost:3333 and edits the same live content.
 | Custom development address | `<e.g. https://dev.hannahgibbin.com, if added>` |
 | Access | Public, with no sign-in. Vercel Authentication is turned off for previews. |
 
-The branch address always shows the most recent successful build of `sanity`. A change published in the Studio shows here once Vercel has rebuilt the site. That needs the Sanity webhook to point at the `sanity` branch's deploy hook. Without it, start a redeploy by hand in Vercel.
+The branch address always shows the most recent successful build of `sanity`. A change published in the Studio shows here a few minutes later: the Sanity webhook calls the `sanity` branch's deploy hook, and Vercel rebuilds the site. If a change doesn't appear, see Monitoring and troubleshooting below.
 
 ## Dashboards
 
@@ -53,7 +53,7 @@ Use it for:
 
 - **Members.** Invite editors, with the Editor role for Hannah.
 - **API → CORS origins.** Add the Studio address and `http://localhost:3333`, each with credentials allowed.
-- **API → Webhooks.** The webhook that triggers a Vercel rebuild on publish.
+- **API → Webhooks.** The webhook that triggers a Vercel rebuild on publish. It's set up and points at the `sanity` branch's deploy hook.
 - **API → Tokens.** Revoke the migration's write token, which is no longer needed.
 
 ### Vercel
