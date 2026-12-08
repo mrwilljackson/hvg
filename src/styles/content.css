@@ -72,8 +72,10 @@
     margin-inline: calc(-1 * var(--quote-inset-start)) calc(-1 * var(--quote-inset-end));
   }
 }
-.rt-quote { isolation: isolate; background: none; }
-.rt-quote::after {
+/* Both panels: the page's fabric, faded, behind the panel (the fabric strip on the left is ::before) */
+.rt-quote, .rt-cta { isolation: isolate; background: none; }
+.rt-quote::after,
+.rt-cta::after {
   content: '';
   position: absolute;
   inset: 0;

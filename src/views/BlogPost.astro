@@ -86,7 +86,18 @@ const coverImg = cover && {
   .post__cta {
     margin-top: var(--space-8);
     padding: var(--space-4) var(--space-4) var(--space-4) calc(var(--space-4) + var(--quote-strip));
-    background: var(--card-bg);
     border-radius: var(--radius);
+    isolation: isolate;
+  }
+  /* The faded fabric, as behind the quote panels (the strip on the left is ::before) */
+  .post__cta::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background:
+      linear-gradient(color-mix(in srgb, var(--bg) 90%, transparent), color-mix(in srgb, var(--bg) 90%, transparent)),
+      var(--fabric) center / var(--fabric-size) repeat;
   }
 </style>

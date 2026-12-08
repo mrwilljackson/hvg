@@ -53,3 +53,15 @@ describe('site shell', () => {
     expect(fr).toMatch(/<a class="site-footer__company"[^>]* href="\/fr\/mentions-legales"/);
   });
 });
+
+describe('book a call boxes', () => {
+  // The faded fabric behind the quote panels sits behind the book a call boxes too
+  const css = readFileSync('src/styles/content.css', 'utf8');
+  const post = readFileSync('src/views/BlogPost.astro', 'utf8');
+  it('give the box in text the faded fabric background, like a quote panel', () => {
+    expect(css).toMatch(/\.rt-quote::after,\s*\.rt-cta::after\s*\{[^}]*var\(--fabric\)/);
+  });
+  it('give the box at the end of a post the same background', () => {
+    expect(post).toMatch(/\.post__cta::after\s*\{[^}]*var\(--fabric\)/);
+  });
+});
