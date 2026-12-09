@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { describe, expect, it, vi } from 'vitest';
-import { renderCalendlyMock } from '../../src/scripts/calendly-mock';
+import { renderBookingMock } from '../../src/scripts/booking-mock';
 import { initBookACall } from '../../src/scripts/book-a-call';
 
 const TODAY = new Date(2026, 10, 24); // Tue 24 November 2026
@@ -8,11 +8,11 @@ const TODAY = new Date(2026, 10, 24); // Tue 24 November 2026
 function mockIn(title = 'Discovery call') {
   const box = document.createElement('div');
   document.body.replaceChildren(box);
-  renderCalendlyMock(box, { title, today: TODAY });
+  renderBookingMock(box, { title, today: TODAY });
   return box;
 }
 
-describe('Calendly stand-in mockup', () => {
+describe('booking calendar stand-in', () => {
   it('labels itself as a preview', () => {
     expect(mockIn().textContent).toMatch(/preview/i);
   });
@@ -52,7 +52,7 @@ describe('Calendly stand-in mockup', () => {
 });
 
 describe('book a call with the mockup switched on', () => {
-  it('shows the mockup instead of the fallback when an option has no Calendly link', () => {
+  it('shows the mockup instead of the fallback when an option has no booking link', () => {
     document.body.innerHTML = `
       <div data-booking data-mock="true">
         <div role="radiogroup">

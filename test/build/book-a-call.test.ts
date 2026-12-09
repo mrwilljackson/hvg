@@ -15,7 +15,7 @@ describe('book a call page', () => {
     expect(main).not.toMatch(/>\s*Reset\s*</);
   });
 
-  it('includes the fallback message for missing Calendly links', () => {
+  it('includes the fallback message for missing booking links', () => {
     expect(main).toContain('Online booking is opening soon');
   });
 
@@ -24,7 +24,7 @@ describe('book a call page', () => {
   });
 });
 
-describe('Calendly stand-in mockup', () => {
+describe('booking calendar stand-in', () => {
   it('is switched off in the production build', () => {
     expect(main).toContain('data-booking');
     expect(main).not.toContain('data-mock="true"');

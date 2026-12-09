@@ -37,8 +37,8 @@ describe('French pages and settings are translated', () => {
     it(key, async () => expectTranslated(await getPage(key, 'en'), await getPage(key, 'fr'), key));
   }
   it('settings', async () => {
-    const { calendly: _en, ...en } = await getTextSettings('en');
-    const { calendly: _fr, ...fr } = await getTextSettings('fr');
+    const { booking: _en, ...en } = await getTextSettings('en');
+    const { booking: _fr, ...fr } = await getTextSettings('fr');
     expectTranslated(en, fr, 'settings');
   });
 });

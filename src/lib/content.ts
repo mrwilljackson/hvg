@@ -131,7 +131,7 @@ function settingsDoc(store: ContentStore, id: string): Doc {
   return doc;
 }
 
-const calendly = (v: any) => ({
+const bookingLinks = (v: any) => ({
   coaching: strOrNull(v?.coaching),
   discovery: strOrNull(v?.discovery),
   facilitation: strOrNull(v?.facilitation),
@@ -151,7 +151,7 @@ export async function getSettings(store?: ContentStore): Promise<Settings> {
   const defaultFabric = slugOf(store, d.defaultFabric, { doc: d, field: 'defaultFabric' });
   return {
     defaultFabric: defaultFabric ?? '',
-    calendly: calendly(d.calendly),
+    booking: bookingLinks(d.booking),
     bookingFallback: str(d.bookingFallback),
     contactEmail: str(d.contactEmail),
     footer: footer(d.footer),
@@ -173,11 +173,11 @@ export type BookingLink = { url: string | null; fallback: boolean };
 type Links = Partial<Record<BookingOption, string | null | undefined>>;
 
 /**
- * The Calendly link for each booking option. French uses its own link where
+ * The Cal.com link for each booking option. French uses its own link where
  * Hannah has set one, else the English link marked as a fallback (the booking
  * box then says the calendar is in English).
  */
-export function mergeCalendly(en: Links, frLinks: Links | null): Record<BookingOption, BookingLink> {
+export function mergeBookingLinks(en: Links, frLinks: Links | null): Record<BookingOption, BookingLink> {
   const out = {} as Record<BookingOption, BookingLink>;
   for (const option of BOOKING_OPTIONS) {
     const english = en[option]?.trim() || null;
@@ -197,7 +197,7 @@ export async function getTextSettings(lang: Lang = 'en') {
   const settings = await getSettings(store);
   if (lang === 'en') {
     const { bookingFallback, footer, seo, blogCta } = settings;
-    return { bookingFallback, footer, seo, blogCta, ogImageAlt: settings.ogImage?.alt ?? '', calendly: mergeCalendly(settings.calendly, null) };
+    return { bookingFallback, footer, seo, blogCta, ogImageAlt: settings.ogImage?.alt ?? '', booking: mergeBookingLinks(settings.booking, null) };
   }
   const d = settingsDoc(store, 'settingsFr');
   return {
@@ -206,7 +206,7 @@ export async function getTextSettings(lang: Lang = 'en') {
     seo: seo(d.seo),
     blogCta: blogCta(d.blogCta),
     ogImageAlt: str(d.ogImageAlt) || settings.ogImage?.alt || '',
-    calendly: mergeCalendly(settings.calendly, calendly(d.calendly)),
+    booking: mergeBookingLinks(settings.booking, bookingLinks(d.booking)),
   };
 }
 

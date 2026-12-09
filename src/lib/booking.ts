@@ -19,10 +19,28 @@ export function parseBookingType(search: string): BookingOption {
 }
 
 /**
- * The stand-in Calendly calendar shows in the dev server, and in builds made
- * with PUBLIC_CALENDLY_MOCK=true (e.g. a preview deploy for Hannah). Never in
+ * The stand-in booking calendar shows in the dev server, and in builds made
+ * with PUBLIC_BOOKING_MOCK=true (e.g. a preview deploy for Hannah). Never in
  * a normal production build.
  */
-export function calendlyMockEnabled(env: { DEV?: boolean; PUBLIC_CALENDLY_MOCK?: string }): boolean {
-  return Boolean(env.DEV) || env.PUBLIC_CALENDLY_MOCK === 'true';
+export function bookingMockEnabled(env: { DEV?: boolean; PUBLIC_BOOKING_MOCK?: string }): boolean {
+  return Boolean(env.DEV) || env.PUBLIC_BOOKING_MOCK === 'true';
+}
+
+const CAL_HOSTS = new Set(['cal.com', 'www.cal.com', 'app.cal.com']);
+
+/**
+ * The part of a Cal.com booking link the embed needs: "hannah/discovery" from
+ * https://cal.com/hannah/discovery. Null for anything that isn't a Cal.com link.
+ */
+export function calLinkFrom(url: string): string | null {
+  let parsed: URL;
+  try {
+    parsed = new URL(url.trim());
+  } catch {
+    return null;
+  }
+  if (!CAL_HOSTS.has(parsed.hostname)) return null;
+  const path = parsed.pathname.replace(/^\/+|\/+$/g, '');
+  return path || null;
 }

@@ -17,7 +17,7 @@ export type RichText = PortableTextBlock[];
 export type Seo = { title: string; description: string };
 export type Button = { label: string; href: string | null; booking: BookingOption | 'none' };
 export type Card = { heading: string; body: string; button: Button };
-export type CalendlyLinks = Partial<Record<BookingOption, string | null>>;
+export type BookingLinks = Partial<Record<BookingOption, string | null>>;
 
 type Common = { seo: Seo; fabric: string | null };
 
@@ -77,7 +77,7 @@ export type PageKey = keyof PageData;
 
 export type Settings = {
   defaultFabric: string;
-  calendly: CalendlyLinks;
+  booking: BookingLinks;
   bookingFallback: string;
   contactEmail: string;
   footer: { websiteLabel: string; privacyLabel: string; termsLabel: string; companyDetails: string };

@@ -42,9 +42,9 @@ describe('blocks in French text', () => {
 describe('French booking box', () => {
   function mount() {
     document.body.innerHTML = `
-      <div data-booking data-failed-message="Le calendrier ne s'est pas chargé." data-failed-link="L'ouvrir sur Calendly">
-        <button type="button" role="radio" data-option="coaching" data-url="https://calendly.com/fr-c">c</button>
-        <button type="button" role="radio" data-option="discovery" data-url="https://calendly.com/en-d" data-english="true">d</button>
+      <div data-booking data-failed-message="Le calendrier ne s'est pas chargé." data-failed-link="L'ouvrir sur Cal.com">
+        <button type="button" role="radio" data-option="coaching" data-url="https://cal.com/fr-c">c</button>
+        <button type="button" role="radio" data-option="discovery" data-url="https://cal.com/en-d" data-english="true">d</button>
         <p data-english-note hidden>Le calendrier ci-dessous est en anglais.</p>
         <div data-embed></div>
         <p data-fallback hidden>Bientôt.</p>

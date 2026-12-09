@@ -1,6 +1,6 @@
 /**
- * Stand-in for the Calendly calendar, shown only in local and preview builds
- * while Hannah's Calendly links aren't set. Roughly the shape of Calendly's
+ * Stand-in for the Cal.com calendar, shown only in local and preview builds
+ * while Hannah's Cal.com links aren't set. Roughly the shape of Cal.com's
  * inline widget (event details, month grid, time slots) so the layout can be
  * judged. It books nothing.
  */
@@ -22,12 +22,12 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string,
   return node;
 }
 
-export function renderCalendlyMock(container: HTMLElement, { title, today = new Date(), duration = '30 min' }: MockOptions): void {
+export function renderBookingMock(container: HTMLElement, { title, today = new Date(), duration = '30 min' }: MockOptions): void {
   const start = new Date(today.getFullYear(), today.getMonth(), today.getDate());
   let month = new Date(start.getFullYear(), start.getMonth(), 1);
 
-  const root = el('div', { class: 'cal-mock', 'data-calendly-mock': '' });
-  const banner = el('p', { class: 'cal-mock__banner' }, 'Preview only: Hannah’s Calendly booking calendar will appear here.');
+  const root = el('div', { class: 'cal-mock', 'data-booking-mock': '' });
+  const banner = el('p', { class: 'cal-mock__banner' }, 'Preview only: Hannah’s Cal.com booking calendar will appear here.');
 
   const details = el('div', { class: 'cal-mock__details' });
   details.append(

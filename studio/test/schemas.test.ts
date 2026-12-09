@@ -163,3 +163,22 @@ describe('slug notes', () => {
     expect(note('testimonial')).not.toContain('blocks find it');
   });
 });
+
+import { calComLink } from '../schemas/settings';
+
+describe('booking links', () => {
+  it('are on Site settings and French settings, one per booking option', () => {
+    for (const t of ['settings', 'settingsFr']) {
+      expect(field(type(t), 'booking').fields.map((f: any) => f.name)).toEqual(['coaching', 'discovery', 'facilitation', 'consulting']);
+    }
+  });
+  it('accept an empty field or a Cal.com link', () => {
+    expect(calComLink(undefined)).toBe(true);
+    expect(calComLink('https://cal.com/hannah/discovery')).toBe(true);
+    expect(calComLink('https://app.cal.com/hannah/discovery')).toBe(true);
+  });
+  it('explain what to paste when the link is not a Cal.com one', () => {
+    expect(calComLink('https://calendly.com/hannah/discovery')).toMatch(/cal\.com\//);
+    expect(calComLink('https://cal.com/')).toMatch(/cal\.com\//);
+  });
+});

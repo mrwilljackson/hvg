@@ -1,11 +1,11 @@
-import { parseBookingType } from '../lib/booking';
-import { renderCalendlyMock } from './calendly-mock';
+import { calLinkFrom, parseBookingType } from '../lib/booking';
+import { renderBookingMock } from './booking-mock';
 
 export type Embed = (url: string, container: HTMLElement) => void;
 
 /**
- * Booking box: four radio cards. Selecting one shows that option's Calendly
- * calendar, or the fallback message when no Calendly link is set yet. With
+ * Booking box: four radio cards. Selecting one shows that option's Cal.com
+ * calendar, or the fallback message when no booking link is set yet. With
  * data-mock="true" on the root (local and preview builds only), a missing
  * link shows a stand-in calendar instead of the fallback.
  */
@@ -33,7 +33,7 @@ export function initBookACall(root: HTMLElement, search: string, embed: Embed): 
     if (url) embed(url, container);
     else if (mock) {
       const title = radio.querySelector('.option__label')?.textContent?.trim() || radio.textContent?.trim() || '';
-      renderCalendlyMock(container, { title });
+      renderBookingMock(container, { title });
     }
   };
 
@@ -53,55 +53,85 @@ export function initBookACall(root: HTMLElement, search: string, embed: Embed): 
   if (new URLSearchParams(search).has('type')) root.scrollIntoView?.({ block: 'start' });
 }
 
+type CalApi = ((...args: unknown[]) => void) & { q?: unknown[][]; ns?: Record<string, unknown>; loaded?: boolean };
+
 declare global {
   interface Window {
-    Calendly?: { initInlineWidget(options: { url: string; parentElement: HTMLElement }): void };
+    Cal?: CalApi;
   }
 }
 
-const loadCalendlyScript = (): Promise<void> =>
+/** The site teal, so the calendar's buttons and selected day match the page. */
+const BRAND = '#01b5b8';
+
+/**
+ * Loads Cal.com's embed script. Calls made before it arrives wait in Cal.q,
+ * as in Cal.com's own snippet; the script then works through them.
+ */
+const loadCalScript = (): Promise<void> =>
   new Promise((resolve, reject) => {
+    if (!window.Cal) {
+      const cal: CalApi = (...args: unknown[]) => cal.q!.push(args);
+      cal.q = [];
+      cal.ns = {};
+      cal.loaded = true;
+      window.Cal = cal;
+    }
     const script = document.createElement('script');
-    script.src = 'https://assets.calendly.com/assets/external/widget.js';
+    script.src = 'https://app.cal.com/embed/embed.js';
     script.async = true;
     script.onload = () => resolve();
-    script.onerror = () => reject(new Error('Calendly failed to load'));
+    script.onerror = () => reject(new Error('Cal.com failed to load'));
     document.head.append(script);
   });
 
-/** A link to open the calendar on Calendly, for when the widget can't be shown. */
-function showCalendlyLink(url: string, container: HTMLElement): void {
+/** A link to open the booking page on Cal.com, for when the calendar can't be shown. */
+function showBookingLink(url: string, container: HTMLElement): void {
   const p = document.createElement('p');
   const a = document.createElement('a');
   a.href = url;
   // The wording comes from the booking box, so it follows the page language
   const words = container.closest<HTMLElement>('[data-booking]')?.dataset;
-  a.textContent = words?.failedLink ?? 'Open it on Calendly';
+  a.textContent = words?.failedLink ?? 'Open it on Cal.com';
   p.append(`${words?.failedMessage ?? "The booking calendar didn't load."} `, a, '.');
   container.replaceChildren(p);
 }
 
 /**
- * Loads Calendly's widget script once, then renders an inline calendar.
- * If the visitor picks another card while the script is loading, only the
- * latest choice is rendered.
+ * Loads Cal.com's embed script once, sets it up in the site's colours, then
+ * shows the chosen event's calendar inline. If the visitor picks another card
+ * while the script is loading, only the latest choice is shown. A link that
+ * isn't a Cal.com one, or a script that won't load, shows a plain link instead.
  */
-export function createCalendlyEmbed(load: () => Promise<void> = loadCalendlyScript): Embed {
+export function createCalEmbed(load: () => Promise<void> = loadCalScript): Embed {
   let script: Promise<void> | undefined;
   let latest = 0;
   return (url, container) => {
     const request = ++latest;
-    script ??= load();
+    const calLink = calLinkFrom(url);
+    if (!calLink) {
+      showBookingLink(url, container);
+      return;
+    }
+    if (!script) {
+      script = load().then(() => {
+        if (!window.Cal) throw new Error('Cal.com unavailable');
+        window.Cal('init', { origin: 'https://app.cal.com' });
+        window.Cal('ui', { theme: 'light', cssVarsPerTheme: { light: { 'cal-brand': BRAND } }, hideEventTypeDetails: false, layout: 'month_view' });
+      });
+    }
     script
       .then(() => {
         if (request !== latest) return;
-        if (!window.Calendly) throw new Error('Calendly unavailable');
-        window.Calendly.initInlineWidget({ url, parentElement: container });
+        const target = document.createElement('div');
+        target.className = 'booking__cal';
+        container.replaceChildren(target);
+        window.Cal!('inline', { elementOrSelector: target, calLink, config: { layout: 'month_view' } });
       })
       .catch(() => {
-        if (request === latest) showCalendlyLink(url, container);
+        if (request === latest) showBookingLink(url, container);
       });
   };
 }
 
-export const calendlyEmbed: Embed = createCalendlyEmbed();
+export const calEmbed: Embed = createCalEmbed();

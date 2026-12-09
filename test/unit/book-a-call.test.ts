@@ -3,9 +3,9 @@ import { describe, expect, it, vi } from 'vitest';
 import { initBookACall } from '../../src/scripts/book-a-call';
 
 const URLS: Record<string, string> = {
-  coaching: 'https://calendly.com/x/coaching',
-  discovery: 'https://calendly.com/x/discovery',
-  facilitation: 'https://calendly.com/x/facilitation',
+  coaching: 'https://cal.com/x/coaching',
+  discovery: 'https://cal.com/x/discovery',
+  facilitation: 'https://cal.com/x/facilitation',
   consulting: '',
 };
 
@@ -79,7 +79,7 @@ describe('book a call', () => {
   });
 });
 
-import { createCalendlyEmbed } from '../../src/scripts/book-a-call';
+import { createCalEmbed } from '../../src/scripts/book-a-call';
 
 function deferred() {
   let resolve!: () => void;
@@ -88,36 +88,78 @@ function deferred() {
   return { promise, resolve, reject };
 }
 const flush = () => new Promise((r) => setTimeout(r, 0));
+const inlineCalls = (cal: ReturnType<typeof vi.fn>) => cal.mock.calls.filter((c) => c[0] === 'inline');
 
-describe('Calendly embed', () => {
+describe('Cal.com embed', () => {
+  it('shows the calendar inline for the event in the link', async () => {
+    const cal = vi.fn();
+    (window as any).Cal = cal;
+    const embed = createCalEmbed(() => Promise.resolve());
+    const box = document.createElement('div');
+    embed('https://cal.com/hannah/discovery', box);
+    await flush();
+    const [[, options]] = inlineCalls(cal);
+    expect(options.calLink).toBe('hannah/discovery');
+    expect(options.elementOrSelector).toBe(box.firstElementChild);
+    expect(options.config).toMatchObject({ layout: 'month_view' });
+  });
+
+  it('sets up Cal.com once, in the site teal, however many calendars are shown', async () => {
+    const cal = vi.fn();
+    (window as any).Cal = cal;
+    const embed = createCalEmbed(() => Promise.resolve());
+    const box = document.createElement('div');
+    embed('https://cal.com/hannah/coaching', box);
+    await flush();
+    embed('https://cal.com/hannah/discovery', box);
+    await flush();
+    expect(cal.mock.calls.filter((c) => c[0] === 'init')).toHaveLength(1);
+    const ui = cal.mock.calls.filter((c) => c[0] === 'ui');
+    expect(ui).toHaveLength(1);
+    expect(ui[0][1]).toMatchObject({ theme: 'light', cssVarsPerTheme: { light: { 'cal-brand': '#01b5b8' } } });
+    expect(inlineCalls(cal)).toHaveLength(2);
+  });
+
+  it('replaces the previous calendar rather than adding a second one', async () => {
+    (window as any).Cal = vi.fn();
+    const embed = createCalEmbed(() => Promise.resolve());
+    const box = document.createElement('div');
+    embed('https://cal.com/hannah/coaching', box);
+    await flush();
+    embed('https://cal.com/hannah/discovery', box);
+    await flush();
+    expect(box.children).toHaveLength(1);
+  });
+
   it('only shows the most recently chosen calendar when cards change while loading', async () => {
     const load = deferred();
-    const init = vi.fn();
-    (window as any).Calendly = { initInlineWidget: init };
-    const embed = createCalendlyEmbed(() => load.promise);
+    const cal = vi.fn();
+    (window as any).Cal = cal;
+    const embed = createCalEmbed(() => load.promise);
     const box = document.createElement('div');
-    embed('https://calendly.com/x/coaching', box);
-    embed('https://calendly.com/x/discovery', box);
+    embed('https://cal.com/hannah/coaching', box);
+    embed('https://cal.com/hannah/discovery', box);
     load.resolve();
     await flush();
-    expect(init).toHaveBeenCalledTimes(1);
-    expect(init).toHaveBeenCalledWith({ url: 'https://calendly.com/x/discovery', parentElement: box });
+    expect(inlineCalls(cal).map((c) => c[1].calLink)).toEqual(['hannah/discovery']);
   });
 
-  it('shows a link to Calendly when the widget is unavailable after loading', async () => {
-    delete (window as any).Calendly;
-    const embed = createCalendlyEmbed(() => Promise.resolve());
+  it('shows a link to the booking page when the script fails to load', async () => {
+    const embed = createCalEmbed(() => Promise.reject(new Error('blocked')));
     const box = document.createElement('div');
-    embed('https://calendly.com/x/coaching', box);
+    embed('https://cal.com/hannah/coaching', box);
     await flush();
-    expect(box.querySelector('a')?.getAttribute('href')).toBe('https://calendly.com/x/coaching');
+    expect(box.querySelector('a')?.getAttribute('href')).toBe('https://cal.com/hannah/coaching');
+    expect(box.textContent).toContain('Open it on Cal.com');
   });
 
-  it('shows a link to Calendly when the script fails to load', async () => {
-    const embed = createCalendlyEmbed(() => Promise.reject(new Error('blocked')));
+  it('shows a link, without loading Cal.com, when the link is not a Cal.com one', async () => {
+    const load = vi.fn(() => Promise.resolve());
+    const embed = createCalEmbed(load);
     const box = document.createElement('div');
-    embed('https://calendly.com/x/coaching', box);
+    embed('https://calendly.com/hannah/coaching', box);
     await flush();
-    expect(box.querySelector('a')?.getAttribute('href')).toBe('https://calendly.com/x/coaching');
+    expect(load).not.toHaveBeenCalled();
+    expect(box.querySelector('a')?.getAttribute('href')).toBe('https://calendly.com/hannah/coaching');
   });
 });

@@ -1,19 +1,28 @@
 import { defineField, defineType } from 'sanity';
 import { blogCta, photo, seo, str, txt } from './fields';
 
-const url = (name: string, title: string) => defineField({ name, title, type: 'url' });
+const CAL_LINK = /^https:\/\/(www\.|app\.)?cal\.com\/[^/?#\s]+/;
 
-const calendly = (title: string, description: string) =>
+/** A booking link must be a Cal.com event link, so the site can show its calendar. */
+export function calComLink(value: string | undefined): true | string {
+  if (!value || CAL_LINK.test(value.trim())) return true;
+  return 'Paste the Cal.com link for this booking type, like https://cal.com/your-name/discovery-call';
+}
+
+const link = (name: string, title: string) =>
+  defineField({ name, title, type: 'url', validation: (rule) => rule.custom(calComLink) });
+
+const booking = (title: string, description: string) =>
   defineField({
-    name: 'calendly',
+    name: 'booking',
     title,
     description,
     type: 'object',
     fields: [
-      url('coaching', 'Coaching'),
-      url('discovery', 'Discovery call'),
-      url('facilitation', 'Facilitation'),
-      url('consulting', 'Consulting'),
+      link('coaching', 'Coaching'),
+      link('discovery', 'Discovery call'),
+      link('facilitation', 'Facilitation'),
+      link('consulting', 'Consulting'),
     ],
   });
 
@@ -42,7 +51,10 @@ export const settings = defineType({
       to: [{ type: 'fabric' }],
       validation: (rule) => rule.required(),
     }),
-    calendly('Calendly booking links', 'The Calendly link for each booking option.'),
+    booking(
+      'Cal.com booking links',
+      "The Cal.com link for each booking option, from the event type's Copy link button. Leave one empty to show the message below instead of a calendar.",
+    ),
     txt('bookingFallback', 'Message when a booking link is missing'),
     str('contactEmail', 'Contact email'),
     footer(),
@@ -57,8 +69,8 @@ export const settingsFr = defineType({
   title: 'French settings',
   type: 'document',
   fields: [
-    calendly(
-      'French Calendly booking links',
+    booking(
+      'French Cal.com booking links',
       'Links to French versions of the booking types. Leave one empty to use the English calendar for that option; the booking page then says the calendar is in English.',
     ),
     txt('bookingFallback', 'Message when a booking link is missing'),

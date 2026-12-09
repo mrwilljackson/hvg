@@ -1,6 +1,6 @@
 ---
 import type { ImageMetadata } from 'astro';
-import { calendlyMockEnabled, type BookingOption } from '../lib/booking';
+import { bookingMockEnabled, type BookingOption } from '../lib/booking';
 import type { BookingLink } from '../lib/content';
 import { t as i18n, type Lang } from '../lib/i18n';
 import coachingIcon from '../assets/icons/coaching.png';
@@ -12,14 +12,14 @@ interface Props {
   heading?: string | null;
   optionsHeading?: string | null;
   options: readonly { option: BookingOption; label: string; sublabel?: string | null }[];
-  calendly: Partial<Record<BookingOption, BookingLink>>;
+  links: Partial<Record<BookingOption, BookingLink>>;
   fallback?: string | null;
   contactEmail?: string | null;
   lang?: Lang;
 }
-const { heading, optionsHeading, options, calendly, fallback, contactEmail, lang = 'en' } = Astro.props;
+const { heading, optionsHeading, options, links, fallback, contactEmail, lang = 'en' } = Astro.props;
 const words = i18n(lang);
-const mock = calendlyMockEnabled(import.meta.env);
+const mock = bookingMockEnabled(import.meta.env);
 
 // Icons supplied by the designer (source/icons/), trimmed to 192px squares.
 // Used as CSS masks so their colour follows the card's state.
@@ -48,8 +48,8 @@ const ICONS: Record<BookingOption, ImageMetadata> = {
         aria-checked="false"
         class="option"
         data-option={option}
-        data-url={calendly[option]?.url ?? ''}
-        data-english={calendly[option]?.fallback ? 'true' : undefined}
+        data-url={links[option]?.url ?? ''}
+        data-english={links[option]?.fallback ? 'true' : undefined}
       >
         <span class="option__icon" aria-hidden="true" style={`--icon: url(${ICONS[option].src})`}></span>
         <span class="option__label">{label}</span>
@@ -67,9 +67,9 @@ const ICONS: Record<BookingOption, ImageMetadata> = {
 </div>
 
 <script>
-  import { calendlyEmbed, initBookACall } from '../scripts/book-a-call';
+  import { calEmbed, initBookACall } from '../scripts/book-a-call';
   const root = document.querySelector<HTMLElement>('[data-booking]');
-  if (root) initBookACall(root, window.location.search, calendlyEmbed);
+  if (root) initBookACall(root, window.location.search, calEmbed);
 </script>
 
 <style>
@@ -123,8 +123,9 @@ const ICONS: Record<BookingOption, ImageMetadata> = {
   .booking__embed { margin-top: var(--space-4); }
   .booking__embed:not(:has(.cal-mock)) { min-height: 700px; }
   .booking__embed[hidden] { display: none; }
-  .booking__embed :global(.calendly-inline-widget),
-  .booking__embed :global(iframe) { width: 100%; min-height: 700px; border: 0; }
+  /* Cal.com's calendar: an iframe that sets its own height once loaded */
+  .booking__embed :global(.booking__cal) { width: 100%; min-height: 700px; }
+  .booking__embed :global(iframe) { width: 100%; border: 0; }
   .booking__fallback {
     margin: var(--space-4) 0;
     padding: var(--space-3);
@@ -134,9 +135,9 @@ const ICONS: Record<BookingOption, ImageMetadata> = {
   }
   .booking__band { margin: var(--space-4) calc(-1 * var(--booking-pad)) 0; }
 
-  /* Stand-in Calendly calendar (local/preview only). Built by a script, so :global. */
+  /* Stand-in booking calendar (local/preview only). Built by a script, so :global. */
   .booking__embed :global(.cal-mock) {
-    --cal-accent: #0069ff; /* Calendly's default blue; Hannah may be able to change it */
+    --cal-accent: var(--teal); /* the embed is set to the site teal too */
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     border: 1px solid #e3e3e8;

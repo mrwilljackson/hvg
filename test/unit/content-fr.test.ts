@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getFaqs, getPage, getTestimonials, getTextSettings, mergeCalendly, pageSource } from '../../src/lib/content';
+import { getFaqs, getPage, getTestimonials, getTextSettings, mergeBookingLinks, pageSource } from '../../src/lib/content';
 
 describe('reading French content', () => {
   it('reads the French copy of a page', async () => {
@@ -22,27 +22,27 @@ describe('reading French content', () => {
   it('reads the French text settings', async () => {
     const s = await getTextSettings('fr');
     expect(s.footer).toBeTruthy();
-    expect(Object.keys(s.calendly).sort()).toEqual(['coaching', 'consulting', 'discovery', 'facilitation']);
+    expect(Object.keys(s.booking).sort()).toEqual(['coaching', 'consulting', 'discovery', 'facilitation']);
   });
 });
 
 describe('French booking links', () => {
-  const en = { coaching: 'https://calendly.com/en-c', discovery: 'https://calendly.com/en-d', facilitation: null, consulting: 'https://calendly.com/en-k' };
+  const en = { coaching: 'https://cal.com/en-c', discovery: 'https://cal.com/en-d', facilitation: null, consulting: 'https://cal.com/en-k' };
 
   it('uses the French link where there is one', () => {
-    const fr = { coaching: 'https://calendly.com/fr-c', discovery: '', facilitation: null, consulting: null };
-    const merged = mergeCalendly(en, fr);
-    expect(merged.coaching).toEqual({ url: 'https://calendly.com/fr-c', fallback: false });
+    const fr = { coaching: 'https://cal.com/fr-c', discovery: '', facilitation: null, consulting: null };
+    const merged = mergeBookingLinks(en, fr);
+    expect(merged.coaching).toEqual({ url: 'https://cal.com/fr-c', fallback: false });
   });
 
   it('falls back to the English link, and says so, where there is none', () => {
-    const merged = mergeCalendly(en, { coaching: null, discovery: '', facilitation: null, consulting: null });
-    expect(merged.discovery).toEqual({ url: 'https://calendly.com/en-d', fallback: true });
+    const merged = mergeBookingLinks(en, { coaching: null, discovery: '', facilitation: null, consulting: null });
+    expect(merged.discovery).toEqual({ url: 'https://cal.com/en-d', fallback: true });
     expect(merged.facilitation).toEqual({ url: null, fallback: false });
   });
 
   it('never marks English links as a fallback', () => {
-    const merged = mergeCalendly(en, null);
-    expect(merged.coaching).toEqual({ url: 'https://calendly.com/en-c', fallback: false });
+    const merged = mergeBookingLinks(en, null);
+    expect(merged.coaching).toEqual({ url: 'https://cal.com/en-c', fallback: false });
   });
 });

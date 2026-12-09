@@ -134,10 +134,12 @@ Quote and FAQ blocks only offer items in the same language as the document. Crea
 | Page heading | The headline |
 | Heading inside the booking box | The heading at the top of the white booking box |
 | Label above the options | The small label above the option buttons |
-| Booking options | One button per option, in the order listed. Each has a Booking option (which Calendly link it opens), a Title and Small text under the title. |
+| Booking options | One button per option, in the order listed. Each has a Booking option (which Cal.com link it opens), a Title and Small text under the title. |
 | Show a review on this page | A quote under the booking box |
 
-The booking box loads the Calendly calendar for the selected option. The calendar links come from Site settings (English) or French settings (French). If a link is missing or the calendar fails to load, the box shows "Message when a booking link is missing", followed by the "Contact email" from Site settings.
+The booking box loads the Cal.com calendar for the selected option. The calendar links come from Site settings (English) or French settings (French). If a link is missing, the box shows "Message when a booking link is missing", followed by the "Contact email" from Site settings. If the calendar fails to load, the box shows a link to open the booking page on Cal.com instead.
+
+To get a link, open the event type in Cal.com and use Copy link. It looks like `https://cal.com/your-name/discovery-call`. The Studio refuses a link that isn't a Cal.com one. The calendar on the site takes the site's teal colour. It carries Cal.com's branding, which only a paid Cal.com plan removes.
 
 A link to this page can pre-select an option, such as `/book-a-call?type=coaching`. Buttons do this through their "Booking option" field.
 
@@ -243,7 +245,7 @@ Fabrics are shared by both languages. Pages choose one under "Page fabric", and 
 | Field | Where it's used |
 |---|---|
 | Default fabric | The fabric for any page with no fabric of its own, and for the blog. Required. |
-| Calendly booking links: Coaching, Discovery call, Facilitation, Consulting | The calendar each booking option opens on the English Book a call page. These are also the fallback for French when a French link is empty. |
+| Cal.com booking links: Coaching, Discovery call, Facilitation, Consulting | The calendar each booking option opens on the English Book a call page. These are also the fallback for French when a French link is empty. |
 | Message when a booking link is missing | Shown in the English booking box when a calendar can't be shown |
 | Contact email | Shown after that message as a mail link, in both languages |
 | Footer: Website address shown in the footer, Privacy link text, Terms link text, Legal notice link text | The English footer. The three link texts are the links along the bottom, left to right. "Legal notice link text" is usually the registered company details, and always links to the Legal notice page. Empty link texts fall back to "privacy policy", "terms of use" and "legal notice". |
@@ -255,7 +257,7 @@ Fabrics are shared by both languages. Pages choose one under "Page fabric", and 
 
 | Field | Where it's used |
 |---|---|
-| French Calendly booking links | The French calendars. Leave one empty to use the English calendar for that option. The French booking page then says the calendar is in English. |
+| French Cal.com booking links | The French calendars. Leave one empty to use the English calendar for that option. The French booking page then says the calendar is in English. |
 | Message when a booking link is missing | The French version of the message |
 | Footer | The French footer |
 | Book a call box on the blog | The French blog box |
