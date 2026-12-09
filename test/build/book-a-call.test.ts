@@ -19,6 +19,12 @@ describe('book a call page', () => {
     expect(main).toContain('Online booking is opening soon');
   });
 
+  it('has no fabric band along the bottom of the booking box', () => {
+    const box = main.match(/<div class="booking[^"]*"[^>]*data-booking[\s\S]*?(?=<script|<\/main>)/)?.[0] ?? '';
+    expect(box).toContain('data-embed');
+    expect(box).not.toContain('fabric-band');
+  });
+
   it('rotates through every quote except the home feature', async () => {
     expect(embeddedPool(main)).toHaveLength(await otherPoolSize());
   });
