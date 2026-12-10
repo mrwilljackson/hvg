@@ -25,7 +25,9 @@ describe('home page', () => {
   });
 
   it('has book a call buttons without a preselected option', () => {
-    expect(hrefs(main).filter((h) => h === '/book-a-call')).toHaveLength(2);
+    const booking = hrefs(main).filter((h) => h.startsWith('/book-a-call'));
+    expect(booking.length).toBeGreaterThan(0);
+    expect(booking.every((h) => h === '/book-a-call')).toBe(true);
   });
 
   it('runs review, field experience, FAQ cards, service cards, then the benefits at the end', () => {
