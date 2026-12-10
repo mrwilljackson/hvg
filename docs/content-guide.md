@@ -113,7 +113,7 @@ Quote and FAQ blocks only offer items in the same language as the document. Crea
 | Heading, first line / Heading, second line | The large headline at the top, over two lines |
 | Introduction: Photo, Opening paragraph (bold), Text, Button | The first block under the headline: the photo on the left, the bold paragraph, the text and a button |
 | Show a review on this page | A quote from the "Home page feature" reviews, under the introduction |
-| Field experience section: Photo, Heading, Opening paragraph, Text, Button | A panel with the photo on the right, under the review |
+| Field experience section: Photo, Heading, Opening paragraph, Text, Button | A panel with the photo on the right, under the review. The book a call box from Site settings follows it. |
 | Cards under the field experience section | Orange cards in pairs, under the field experience panel. Each has a heading, text and a button. |
 | Consulting and facilitation cards | Large orange cards in pairs, under the other cards |
 | "Benefit from my experiences" section: Heading, Lines | A centred heading followed by short lines in teal. The lines cycle through three sizes in order: small, large, medium. This is the last section on the page, just above the footer. |
@@ -224,7 +224,7 @@ Ticking or unticking a box moves a review between the first three lists. In thos
 | Cover photo (optional): Cover photo, Description of the photo | The photo at the top of the post and on its card. Without one, the post has no top photo, and its card shows the page fabric instead. |
 | Post | The body, in rich text |
 
-Every post ends with a "book a call" box, taken from "Book a call box on the blog" in settings. The same box sits at the bottom of the blog page.
+Every post ends with a "book a call" box, taken from "Book a call box (blog and home page)" in settings. The same box sits at the bottom of the blog page, and on the home page under the field experience panel.
 
 On a post with no linked version in the other language, the language switch goes to the other language's blog page.
 
@@ -249,7 +249,7 @@ Fabrics are shared by both languages. Pages choose one under "Page fabric", and 
 | Message when a booking link is missing | Shown in the English booking box when a calendar can't be shown |
 | Contact email | Shown after that message as a mail link, in both languages |
 | Footer: Website address shown in the footer, Privacy link text, Terms link text, Legal notice link text | The English footer. The three link texts are the links along the bottom, left to right. "Legal notice link text" is usually the registered company details, and always links to the Legal notice page. Empty link texts fall back to "privacy policy", "terms of use" and "legal notice". |
-| Book a call box on the blog: Text, Button text | The box at the end of every English post and the bottom of the English blog page |
+| Book a call box (blog and home page): Text, Button text | The box at the end of every English post, the bottom of the English blog page, and the English home page under the field experience panel |
 | Search engines: Page title, Short description | The default title and description for English pages that have none of their own |
 | Image shown when the site is shared on social media | The preview image when any page is shared on social media or in a message, for both languages. It has a required description. |
 
@@ -260,7 +260,7 @@ Fabrics are shared by both languages. Pages choose one under "Page fabric", and 
 | French Cal.com booking links | The French calendars. Leave one empty to use the English calendar for that option. The French booking page then says the calendar is in English. |
 | Message when a booking link is missing | The French version of the message |
 | Footer | The French footer |
-| Book a call box on the blog | The French blog box |
+| Book a call box (blog and home page) | The French book a call box, in the same three places |
 | Search engines | The default French title and description |
 | Description of the sharing image | The French description of the sharing image chosen in Site settings |
 

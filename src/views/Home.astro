@@ -4,9 +4,10 @@ import Hero from '../components/Hero.astro';
 import PhotoText from '../components/PhotoText.astro';
 import Card from '../components/Card.astro';
 import TestimonialPanel from '../components/TestimonialPanel.astro';
-import { getPage, getTestimonials } from '../lib/content';
+import { getPage, getTestimonials, getTextSettings } from '../lib/content';
+import { bookCallHtml } from '../lib/rich-text';
 import { testimonialPools } from '../lib/testimonials';
-import type { Lang } from '../lib/i18n';
+import { t, type Lang } from '../lib/i18n';
 
 interface Props {
   lang: Lang;
@@ -15,6 +16,8 @@ const { lang } = Astro.props;
 
 const home = await getPage('home', lang);
 const pools = testimonialPools(await getTestimonials(lang));
+// The same book a call box as on the blog, with the same text from the settings
+const cta = (await getTextSettings(lang)).blogCta;
 ---
 <BaseLayout seo={home.seo} fabric={home.fabric} lang={lang} route="home">
   <Hero class="hero--home" line1={home.heroLine1} line2={home.heroLine2} overlap />
@@ -62,6 +65,16 @@ const pools = testimonialPools(await getTestimonials(lang));
 
   <section class="section">
     <div class="container">
+      <div class="grid home-cta">
+        <div class="center-10">
+          <Fragment set:html={bookCallHtml({ text: cta?.text ?? '', buttonLabel: cta?.buttonLabel || t(lang).bookACall, booking: 'discovery' }, lang)} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
       <hr class="rule" />
       <div class="pairs cards home-pair-inset">
         {home.cards.map((card) => (
@@ -95,6 +108,7 @@ const pools = testimonialPools(await getTestimonials(lang));
 
 <style>
   .home-intro { padding-top: 0; }
+  .home-cta :global(.rt-cta) { margin-block: 0; }
   /* Home only: the intro photo sits one column in from the left (columns 2–6) */
   @media (min-width: 768px) {
     .home-intro .container :global(.photo-text--overlap.photo-text--left .photo-text__photo) { grid-column: 2 / span 5; }

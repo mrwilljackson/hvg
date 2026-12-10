@@ -149,11 +149,11 @@ export const card = (title: string) =>
     preview: { select: { title: 'heading' } },
   });
 
-/** The box at the end of each blog post and the blog page. */
+/** The book a call box at the end of each blog post, the blog page, and on the home page. */
 export const blogCta = () =>
   defineField({
     name: 'blogCta',
-    title: 'Book a call box on the blog',
+    title: 'Book a call box (blog and home page)',
     type: 'object',
     fields: [txt('text', 'Text'), str('buttonLabel', 'Button text')],
   });

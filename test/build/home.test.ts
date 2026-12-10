@@ -24,17 +24,28 @@ describe('home page', () => {
     expect(links).toContain('/facilitation');
   });
 
-  it('has book a call buttons without a preselected option', () => {
-    const booking = hrefs(main).filter((h) => h.startsWith('/book-a-call'));
+  it('has book a call buttons without a preselected option, outside the book a call box', () => {
+    const outside = main.replace(/<aside class="rt-cta[\s\S]*?<\/aside>/g, '');
+    const booking = hrefs(outside).filter((h) => h.startsWith('/book-a-call'));
     expect(booking.length).toBeGreaterThan(0);
     expect(booking.every((h) => h === '/book-a-call')).toBe(true);
   });
 
-  it('runs review, field experience, FAQ cards, service cards, then the benefits at the end', () => {
+  it('shows the book a call box from the blog straight after the field experience panel', () => {
+    const at = (marker: string) => main.indexOf(marker);
+    const box = main.match(/<aside class="rt-cta[\s\S]*?<\/aside>/)?.[0] ?? '';
+    expect(box).toContain('Interested to journey together?');
+    expect(hrefs(box)).toEqual(['/book-a-call?type=discovery']);
+    expect(at('class="rt-cta')).toBeGreaterThan(at('class="home-experience'));
+    expect(at('class="rt-cta')).toBeLessThan(at('href="/faq"'));
+  });
+
+  it('runs review, field experience, book a call box, FAQ cards, service cards, then the benefits at the end', () => {
     const at = (marker: string) => main.indexOf(marker);
     const order = [
       at('class="testimonial'),
       at('class="home-experience'),
+      at('class="rt-cta'),
       at('href="/faq"'),
       at('href="/consulting"'),
       at('class="benefits__heading'),
