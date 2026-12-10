@@ -57,6 +57,10 @@ describe('home page', () => {
     expect(main.slice(at('class="benefits__lines')).match(/<section/g)).toBeNull();
   });
 
+  it('puts a rule above the book a call box, as above every other section', () => {
+    expect(main).toMatch(/<hr class="rule"[^>]*>\s*<div class="grid home-cta/);
+  });
+
   it('keeps the field experience panel to the middle ten columns, like the review and book a call box', () => {
     expect(main).toMatch(/<div class="grid home-experience[^"]*"[^>]*>\s*<div class="center-10[^"]*"[^>]*>\s*<div class="photo-text/);
   });

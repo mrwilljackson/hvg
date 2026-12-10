@@ -67,6 +67,7 @@ const cta = (await getTextSettings(lang)).blogCta;
 
   <section class="section">
     <div class="container">
+      <hr class="rule" />
       <div class="grid home-cta">
         <div class="center-10">
           <Fragment set:html={bookCallHtml({ text: cta?.text ?? '', buttonLabel: cta?.buttonLabel || t(lang).bookACall, booking: 'discovery' }, lang)} />
