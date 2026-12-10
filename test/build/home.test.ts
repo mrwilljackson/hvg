@@ -36,7 +36,7 @@ describe('home page', () => {
     const box = main.match(/<aside class="rt-cta[\s\S]*?<\/aside>/)?.[0] ?? '';
     expect(box).toContain('Interested to journey together?');
     expect(hrefs(box)).toEqual(['/book-a-call?type=discovery']);
-    expect(at('class="rt-cta')).toBeGreaterThan(at('class="home-experience'));
+    expect(at('class="rt-cta')).toBeGreaterThan(at('home-experience'));
     expect(at('class="rt-cta')).toBeLessThan(at('href="/faq"'));
   });
 
@@ -44,7 +44,7 @@ describe('home page', () => {
     const at = (marker: string) => main.indexOf(marker);
     const order = [
       at('class="testimonial'),
-      at('class="home-experience'),
+      at('home-experience'),
       at('class="rt-cta'),
       at('href="/faq"'),
       at('href="/consulting"'),
@@ -55,6 +55,10 @@ describe('home page', () => {
     expect([...order].sort((a, b) => a - b)).toEqual(order);
     // Nothing else comes after the benefits lines
     expect(main.slice(at('class="benefits__lines')).match(/<section/g)).toBeNull();
+  });
+
+  it('keeps the field experience panel to the middle ten columns, like the review and book a call box', () => {
+    expect(main).toMatch(/<div class="grid home-experience[^"]*"[^>]*>\s*<div class="center-10[^"]*"[^>]*>\s*<div class="photo-text/);
   });
 
   it('shows the intro and experience photos as optimised images', () => {

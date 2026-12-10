@@ -49,16 +49,18 @@ const cta = (await getTextSettings(lang)).blogCta;
   <section class="section">
     <div class="container">
       <hr class="rule" />
-      <div class="home-experience">
-        <PhotoText
-          photo={home.experience.photo}
-          side="right"
-          heading={home.experience.heading}
-          lead={home.experience.lead}
-          body={home.experience.body}
-          button={home.experience.button}
-          panel
-        />
+      <div class="grid home-experience">
+        <div class="center-10">
+          <PhotoText
+            photo={home.experience.photo}
+            side="right"
+            heading={home.experience.heading}
+            lead={home.experience.lead}
+            body={home.experience.body}
+            button={home.experience.button}
+            panel
+          />
+        </div>
       </div>
     </div>
   </section>
