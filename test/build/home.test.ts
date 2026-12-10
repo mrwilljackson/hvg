@@ -57,6 +57,11 @@ describe('home page', () => {
     expect(main.slice(at('class="benefits__lines')).match(/<section/g)).toBeNull();
   });
 
+  it('marks the benefits section as the last one, so it adds no space above the footer', () => {
+    expect(main).toMatch(/<section class="section home-benefits[^"]*"[^>]*>\s*<div class="container[^"]*"[^>]*>\s*<hr class="rule"[^>]*>\s*<h2 class="benefits__heading/);
+    expect(page('/')).toMatch(/\.home-benefits\[[^\]]+\]\{padding-bottom:0\}|\.home-benefits\[[^\]]+\] \{\s*padding-bottom:\s*0/);
+  });
+
   it('puts a rule above the book a call box, as above every other section', () => {
     expect(main).toMatch(/<hr class="rule"[^>]*>\s*<div class="grid home-cta/);
   });

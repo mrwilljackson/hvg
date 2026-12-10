@@ -99,7 +99,7 @@ const cta = (await getTextSettings(lang)).blogCta;
     </div>
   </section>
 
-  <section class="section">
+  <section class="section home-benefits">
     <div class="container">
       <hr class="rule" />
       {home.benefits.heading && <h2 class="benefits__heading">{home.benefits.heading}</h2>}
@@ -113,6 +113,8 @@ const cta = (await getTextSettings(lang)).blogCta;
 <style>
   .home-intro { padding-top: 0; }
   .home-cta :global(.rt-cta) { margin-block: 0; }
+  /* The last section: the footer's own top margin gives the space below it */
+  .home-benefits { padding-bottom: 0; }
   /* Home only: the intro photo sits one column in from the left (columns 2–6) */
   @media (min-width: 768px) {
     .home-intro .container :global(.photo-text--overlap.photo-text--left .photo-text__photo) { grid-column: 2 / span 5; }
