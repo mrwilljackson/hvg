@@ -46,6 +46,23 @@ const pools = testimonialPools(await getTestimonials(lang));
   <section class="section">
     <div class="container">
       <hr class="rule" />
+      <div class="home-experience">
+        <PhotoText
+          photo={home.experience.photo}
+          side="right"
+          heading={home.experience.heading}
+          lead={home.experience.lead}
+          body={home.experience.body}
+          button={home.experience.button}
+          panel
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <hr class="rule" />
       {home.benefits.heading && <h2 class="benefits__heading">{home.benefits.heading}</h2>}
       <ul class="benefits__lines">
         {home.benefits.lines.map((line, i) => <li class={`benefits__line benefits__line--${i % 3}`}>{line}</li>)}
@@ -55,23 +72,6 @@ const pools = testimonialPools(await getTestimonials(lang));
         {home.cards.map((card) => (
           <div><Card {...card} variant="orange" /></div>
         ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <hr class="rule" />
-      <div class="home-experience">
-        <PhotoText
-          photo={home.experience.photo}
-            side="right"
-          heading={home.experience.heading}
-          lead={home.experience.lead}
-          body={home.experience.body}
-          button={home.experience.button}
-          panel
-        />
       </div>
     </div>
   </section>

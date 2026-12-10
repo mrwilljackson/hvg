@@ -113,9 +113,9 @@ Quote and FAQ blocks only offer items in the same language as the document. Crea
 | Heading, first line / Heading, second line | The large headline at the top, over two lines |
 | Introduction: Photo, Opening paragraph (bold), Text, Button | The first block under the headline: the photo on the left, the bold paragraph, the text and a button |
 | Show a review on this page | A quote from the "Home page feature" reviews, under the introduction |
+| Field experience section: Photo, Heading, Opening paragraph, Text, Button | A panel with the photo on the right, under the review |
 | "Benefit from my experiences" section: Heading, Lines | A centred heading followed by short lines in teal. The lines cycle through three sizes in order: small, large, medium. |
 | Cards below the benefits | Orange cards in pairs. Each has a heading, text and a button. |
-| Field experience section: Photo, Heading, Opening paragraph, Text, Button | A panel with the photo on the right |
 | Consulting and facilitation cards | Large orange cards in pairs at the bottom of the page |
 
 ### Coaching

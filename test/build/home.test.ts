@@ -28,6 +28,16 @@ describe('home page', () => {
     expect(hrefs(main).filter((h) => h === '/book-a-call')).toHaveLength(2);
   });
 
+  it('puts the field experience panel straight after the review, before the benefits', () => {
+    const at = (marker: string) => main.indexOf(marker);
+    const quote = at('class="testimonial');
+    const experience = at('class="home-experience');
+    const benefits = at('class="benefits__lines');
+    expect(quote).toBeGreaterThan(-1);
+    expect(experience).toBeGreaterThan(quote);
+    expect(benefits).toBeGreaterThan(experience);
+  });
+
   it('shows the intro and experience photos as optimised images', () => {
     expect((main.match(/<img[^>]+src="https:\/\/cdn\.sanity\.io\/images\/[^"]+auto=format/g) ?? []).length).toBe(2);
   });
