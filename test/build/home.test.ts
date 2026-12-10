@@ -28,14 +28,20 @@ describe('home page', () => {
     expect(hrefs(main).filter((h) => h === '/book-a-call')).toHaveLength(2);
   });
 
-  it('puts the field experience panel straight after the review, before the benefits', () => {
+  it('runs review, field experience, FAQ cards, service cards, then the benefits at the end', () => {
     const at = (marker: string) => main.indexOf(marker);
-    const quote = at('class="testimonial');
-    const experience = at('class="home-experience');
-    const benefits = at('class="benefits__lines');
-    expect(quote).toBeGreaterThan(-1);
-    expect(experience).toBeGreaterThan(quote);
-    expect(benefits).toBeGreaterThan(experience);
+    const order = [
+      at('class="testimonial'),
+      at('class="home-experience'),
+      at('href="/faq"'),
+      at('href="/consulting"'),
+      at('class="benefits__heading'),
+      at('class="benefits__lines'),
+    ];
+    expect(order.every((i) => i > -1)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    // Nothing else comes after the benefits lines
+    expect(main.slice(at('class="benefits__lines')).match(/<section/g)).toBeNull();
   });
 
   it('shows the intro and experience photos as optimised images', () => {

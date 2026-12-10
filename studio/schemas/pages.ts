@@ -43,12 +43,12 @@ export const pageTypes = [
     str('heroLine2', 'Heading, second line'),
     obj('intro', 'Introduction', [photo('photo', 'Photo'), lead(), body(), button()]),
     obj('experience', 'Field experience section', [photo('photo', 'Photo'), str('heading', 'Heading'), lead(), body(), button()]),
+    itemsOf('cards', 'Cards under the field experience section', card('Card')),
+    itemsOf('services', 'Consulting and facilitation cards', card('Service')),
     obj('benefits', '"Benefit from my experiences" section', [
       str('heading', 'Heading'),
       itemsOf('lines', 'Lines', defineArrayMember({ type: 'string', title: 'Line' })),
     ]),
-    itemsOf('cards', 'Cards below the benefits', card('Card')),
-    itemsOf('services', 'Consulting and facilitation cards', card('Service')),
   ]),
 
   page('coaching', 'Coaching', [
