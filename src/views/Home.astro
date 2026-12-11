@@ -112,7 +112,7 @@ const latest = (await getPosts(lang)).slice(0, 3);
             <ul class="latest-posts__list">
               {latest.map((post) => <li><a class="latest-posts__post" href={postPath(post.slug, lang)}>{post.data.title}</a></li>)}
             </ul>
-            <p class="latest-posts__more"><a class="latest-posts__all" href={pathFor('blog', lang)}>{t(lang).allPosts}</a></p>
+            <p class="latest-posts__more"><a class="button button--orange latest-posts__all" href={pathFor('blog', lang)}>{t(lang).allPosts}</a></p>
           </div>
         </div>
       </div>
@@ -145,7 +145,7 @@ const latest = (await getPosts(lang)).slice(0, 3);
   .home-latest .latest-posts { margin-block: var(--space-3) 0; }
   .latest-posts__list { list-style: none; margin: 0; padding: 0; text-align: center; }
   .latest-posts__list li + li { margin-top: var(--space-2); }
-  .latest-posts__post { color: var(--navy); font-size: 1.125rem; font-weight: 600; text-decoration: none; }
-  .latest-posts__post:hover, .latest-posts__post:focus-visible { text-decoration: underline; }
+  /* Titles take the site's link style (teal, underlined) so they read as links */
+  .latest-posts__post { font-size: 1.125rem; font-weight: 600; }
   .latest-posts__more { margin: var(--space-3) 0 0; text-align: center; }
 </style>

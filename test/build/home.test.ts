@@ -70,12 +70,17 @@ describe('home page', () => {
       expect(homeMain).not.toContain('benefits__line');
     });
 
-    it('links up to the three newest posts by title, then the blog page as a text link', () => {
+    it('links up to the three newest posts by title, then the blog page as an orange button', () => {
       expect(newest.length).toBeGreaterThan(0);
       expect(hrefs(box)).toEqual([...newest.slice(0, 3), blog]);
-      expect(box).not.toContain('button');
-      const all = box.match(/<a class="latest-posts__all"[^>]*>([^<]*)<\/a>/)?.[1];
+      const all = box.match(/<a class="button button--orange latest-posts__all"[^>]*>([^<]*)<\/a>/)?.[1];
       expect(all).toBe(allLabel);
+    });
+
+    it('styles the post titles as ordinary links, in the teal and underline used across the site', () => {
+      const rule = page(home).match(/\.latest-posts__post\[[^\]]+\]\{([^}]*)\}/)?.[1] ?? '';
+      expect(rule).not.toBe('');
+      expect(rule).not.toMatch(/color|text-decoration/);
     });
   });
 
