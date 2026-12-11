@@ -37,6 +37,10 @@ describe('schemas', () => {
     expect(f.options.filter({ document: { language: 'fr' } }).params).toEqual({ lang: 'en' });
   });
 
+  it('links a French post to its English version weakly, so either can be unpublished on its own', () => {
+    expect(field(type('post'), 'translationOf').weak).toBe(true);
+  });
+
   it('shows the testimonial translated tick only in French', () => {
     const f = field(type('testimonial'), 'translated');
     expect(f.type).toBe('boolean');

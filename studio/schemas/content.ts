@@ -64,6 +64,9 @@ export const post = defineType({
       type: 'reference',
       description: 'The language switch on this post goes to its English version, and back.',
       to: [{ type: 'post' }],
+      // Weak, so either language can be unpublished without the other blocking it.
+      // The site drops the language switch while one of the two is unpublished.
+      weak: true,
       hidden: frenchOnly,
       // Always English posts, whatever this post's own language (it is only shown for French ones).
       // "Create new" is off: a post made here would not be English. Write the English post first.
