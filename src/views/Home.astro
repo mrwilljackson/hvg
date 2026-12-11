@@ -159,11 +159,11 @@ const latest = (await getPosts(lang)).slice(0, 3);
     max-width: 100%;
     text-align: left;
   }
-  .latest-posts__list li { display: flex; align-items: flex-start; gap: var(--space-2); }
+  .latest-posts__list li { display: flex; align-items: flex-start; gap: var(--space-1); font-size: 1.125rem; }
   .latest-posts__list li + li { margin-top: var(--space-2); }
-  /* About the height of the title's first line, centred on it */
-  .latest-posts__icon { flex: none; width: 1.5rem; height: auto; margin-top: 0.125rem; }
+  /* A small bullet, centred on the title's first line */
+  .latest-posts__icon { flex: none; width: 0.75rem; height: auto; align-self: flex-start; margin-top: calc((1lh - 0.75rem * 30 / 28) / 2); }
   /* Titles take the site's link style (teal, underlined) so they read as links */
-  .latest-posts__post { font-size: 1.125rem; font-weight: 600; }
+  .latest-posts__post { font-weight: 600; }
   .latest-posts__more { margin: var(--space-3) 0 0; text-align: center; }
 </style>
