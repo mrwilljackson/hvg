@@ -49,12 +49,34 @@ describe('home page', () => {
       at('href="/faq"'),
       at('href="/consulting"'),
       at('class="benefits__heading'),
-      at('class="benefits__lines'),
+      at('latest-posts'),
     ];
     expect(order.every((i) => i > -1)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
-    // Nothing else comes after the benefits lines
-    expect(main.slice(at('class="benefits__lines')).match(/<section/g)).toBeNull();
+    // Nothing else comes after the latest posts box
+    expect(main.slice(at('latest-posts')).match(/<section/g)).toBeNull();
+  });
+
+  describe.each([
+    ['/', '/blog', 'See all blog posts'],
+    ['/fr/', '/fr/blog', 'Voir tous les articles du blog'],
+  ])('latest posts box on %s', (home, blog, allLabel) => {
+    const homeMain = page(home).match(/<main[\s\S]*<\/main>/)?.[0] ?? '';
+    const box = homeMain.match(/<div class="rt-cta[^"]*latest-posts[\s\S]*?<\/div>/)?.[0] ?? '';
+    const newest = hrefs(page(blog).match(/<main[\s\S]*<\/main>/)?.[0] ?? '').filter((h) => h.startsWith(`${blog}/`));
+
+    it('is styled as the book a call box, with no old benefit lines', () => {
+      expect(box).toMatch(/class="rt-cta fabric-strip-left latest-posts"/);
+      expect(homeMain).not.toContain('benefits__line');
+    });
+
+    it('links up to the three newest posts by title, then the blog page as a text link', () => {
+      expect(newest.length).toBeGreaterThan(0);
+      expect(hrefs(box)).toEqual([...newest.slice(0, 3), blog]);
+      expect(box).not.toContain('button');
+      const all = box.match(/<a class="latest-posts__all"[^>]*>([^<]*)<\/a>/)?.[1];
+      expect(all).toBe(allLabel);
+    });
   });
 
   it('marks the benefits section as the last one, so it adds no space above the footer', () => {

@@ -26,7 +26,7 @@ export type HomePage = Common & {
   heroLine1: string;
   heroLine2: string;
   intro: { photo: Photo | null; lead: string; body: string; button: Button };
-  benefits: { heading: string; lines: string[] };
+  benefits: { heading: string };
   cards: Card[];
   experience: { photo: Photo | null; heading: string; lead: string; body: string; button: Button };
   services: Card[];

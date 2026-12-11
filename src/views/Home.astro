@@ -7,7 +7,8 @@ import TestimonialPanel from '../components/TestimonialPanel.astro';
 import { getPage, getTestimonials, getTextSettings } from '../lib/content';
 import { bookCallHtml } from '../lib/rich-text';
 import { testimonialPools } from '../lib/testimonials';
-import { t, type Lang } from '../lib/i18n';
+import { getPosts } from '../lib/posts';
+import { pathFor, postPath, t, type Lang } from '../lib/i18n';
 
 interface Props {
   lang: Lang;
@@ -18,6 +19,7 @@ const home = await getPage('home', lang);
 const pools = testimonialPools(await getTestimonials(lang));
 // The same book a call box as on the blog, with the same text from the settings
 const cta = (await getTextSettings(lang)).blogCta;
+const latest = (await getPosts(lang)).slice(0, 3);
 ---
 <BaseLayout seo={home.seo} fabric={home.fabric} lang={lang} route="home">
   <Hero class="hero--home" line1={home.heroLine1} line2={home.heroLine2} overlap />
@@ -99,15 +101,24 @@ const cta = (await getTextSettings(lang)).blogCta;
     </div>
   </section>
 
+  {latest.length > 0 && (
   <section class="section home-benefits">
     <div class="container">
       <hr class="rule" />
       {home.benefits.heading && <h2 class="benefits__heading">{home.benefits.heading}</h2>}
-      <ul class="benefits__lines">
-        {home.benefits.lines.map((line, i) => <li class={`benefits__line benefits__line--${i % 3}`}>{line}</li>)}
-      </ul>
+      <div class="grid home-latest">
+        <div class="center-10">
+          <div class="rt-cta fabric-strip-left latest-posts">
+            <ul class="latest-posts__list">
+              {latest.map((post) => <li><a class="latest-posts__post" href={postPath(post.slug, lang)}>{post.data.title}</a></li>)}
+            </ul>
+            <p class="latest-posts__more"><a class="latest-posts__all" href={pathFor('blog', lang)}>{t(lang).allPosts}</a></p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
+  )}
 </BaseLayout>
 
 <style>
@@ -130,16 +141,11 @@ const cta = (await getTextSettings(lang)).blogCta;
     font-weight: 500;
     font-size: clamp(1.5rem, 3.5vw, 2rem);
   }
-  .benefits__lines {
-    list-style: none;
-    margin: var(--space-3) 0 0;
-    padding: 0;
-    display: grid;
-    gap: var(--space-3);
-    text-align: center;
-    color: var(--teal);
-  }
-  .benefits__line--0 { font-size: 1rem; }
-  .benefits__line--1 { font-size: clamp(1.375rem, 3vw, 1.75rem); font-weight: 500; }
-  .benefits__line--2 { font-size: clamp(1.125rem, 2.4vw, 1.375rem); font-weight: 500; }
+  /* The newest posts, in a box styled as the book a call box above */
+  .home-latest .latest-posts { margin-block: var(--space-3) 0; }
+  .latest-posts__list { list-style: none; margin: 0; padding: 0; text-align: center; }
+  .latest-posts__list li + li { margin-top: var(--space-2); }
+  .latest-posts__post { color: var(--navy); font-size: 1.125rem; font-weight: 600; text-decoration: none; }
+  .latest-posts__post:hover, .latest-posts__post:focus-visible { text-decoration: underline; }
+  .latest-posts__more { margin: var(--space-3) 0 0; text-align: center; }
 </style>

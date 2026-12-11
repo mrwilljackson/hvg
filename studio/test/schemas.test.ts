@@ -37,6 +37,11 @@ describe('schemas', () => {
     expect(f.options.filter({ document: { language: 'fr' } }).params).toEqual({ lang: 'en' });
   });
 
+  it('keeps only the heading of the home benefits section, as the latest posts replace its lines', () => {
+    const benefits = field(type('pageHome'), 'benefits') as { fields: { name: string }[] };
+    expect(benefits.fields.map((f) => f.name)).toEqual(['heading']);
+  });
+
   it('links a French post to its English version weakly, so either can be unpublished on its own', () => {
     expect(field(type('post'), 'translationOf').weak).toBe(true);
   });

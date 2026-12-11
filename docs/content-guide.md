@@ -116,7 +116,7 @@ Quote and FAQ blocks only offer items in the same language as the document. Crea
 | Field experience section: Photo, Heading, Opening paragraph, Text, Button | A panel with the photo on the right, under the review. The book a call box from Site settings follows it. |
 | Cards under the field experience section | Orange cards in pairs, under the field experience panel. Each has a heading, text and a button. |
 | Consulting and facilitation cards | Large orange cards in pairs, under the other cards |
-| "Benefit from my experiences" section: Heading, Lines | A centred heading followed by short lines in teal. The lines cycle through three sizes in order: small, large, medium. This is the last section on the page, just above the footer. |
+| Latest blog posts section: Heading | A centred heading, such as "Benefit from my experiences", above a box listing the titles of the three newest blog posts, each linking to its post, and a "See all blog posts" link. The site fills in the posts by itself: a newly published post appears at the next rebuild, and an unpublished one drops out. With no posts, the section is hidden. This is the last section on the page, just above the footer. |
 
 ### Coaching
 

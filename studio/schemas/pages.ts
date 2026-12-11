@@ -45,9 +45,8 @@ export const pageTypes = [
     obj('experience', 'Field experience section', [photo('photo', 'Photo'), str('heading', 'Heading'), lead(), body(), button()]),
     itemsOf('cards', 'Cards under the field experience section', card('Card')),
     itemsOf('services', 'Consulting and facilitation cards', card('Service')),
-    obj('benefits', '"Benefit from my experiences" section', [
-      str('heading', 'Heading'),
-      itemsOf('lines', 'Lines', defineArrayMember({ type: 'string', title: 'Line' })),
+    obj('benefits', 'Latest blog posts section', [
+      str('heading', 'Heading', { description: 'Shown above a box listing the three newest blog posts, which the site fills in by itself.' }),
     ]),
   ]),
 

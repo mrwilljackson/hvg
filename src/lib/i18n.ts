@@ -51,6 +51,7 @@ const en = {
   bookACallButton: 'book a call here',
   blogDescription: 'Updates and reflections from Hannah Gibbin.',
   noPosts: 'New posts are coming soon.',
+  allPosts: 'See all blog posts',
   notFound: {
     title: 'Page not found',
     message: "Sorry, that page doesn't exist or has moved.",
@@ -74,6 +75,7 @@ const fr: Dictionary = {
   bookACallButton: 'prendre rendez-vous',
   blogDescription: 'Actualités et réflexions de Hannah Gibbin.',
   noPosts: 'De nouveaux articles arrivent bientôt.',
+  allPosts: 'Voir tous les articles du blog',
   notFound: {
     title: 'Page introuvable',
     message: "Désolée, cette page n'existe pas ou a été déplacée.",

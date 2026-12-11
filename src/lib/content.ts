@@ -73,7 +73,7 @@ const READERS: { [K in PageKey]: Reader<K> } = {
     heroLine1: str(d.heroLine1),
     heroLine2: str(d.heroLine2),
     intro: { photo: photo(d.intro?.photo), lead: str(d.intro?.lead), body: str(d.intro?.body), button: button(d.intro?.button) },
-    benefits: { heading: str(d.benefits?.heading), lines: list(d.benefits?.lines, str) },
+    benefits: { heading: str(d.benefits?.heading) },
     cards: list(d.cards, card),
     experience: {
       photo: photo(d.experience?.photo),
