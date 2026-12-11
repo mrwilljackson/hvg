@@ -219,7 +219,7 @@ Ticking or unticking a box moves a review between the first three lists. In thos
 | Title | The post heading, the browser tab title and the title on the blog page |
 | File name | The post's address, such as `/blog/my-post`. Changing it breaks existing links. A French post has its own French file name. |
 | Date | Shown on the post and the blog page, which lists posts newest first. A post dated in the future stays hidden until the first rebuild after that date. It doesn't appear on the day by itself. |
-| English version of this post | French only. Links the post to its English version, so the language switch goes between them. Write and publish the English post first. |
+| English version of this post | French only. Links the post to its English version, so the language switch goes between them. The English post must exist first, but it can still be a draft. |
 | Summary (shown on the blog page) | The short text on the post's card on the blog page, and the description for Google |
 | Cover photo (optional): Cover photo, Description of the photo | The photo at the top of the post and on its card. Without one, the post has no top photo, and its card shows the page fabric instead. |
 | Post | The body, in rich text |
@@ -227,6 +227,15 @@ Ticking or unticking a box moves a review between the first three lists. In thos
 Every post ends with a "book a call" box, taken from "Book a call box (blog and home page)" in settings. The same box sits at the bottom of the blog page, and on the home page under the field experience panel.
 
 On a post with no linked version in the other language, the language switch goes to the other language's blog page.
+
+#### Writing a post in both languages
+
+1. Under **English content → Blog posts**, write the English post. Publish it now or leave it as a draft.
+2. Under **French content → Blog posts**, write the French post, with its own French title and file name. Add the cover photo, date, summary and text again: nothing is copied from the English post.
+3. In the French post, pick the English post under **English version of this post**. Only English posts are offered, and the field can't create one, so the English post has to exist first.
+4. Publish the two in either order. The language switch between them appears once both are published and neither is dated in the future.
+
+Either version can be unpublished on its own, in any order. The link stays in the French post, so the switch comes back when both are published again. There's nothing to set on the English post: the site finds its French version from the French post's link.
 
 ### Fabrics
 
