@@ -77,6 +77,17 @@ describe('home page', () => {
       expect(all).toBe(allLabel);
     });
 
+    it('bullets each post with the post icon, hidden from screen readers', () => {
+      const items = box.match(/<li[^>]*>[\s\S]*?<\/li>/g) ?? [];
+      expect(items.length).toBe(Math.min(newest.length, 3));
+      for (const item of items) {
+        expect(item).toMatch(/<img [^>]*src="[^"]*post-icon[^"]*\.svg"[^>]*>/);
+        expect(item).toMatch(/<img [^>]*alt=""/);
+        expect(item).toMatch(/<img [^>]*aria-hidden="true"/);
+        expect(item).toMatch(/class="latest-posts__post"/);
+      }
+    });
+
     it('styles the post titles as ordinary links, in the teal and underline used across the site', () => {
       const rule = page(home).match(/\.latest-posts__post\[[^\]]+\]\{([^}]*)\}/)?.[1] ?? '';
       expect(rule).not.toBe('');
