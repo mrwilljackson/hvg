@@ -1,6 +1,6 @@
-# Access: development site and dashboards
+# Access: the site and its dashboards
 
-This file lists every address used to edit and check the development version of the site, which is built from the `sanity` branch.
+This file lists every address used to edit and check the site. The live site, https://www.hannahgibbin.com, is built from the `master` branch. The `sanity` branch builds a preview copy for trying changes before they go live.
 
 **Never commit real passwords to this file.** The repository is on GitHub, and anything committed stays in its history even after it's deleted. Keep real credentials in a password manager, and fill in the placeholders only in a copy that's never committed. The fields marked `<…>` are placeholders.
 
@@ -27,15 +27,23 @@ npm run dev
 
 It opens at http://localhost:3333 and edits the same live content.
 
-## View the development site: Vercel
+## View the site: Vercel
 
 | | |
 |---|---|
-| Latest `sanity` build | https://hvg-git-sanity-mrwilljackson-com.vercel.app |
-| Custom development address | `<e.g. https://dev.hannahgibbin.com, if added>` |
-| Access | Public, with no sign-in. Vercel Authentication is turned off for previews. |
+| Live site | https://www.hannahgibbin.com (built from `master`) |
+| Preview | https://hvg-git-sanity-mrwilljackson-com.vercel.app (built from `sanity`) |
+| Access | Both public, with no sign-in. Vercel Authentication is turned off for previews. |
 
-The branch address always shows the most recent successful build of `sanity`. A change published in the Studio shows here a few minutes later: the Sanity webhook calls the `sanity` branch's deploy hook, and Vercel rebuilds the site. If a change doesn't appear, see Monitoring and troubleshooting below.
+`hannahgibbin.com`, `http://` and the Vercel project address all redirect to `https://www.hannahgibbin.com`.
+
+A change published in the Studio shows on the live site within a few minutes: the Sanity webhook calls the `master` branch's deploy hook, and Vercel rebuilds the site. The preview only rebuilds when code is pushed to `sanity`. If a change doesn't appear, see Monitoring and troubleshooting below.
+
+### Releasing code changes
+
+Code changes are tried on `sanity` first, then pushed to `master` to go live. A push to `master` redeploys the live site straight away. Keep the two branches identical after each release.
+
+If a release looks wrong, open Vercel → Deployments, find the previous production deployment and use **Instant Rollback**. The live site goes back to it at once, without a new build.
 
 ## Dashboards
 
@@ -53,7 +61,7 @@ Use it for:
 
 - **Members.** Invite editors, with the Editor role for Hannah.
 - **API → CORS origins.** Add the Studio address and `http://localhost:3333`, each with credentials allowed.
-- **API → Webhooks.** The webhook that triggers a Vercel rebuild on publish. It's set up and points at the `sanity` branch's deploy hook.
+- **API → Webhooks.** The webhook that triggers a Vercel rebuild on publish. It points at the `master` branch's deploy hook, so publishing updates the live site.
 - **API → Tokens.** Revoke the migration's write token, which is no longer needed.
 
 ### Vercel
@@ -66,10 +74,11 @@ Use it for:
 
 Use it for:
 
-- **Deployments.** Build status, logs, and the Redeploy button.
-- **Settings → Git → Deploy Hooks.** The hook URL that the Sanity webhook calls. The hook URL is a secret: keep it only in the two dashboards, never in this file.
-- **Settings → Environment Variables.** `PUBLIC_SANITY_PROJECT_ID` and `PUBLIC_SANITY_DATASET`.
-- **Settings → Domains.** A custom development address.
+- **Deployments.** Build status, logs, the Redeploy button and Instant Rollback.
+- **Settings → Git.** The Production Branch, which is `master`.
+- **Settings → Git → Deploy Hooks.** The `master` hook URL that the Sanity webhook calls. The hook URL is a secret: keep it only in the two dashboards, never in this file.
+- **Settings → Environment Variables.** `PUBLIC_SANITY_PROJECT_ID` and `PUBLIC_SANITY_DATASET`, ticked for Production and Preview. `PUBLIC_BOOKING_MOCK` must never be set for Production: it replaces the booking calendar with a fake one.
+- **Settings → Domains.** `hannahgibbin.com` and `www.hannahgibbin.com`.
 - **Settings → Deployment Protection.** Public access to previews.
 
 ### GitHub
@@ -77,7 +86,8 @@ Use it for:
 | | |
 |---|---|
 | Repository | https://github.com/mrwilljackson/hvg |
-| Development branch | https://github.com/mrwilljackson/hvg/tree/sanity |
+| Live branch | https://github.com/mrwilljackson/hvg/tree/master |
+| Preview branch | https://github.com/mrwilljackson/hvg/tree/sanity |
 | Login | `<GitHub username>` |
 | Password / sign-in method | `<stored in password manager: entry name>` |
 
@@ -103,9 +113,10 @@ Sanity's audit logs and request logs are paid-plan features, mostly Enterprise, 
 
 ### When something goes wrong
 
-1. **A published edit isn't on the site.** Check the webhook attempts log first. If the delivery succeeded, check the latest build in Vercel. If there was no delivery, start a redeploy by hand in Vercel.
-2. **The build failed.** Read the Vercel build log, which names the document and the field. Fix the content in the Studio and publish again. A common cause is a page that still points at a deleted FAQ or testimonial.
-3. **Content looks wrong.** Open the document's history in the Studio to see what changed and when, and restore the earlier version if needed.
+1. **A published edit isn't on the site.** Check the webhook attempts log first. If the delivery succeeded, check the latest build in Vercel, and that it was a Production build of `master`. If there was no delivery, start a redeploy by hand in Vercel.
+2. **A release broke the live site.** Use Instant Rollback in Vercel → Deployments, then fix the code on `sanity`.
+3. **The build failed.** Read the Vercel build log, which names the document and the field. Fix the content in the Studio and publish again. A common cause is a page that still points at a deleted FAQ or testimonial.
+4. **Content looks wrong.** Open the document's history in the Studio to see what changed and when, and restore the earlier version if needed.
 
 ## Local environment files
 

@@ -1,6 +1,6 @@
 # Sanity: deploys and editors
 
-Hannah edits the site in a hosted Sanity Studio. When she publishes, Sanity tells Vercel, and Vercel rebuilds the static site. No commit is involved. That matters because on Vercel's Hobby plan, only commits by the project owner deploy.
+Hannah edits the site in a hosted Sanity Studio. When she publishes, Sanity tells Vercel, and Vercel rebuilds the live site at https://www.hannahgibbin.com from the `master` branch. No commit is involved. That matters because on Vercel's Hobby plan, only commits by the project owner deploy.
 
 Will does the setup below once. Hannah only needs the last section. [content-guide.md](content-guide.md) describes every editable field, and [access.md](access.md) lists the addresses and sign-ins.
 
@@ -44,8 +44,11 @@ The write token the migration used is no longer needed. Will can revoke it in th
 
 ## Set up Vercel
 
-1. In the Vercel project's settings, add `PUBLIC_SANITY_PROJECT_ID` and `PUBLIC_SANITY_DATASET` as environment variables.
-2. In the project's Settings, then Git, create a Deploy Hook for the deploy branch. Copy its URL.
+1. In the Vercel project's settings, add `PUBLIC_SANITY_PROJECT_ID` and `PUBLIC_SANITY_DATASET` as environment variables, ticked for Production and Preview. Never set `PUBLIC_BOOKING_MOCK` for Production.
+2. In Settings, then Git, set the Production Branch to `master`.
+3. In the same place, create a Deploy Hook for `master`. Copy its URL.
+
+The `sanity` branch builds a preview at https://hvg-git-sanity-mrwilljackson-com.vercel.app. It needs no deploy hook: it rebuilds whenever code is pushed to it.
 
 The hook URL is a secret. Keep it only in the two dashboards. Never put it in the repo, a doc or a chat.
 
@@ -61,7 +64,7 @@ Will creates the webhook at sanity.io/manage, under API, then Webhooks:
    ```
 
    Only published documents rebuild the site. Drafts (`drafts.`), release versions (`versions.`), uploaded images and files (`sanity.*` types) and Sanity's own records, such as releases (`_.`), are ignored.
-3. Set the URL to the Vercel deploy hook URL, with the method POST.
+3. Set the URL to the `master` deploy hook URL, with the method POST.
 
 ## Get told when a build fails
 
@@ -74,8 +77,8 @@ Will invites Hannah by email in the project's members settings at sanity.io/mana
 ## Check it works
 
 1. Hannah (or Will) publishes a small edit in the Studio.
-2. A Vercel deployment starts within a minute.
-3. The change is live when the deployment finishes.
+2. A Production deployment of `master` starts in Vercel within a minute.
+3. The change shows on https://www.hannahgibbin.com when the deployment finishes.
 
 Before Hannah starts, open each document type in the Studio and look for documents marked as having unpublished changes. A draft left over from the migration would overwrite the live content if anyone published it. Discard any such draft.
 

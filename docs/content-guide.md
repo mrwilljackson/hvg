@@ -113,10 +113,10 @@ Quote and FAQ blocks only offer items in the same language as the document. Crea
 | Heading, first line / Heading, second line | The large headline at the top, over two lines |
 | Introduction: Photo, Opening paragraph (bold), Text, Button | The first block under the headline: the photo on the left, the bold paragraph, the text and a button |
 | Show a review on this page | A quote from the "Home page feature" reviews, under the introduction |
-| Field experience section: Photo, Heading, Opening paragraph, Text, Button | A panel with the photo on the right, under the review. The book a call box from Site settings follows it. |
+| Field experience section: Photo, Heading, Opening paragraph, Text, Button | A panel under the review. The heading runs across the top of the whole panel; below it, the text is on the left and the photo on the right, level with the opening paragraph. The book a call box from Site settings follows it. |
 | Cards under the field experience section | Orange cards in pairs, under the field experience panel. Each has a heading, text and a button. |
 | Consulting and facilitation cards | Large orange cards in pairs, under the other cards |
-| Latest blog posts section: Heading | A centred heading, such as "Benefit from my experiences", above a box listing the titles of the three newest blog posts, each linking to its post, and a "See all blog posts" link. The site fills in the posts by itself: a newly published post appears at the next rebuild, and an unpublished one drops out. With no posts, the section is hidden. This is the last section on the page, just above the footer. |
+| Latest blog posts section: Heading | A centred heading, such as "Benefit from my experiences", above a box listing the titles of the three newest blog posts. Each title is a link to its post, with Hannah's orange cursor icon as its bullet. Under them, an orange "See all blog posts" button goes to the blog page. The site fills in the posts by itself: a newly published post appears at the next rebuild, and an unpublished one drops out. With no posts, the section is hidden. This is the last section on the page, just above the footer. |
 
 ### Coaching
 
