@@ -1,0 +1,18 @@
+---
+// Visit counting (Umami) and Google Search Console ownership.
+// Each is left out until its environment variable is set in Vercel.
+const umamiId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
+const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
+// Count only the live site, never previews or localhost
+const LIVE_DOMAIN = 'www.hannahgibbin.com';
+---
+{googleVerification && <meta name="google-site-verification" content={googleVerification} />}
+{umamiId && (
+  <script
+    is:inline
+    defer
+    src="https://cloud.umami.is/script.js"
+    data-website-id={umamiId}
+    data-domains={LIVE_DOMAIN}
+  ></script>
+)}

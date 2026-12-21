@@ -17,6 +17,8 @@ Will does the setup below once. Hannah only needs the last section. [content-gui
 | `PUBLIC_SANITY_DATASET` | `site/.env` and Vercel (default `production`) | the site build, `sanity:snapshot` |
 | `SANITY_STUDIO_PROJECT_ID` | `studio/.env` | the Studio (`studio/sanity.config.ts`, `studio/sanity.cli.ts`) |
 | `SANITY_STUDIO_DATASET` | `studio/.env` | the Studio (default `production`) |
+| `PUBLIC_UMAMI_WEBSITE_ID` | Vercel (Production) | visit counting with Umami; left out when unset |
+| `PUBLIC_GOOGLE_SITE_VERIFICATION` | Vercel (Production) | the Google Search Console ownership tag; left out when unset |
 
 Both `.env` files are git-ignored. `site/.env.example` shows the site's variables.
 
@@ -109,3 +111,22 @@ This part is for Hannah.
 4. Click Publish. The site rebuilds and your change is live within a few minutes.
 
 Drafts never reach the site. Only published documents do. If your change isn't live after 10 minutes, tell Will. To see what English content still needs a French version, ask Will to run the translation check.
+
+## Visits and search (Umami and Google Search Console)
+
+Both are free and need no cookie banner. Hannah signs up for each with her own account; Will adds the two values to Vercel.
+
+**Umami (who visits).**
+1. Hannah signs up at https://cloud.umami.is on the free plan and adds a website: name *Hannah Gibbin*, domain `www.hannahgibbin.com`.
+2. She copies the website's ID (Settings, then the website, then *Website ID*) and sends it to Will.
+3. Will adds it in Vercel as `PUBLIC_UMAMI_WEBSITE_ID` for Production, then redeploys. Only visits to `www.hannahgibbin.com` are counted, never previews or `localhost`.
+
+**Google Search Console (how Google finds the site).**
+1. Hannah signs in at https://search.google.com/search-console with her Google account and adds a *URL prefix* property for `https://www.hannahgibbin.com/`.
+2. She picks *HTML tag* and sends Will the `content="…"` value from the tag it shows (the value alone).
+3. Will adds it in Vercel as `PUBLIC_GOOGLE_SITE_VERIFICATION` for Production and redeploys. Hannah then clicks *Verify*.
+4. Under *Sitemaps*, she submits `sitemap-index.xml`.
+
+A domain-wide alternative is a DNS TXT record at the domain registrar, which needs no variable at all.
+
+Hannah checks Umami for visits and Search Console's *Performance* report for the searches that show her site. Once a month is plenty.
