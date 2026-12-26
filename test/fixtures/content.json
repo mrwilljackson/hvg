@@ -19,6 +19,25 @@
     }
   },
   {
+    "_createdAt": "2026-12-08T17:04:52Z",
+    "_id": "10ae2ecc-4227-4c27-b29c-132e517af305",
+    "_rev": "K8ce7v7lCBDhA5lrwilQD1",
+    "_type": "testimonial",
+    "_updatedAt": "2026-12-08T17:05:34Z",
+    "homeFeature": false,
+    "language": "fr",
+    "name": "Ann-Sofie",
+    "orderRank": "0|ii0037:",
+    "quote": "Avec professionnalisme et une fine compréhension des enjeux, Hannah a modéré une discussion riche et stimulante, favorisant des échanges constructifs entre la société civile, les Nations Unies et le corps diplomatique.",
+    "reviewsPage": false,
+    "role": "Coordinateur de la coopération régionale au développement, Ambassade de Suède",
+    "slug": {
+      "_type": "slug",
+      "current": "ann-sofie-1"
+    },
+    "translated": true
+  },
+  {
     "_createdAt": "2026-12-07T11:04:48Z",
     "_id": "16d2b586-f698-43e0-ba2d-ab49b4754c87",
     "_rev": "sPkDmX6NOVrCDDayw1hUWL",
@@ -118,6 +137,25 @@
       "current": "ann-sofie"
     },
     "translated": false
+  },
+  {
+    "_createdAt": "2026-12-08T17:06:12Z",
+    "_id": "8a0316fe-e390-4dc3-8750-02622f5f617b",
+    "_rev": "K8ce7v7lCBDhA5lrwilvJv",
+    "_type": "testimonial",
+    "_updatedAt": "2026-12-08T17:06:49Z",
+    "homeFeature": false,
+    "language": "fr",
+    "name": "Ann-Sofie",
+    "orderRank": "0|ii003n:",
+    "quote": "We highly recommend Hannah as a facilitator of high-level dialogues on complex and sensitive topics related to humanitarian aid and development. ",
+    "reviewsPage": false,
+    "role": "Coordinateur de la coopération régionale au développement, Ambassade de Suède",
+    "slug": {
+      "_type": "slug",
+      "current": "ann-sofie-2"
+    },
+    "translated": true
   },
   {
     "_createdAt": "2026-12-07T13:59:00Z",
@@ -471,9 +509,15 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "faq-fr-how-do-i-book-a-leadership-discovery-call",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "K8ce7v7lCBDhA5lrwicJjz",
+    "_system": {
+      "base": {
+        "id": "faq-fr-how-do-i-book-a-leadership-discovery-call",
+        "rev": "B8D4SUiEstg8qeaXErQdLV"
+      }
+    },
     "_type": "faq",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-08T16:44:30Z",
     "answer": [
       {
         "_key": "k2",
@@ -511,7 +555,7 @@
             "_key": "k6",
             "_type": "span",
             "marks": [],
-            "text": ", en quelques clics seulement."
+            "text": "."
           }
         ],
         "markDefs": [
@@ -844,15 +888,15 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-coaching-fr",
-    "_rev": "29EmJAw5ZFJrq7uCEtvMI5",
+    "_rev": "DlvuX4mzCpP6poniFAYpk5",
     "_system": {
       "base": {
         "id": "page-coaching-fr",
-        "rev": "B8D4SUiEstg8qeaXErQdLV"
+        "rev": "29EmJAw5ZFJrq7uCEtvMI5"
       }
     },
     "_type": "pageCoaching",
-    "_updatedAt": "2026-12-08T11:53:04Z",
+    "_updatedAt": "2026-12-10T19:02:07Z",
     "fabric": {
       "_ref": "fabric-fabric-04",
       "_type": "reference"
@@ -860,7 +904,7 @@
     "heroHeading": "Un coaching sur mesure pour un leadership durable",
     "intro": {
       "body": "À partir de là, je vous écoute attentivement, je vous guide dans une démarche d'expérimentation créative et je vous aide à trouver votre propre voie. Les séances sont une occasion rare de prendre du recul, de penser clairement et d'être honnête sur ce que vous devriez faire ensuite.",
-      "lead": "Chaque séance commence par un espace sûr — de la place pour explorer ce qui vous préoccupe, ou ce qui vous retient, sans jugement.",
+      "lead": "Chaque séance commence par un espace sûr — de la place pour explorer ce qui vous préoccupe, ou ce qui vous retient.",
       "photo": {
         "_type": "image",
         "alt": "Hannah assise dans un fauteuil, souriante, qui parle en faisant des gestes",
@@ -1030,9 +1074,15 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-consulting-fr",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "WcMQqS1INh1jkZwFijRClc",
+    "_system": {
+      "base": {
+        "id": "page-consulting-fr",
+        "rev": "3imqdgHU60ZU11iiF1sBg2"
+      }
+    },
     "_type": "pageConsulting",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-10T19:10:10Z",
     "body": [
       {
         "_key": "k2",
@@ -1042,7 +1092,7 @@
             "_key": "k1",
             "_type": "span",
             "marks": [],
-            "text": "Un conseil et une facilitation porteurs de sens"
+            "text": "Conseil à impact"
           }
         ],
         "markDefs": [],
@@ -1056,7 +1106,7 @@
             "_key": "k3",
             "_type": "span",
             "marks": [],
-            "text": "Une revue stratégique ? Une conduite du changement ? Votre prochaine table ronde stratégique ?"
+            "text": "Une revue stratégique ? Une démarche de transformation? Votre prochaine cycle de planification annuel ?"
           }
         ],
         "markDefs": [],
@@ -1070,7 +1120,7 @@
             "_key": "k5",
             "_type": "span",
             "marks": [],
-            "text": "Leader dans l'humanitaire et le développement, avec 20 ans d'expérience auprès d'équipes multiculturelles dans des pays allant de la Bolivie au Sénégal, et une connaissance approfondie de l'Afrique de l'Ouest et du Centre, j'apporte un savoir-faire opérationnel éprouvé et une expertise de direction pour renforcer l'impact stratégique de votre organisation."
+            "text": "En tant que leader dans l'humanitaire et le développement, avec 20 ans d'expérience auprès d'équipes multiculturelles dans des pays allant de la Bolivie au Sénégal, et une connaissance approfondie de l'Afrique de l'Ouest et du Centre, j'apporte un savoir-faire opérationnel éprouvé et une expertise de direction pour renforcer l'impact stratégique de votre organisation."
           }
         ],
         "markDefs": [],
@@ -1084,7 +1134,7 @@
             "_key": "k7",
             "_type": "span",
             "marks": [],
-            "text": "En tant que consultante et facilitatrice indépendante, je traduis les besoins de votre institution en une feuille de route concrète. Je suis basée au Sénégal et je travaille avec des clients du monde entier."
+            "text": "En tant que consultante et facilitatrice indépendante, je traduis les besoins de votre organisation en une feuille de route concrète. Je suis basée au Sénégal et je travaille avec des clients du monde entier, en anglais et en français."
           }
         ],
         "markDefs": [],
@@ -1095,9 +1145,13 @@
         "_type": "bookCallBlock",
         "booking": "consulting",
         "buttonLabel": "prendre rendez-vous",
-        "text": "Envie de faire route ensemble ? Parlons-en."
+        "text": "Envie de voyager ensemble ? Parlons-en."
       }
     ],
+    "fabric": {
+      "_ref": "00c12671-6bc5-4656-bb7e-d6d3b87ff444",
+      "_type": "reference"
+    },
     "heroHeading": "Conseil",
     "language": "fr",
     "seo": {
@@ -1109,15 +1163,15 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-facilitation-en",
-    "_rev": "xuOil9OmPCx3p8x7WTNzJ0",
+    "_rev": "46Z4ReDcKyY75OaMDpLy8g",
     "_system": {
       "base": {
         "id": "page-facilitation-en",
-        "rev": "bScXduWyTgQFYhD3wm1aIT"
+        "rev": "K8ce7v7lCBDhA5lrwiqlih"
       }
     },
     "_type": "pageFacilitation",
-    "_updatedAt": "2026-12-07T16:42:00Z",
+    "_updatedAt": "2026-12-10T19:20:02Z",
     "body": [
       {
         "_key": "k3",
@@ -1162,139 +1216,8 @@
         "asset": {
           "_ref": "image-55f8c11768bc63cc313797b883a18ec1596a1cbf-3360x2240-jpg",
           "_type": "reference"
-        }
-      },
-      {
-        "_key": "k7",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k6",
-            "_type": "span",
-            "marks": [],
-            "text": "How I work"
-          }
-        ],
-        "markDefs": [],
-        "style": "h3"
-      },
-      {
-        "_key": "k10",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k8",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "We start with the outcome."
-          },
-          {
-            "_key": "k9",
-            "_type": "span",
-            "marks": [],
-            "text": " Before we talk about an agenda, we agree what the session has to produce. A decision, a plan, a shared view of a problem, or a team that can work together again. Every part of the design serves that."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k13",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k11",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "I talk to people before the day."
-          },
-          {
-            "_key": "k12",
-            "_type": "span",
-            "marks": [],
-            "text": " Not only the person who booked me, but a cross-section of the people who’ll be in the room. That way I know what’s sitting under the surface before it surfaces at the worst moment."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k16",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k14",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "I hold the process, you own the answers."
-          },
-          {
-            "_key": "k15",
-            "_type": "span",
-            "marks": [],
-            "text": " My job is to guide the conversation, not to steer it towards my own conclusions. Your team knows its work. Decisions stick when the group reaches them itself."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k19",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k17",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "Everyone gets to speak."
-          },
-          {
-            "_key": "k18",
-            "_type": "span",
-            "marks": [],
-            "text": " I use small groups, structured rounds and anonymous input when hierarchy or politics make people cautious. Quieter colleagues, partners, people joining on a weak connection and people working in their second or third language all get a real chance to contribute."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k22",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k20",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "Nothing gets lost afterwards."
-          },
-          {
-            "_key": "k21",
-            "_type": "span",
-            "marks": [],
-            "text": " Before people leave, we write down who will do what, and by when. You get a written summary shortly after, so the momentum from the day carries into the weeks that follow."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "33789325228a",
-        "_type": "quoteBlock",
-        "testimonial": {
-          "_ref": "6e377a89-e659-428d-8a47-c01e7a142df4",
-          "_type": "reference"
-        }
+        },
+        "credit": "Photo courtesy of UNFPA"
       },
       {
         "_key": "k44",
@@ -1439,6 +1362,28 @@
         "style": "normal"
       },
       {
+        "_key": "66ff1fe6382b",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "k59",
+            "_type": "span",
+            "marks": [],
+            "text": ""
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "33789325228a",
+        "_type": "quoteBlock",
+        "testimonial": {
+          "_ref": "6e377a89-e659-428d-8a47-c01e7a142df4",
+          "_type": "reference"
+        }
+      },
+      {
         "_key": "k60",
         "_type": "block",
         "children": [
@@ -1503,9 +1448,15 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-facilitation-fr",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "bmYt5aR7V8C9tRa9iPto1z",
+    "_system": {
+      "base": {
+        "id": "page-facilitation-fr",
+        "rev": "3imqdgHU60ZU11iiF28HU2"
+      }
+    },
     "_type": "pageFacilitation",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-10T19:18:58Z",
     "body": [
       {
         "_key": "k3",
@@ -1537,281 +1488,21 @@
             "_key": "k4",
             "_type": "span",
             "marks": [],
-            "text": "Je conçois et j'anime les séances que votre organisation ne peut pas se permettre de rater : retraites stratégiques, journées d'équipe, ateliers avec les partenaires, revues après une réponse, et séances de planification quand le contexte a changé mais pas le plan."
+            "text": "Je conçois et j'anime les séances que votre organisation ne peut pas se permettre de rater : retraites stratégiques, journées d'équipe, ateliers avec les partenaires, discussions de table-rond, et séances de planification quand le contexte a changé mais pas le plan."
           }
         ],
         "markDefs": [],
         "style": "normal"
       },
       {
-        "_key": "k7",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k6",
-            "_type": "span",
-            "marks": [],
-            "text": "Ma façon de travailler"
-          }
-        ],
-        "markDefs": [],
-        "style": "h3"
-      },
-      {
-        "_key": "k10",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k8",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "Nous partons du résultat."
-          },
-          {
-            "_key": "k9",
-            "_type": "span",
-            "marks": [],
-            "text": " Avant de parler d'ordre du jour, nous convenons de ce que la séance doit produire. Une décision, un plan, une vision commune d'un problème, ou une équipe à nouveau capable de travailler ensemble. Chaque élément de la conception sert cet objectif."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k13",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k11",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "Je parle aux participants avant le jour J."
-          },
-          {
-            "_key": "k12",
-            "_type": "span",
-            "marks": [],
-            "text": " Pas seulement à la personne qui m'a sollicitée, mais à un échantillon des personnes qui seront dans la salle. Ainsi, je sais ce qui se joue sous la surface avant que cela n'éclate au pire moment."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k16",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k14",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "Je porte le processus, les réponses vous appartiennent."
-          },
-          {
-            "_key": "k15",
-            "_type": "span",
-            "marks": [],
-            "text": " Mon rôle est de guider la discussion, pas de l'orienter vers mes propres conclusions. Votre équipe connaît son travail. Les décisions tiennent quand le groupe les prend lui-même."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k19",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k17",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "Chacun a la parole."
-          },
-          {
-            "_key": "k18",
-            "_type": "span",
-            "marks": [],
-            "text": " J'utilise les petits groupes, les tours de parole structurés et les contributions anonymes quand la hiérarchie ou les enjeux politiques rendent les gens prudents. Les collègues plus discrets, le personnel national, les partenaires, les personnes connectées avec une liaison faible et celles qui travaillent dans leur deuxième ou troisième langue ont toutes une vraie chance de contribuer."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k22",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k20",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "Rien ne se perd ensuite."
-          },
-          {
-            "_key": "k21",
-            "_type": "span",
-            "marks": [],
-            "text": " Avant que chacun reparte, nous notons qui fera quoi, et pour quand. Vous recevez peu après une synthèse écrite, pour que l'élan de la journée se prolonge dans les semaines qui suivent."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k23",
-        "_type": "quoteBlock",
-        "testimonial": {
-          "_ref": "testimonial-fr-roseline-safe-space",
+        "_key": "9283248d0388",
+        "_type": "inlineImage",
+        "alt": "Hannah est en train de parler en tant que modératrice d'un table rond avec une audience",
+        "asset": {
+          "_ref": "image-55f8c11768bc63cc313797b883a18ec1596a1cbf-3360x2240-jpg",
           "_type": "reference"
-        }
-      },
-      {
-        "_key": "k25",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k24",
-            "_type": "span",
-            "marks": [],
-            "text": "Pourquoi l'expérience humanitaire fait la différence"
-          }
-        ],
-        "markDefs": [],
-        "style": "h3"
-      },
-      {
-        "_key": "k27",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k26",
-            "_type": "span",
-            "marks": [],
-            "text": "J'ai passé 20 ans comme leader dans l'humanitaire et le développement, dans des pays allant de la Bolivie au Sénégal, avec une solide expérience de l'Afrique de l'Ouest et du Centre. Cela change ce que je peux faire dans la salle."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k30",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k28",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "Vous n'avez pas à expliquer votre monde."
-          },
-          {
-            "_key": "k29",
-            "_type": "span",
-            "marks": [],
-            "text": " Je sais comment les réunions de coordination, les cycles de rapportage aux bailleurs, les contraintes de sécurité et le fort renouvellement du personnel déterminent ce qui est possible. Nous pouvons aborder les vrais sujets dès la première heure, pas à la troisième."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k33",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k31",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "Je peux travailler au rythme d'une crise."
-          },
-          {
-            "_key": "k32",
-            "_type": "span",
-            "marks": [],
-            "text": " Après une urgence soudaine, une équipe ne peut parfois consacrer que deux heures, au dernier moment, avec des informations qui évoluent encore. Je conçois des séances qui fonctionnent dans ces limites au lieu de faire comme si elles n'existaient pas."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k36",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k34",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "Je comprends les rapports de pouvoir."
-          },
-          {
-            "_key": "k35",
-            "_type": "span",
-            "marks": [],
-            "text": " Siège et bureau pays. Personnel international et personnel national. ONG internationales et partenaires locaux. Bailleurs et organisations qu'ils financent. Je conçois les séances pour que ces différences ne décident pas de qui a voix au chapitre."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k39",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k37",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "Je sais reconnaître une équipe épuisée."
-          },
-          {
-            "_key": "k38",
-            "_type": "span",
-            "marks": [],
-            "text": " J'ai moi-même mené des équipes à travers des réponses éprouvantes. Certains arrivent tout juste d'un déploiement difficile, chargés de stress ou de deuil. J'adapte le rythme du travail en conséquence, et je sais quand insister coûtera plus que cela ne rapportera."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k42",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k40",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "Des revues qui changent la prochaine réponse."
-          },
-          {
-            "_key": "k41",
-            "_type": "span",
-            "marks": [],
-            "text": " Les exercices de retour d'expérience produisent souvent un rapport que personne ne lit. J'anime des revues après action honnêtes, sans recherche de coupables, qui se terminent par des changements précis que quelqu'un s'est engagé à mettre en œuvre."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
+        },
+        "credit": "Crédit photo: UNFPA"
       },
       {
         "_key": "k44",
@@ -1931,13 +1622,37 @@
             "_key": "k57",
             "_type": "span",
             "marks": [],
-            "text": "Périodes de transition : l'arrivée d'un nouveau directeur pays, une restructuration, ou la clôture d'un programme"
+            "text": "Périodes de transition : l'arrivée d'un nouveau responsable, une restructuration, ou la clôture d'un programme"
           }
         ],
         "level": 1,
         "listItem": "bullet",
         "markDefs": [],
         "style": "normal"
+      },
+      {
+        "_key": "e0a482198ebf",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "6164466b50fc",
+            "_type": "span",
+            "marks": [],
+            "text": "Une table ronde stratégique réunissant bailleurs de fonds et partenaires"
+          }
+        ],
+        "level": 1,
+        "listItem": "bullet",
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "k23",
+        "_type": "quoteBlock",
+        "testimonial": {
+          "_ref": "10ae2ecc-4227-4c27-b29c-132e517af305",
+          "_type": "reference"
+        }
       },
       {
         "_key": "k60",
@@ -1961,7 +1676,7 @@
             "_key": "k61",
             "_type": "span",
             "marks": [],
-            "text": "Je suis basée au Sénégal et je travaille avec des organisations du monde entier. J'anime en présentiel en Afrique de l'Ouest et du Centre, et au-delà. Mes séances en ligne sont conçues pour fonctionner avec une faible bande passante, pour des équipes réparties entre plusieurs bureaux et fuseaux horaires."
+            "text": "Je suis basée au Sénégal et je travaille avec des organisations du monde entier. J'anime en présentiel en Afrique de l'Ouest et du Centre, et au-delà. "
           }
         ],
         "markDefs": [],
@@ -1975,7 +1690,7 @@
             "_key": "k63",
             "_type": "span",
             "marks": [],
-            "text": "Vous préparez un atelier, une retraite ou une revue ? Dites-moi ce que vous voulez qu'il permette d'atteindre, et nous construirons le déroulé ensemble."
+            "text": "Vous préparez un atelier, une retraite ou une revue ? Dites-moi ce que vous voulez atteindre, et nous construirons le déroulé ensemble."
           }
         ],
         "markDefs": [],
@@ -1986,9 +1701,13 @@
         "_type": "bookCallBlock",
         "booking": "facilitation",
         "buttonLabel": "prendre rendez-vous",
-        "text": "Envie de faire route ensemble ? Parlons-en."
+        "text": "Envie de voyager ensemble ? Parlons-en."
       }
     ],
+    "fabric": {
+      "_ref": "fabric-fabric-05",
+      "_type": "reference"
+    },
     "heroHeading": "Facilitation",
     "language": "fr",
     "seo": {
@@ -2062,9 +1781,19 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-faq-fr",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "3imqdgHU60ZU11iiF1nphi",
+    "_system": {
+      "base": {
+        "id": "page-faq-fr",
+        "rev": "B8D4SUiEstg8qeaXErQdLV"
+      }
+    },
     "_type": "pageFaq",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-08T16:44:45Z",
+    "fabric": {
+      "_ref": "1780794c-4982-4a35-aff8-92066976dc93",
+      "_type": "reference"
+    },
     "heroHeading": "Questions fréquentes :",
     "intro": [
       {
@@ -2075,7 +1804,7 @@
             "_key": "k1",
             "_type": "span",
             "marks": [],
-            "text": "Vous n'avez peut-être jamais fait de coaching, ou vous avez quelques premières questions ? Voici quelques-unes des questions les plus fréquentes et leurs réponses. N'hésitez pas à me contacter si vous souhaitez me demander quelque chose !"
+            "text": "Vous n'avez peut-être jamais fait de coaching, ou vous avez quelques premières questions ? Voici quelques-unes des questions les plus fréquentes et leurs réponses. N'hésitez pas à me contacter si vous souhaitez savoir quelque chose d’autre!"
           }
         ],
         "markDefs": [],
@@ -2106,7 +1835,7 @@
       }
     ],
     "seo": {
-      "description": "Vous n'avez peut-être jamais été accompagné·e par une ancienne cadre dirigeante de l'humanitaire, ou vous avez quelques premières questions ? Voici quelques-unes des questions les plus fréquentes et leurs réponses. N'hésitez pas à me contacter si vous souhaitez me demander quelque chose !\n",
+      "description": "Vous n'avez peut-être jamais été accompagné·e par un coach professionnel / une coach professionnelle, ou vous avez quelques premières questions ? Voici quelques-unes des questions les plus fréquentes et leurs réponses. N'hésitez pas à me contacter si vous souhaitez me demander quelque chose !\n",
       "title": "Questions fréquentes"
     },
     "showTestimonial": true
@@ -2114,15 +1843,15 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-home-en",
-    "_rev": "f6yGg6VVsvIbBkjjqU6VxI",
+    "_rev": "CbHEqvHqMQMIZSraDeKU7p",
     "_system": {
       "base": {
         "id": "page-home-en",
-        "rev": "jfCiCofg7wvEZel4PaezMI"
+        "rev": "CbHEqvHqMQMIZSraDeKLUO"
       }
     },
     "_type": "pageHome",
-    "_updatedAt": "2026-12-07T10:43:26Z",
+    "_updatedAt": "2026-12-14T17:13:52Z",
     "benefits": {
       "heading": "Benefit from my experiences:",
       "lines": [
@@ -2157,8 +1886,8 @@
       "body": "As an EMCC Senior Practitioner Coach and Mentor, I don't offer generic professional advice. I offer a deeply empathetic, judgement-free space…",
       "button": {
         "booking": "none",
-        "href": "",
-        "label": "book a call here"
+        "href": "/story",
+        "label": "my story"
       },
       "heading": "Bringing field experience to your leadership journey",
       "lead": "Today, I combine my 20-years of real-world field experience with proven, certified coaching frameworks.",
@@ -2240,15 +1969,15 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-home-fr",
-    "_rev": "7uiVWaGN3rko78bN3SCNRY",
+    "_rev": "46Z4ReDcKyY75OaMDpdB6w",
     "_system": {
       "base": {
         "id": "page-home-fr",
-        "rev": "B8D4SUiEstg8qeaXErQdLV"
+        "rev": "bmYt5aR7V8C9tRa9iPezTA"
       }
     },
     "_type": "pageHome",
-    "_updatedAt": "2026-12-08T10:49:15Z",
+    "_updatedAt": "2026-12-10T20:18:37Z",
     "benefits": {
       "heading": "Profitez de mon expérience :",
       "lines": [
@@ -2270,7 +1999,7 @@
       },
       {
         "_key": "item-1",
-        "body": "Face aux pressions propres au secteur humanitaire, il arrive qu'on ne trouve pas seul le chemin à suivre. Parler à des collègues ou à des amis aide, mais un coaching professionnel en leadership pour les managers d'ONG offre …",
+        "body": "Face aux pressions propres au secteur humanitaire, il arrive qu'on ne trouve pas seul son chemin. Parler à des collègues ou à des amis, cela peut aider, mais un coaching professionnel en leadership pour les managers d'ONG offre …",
         "button": {
           "booking": "none",
           "href": "/fr/faq",
@@ -2280,13 +2009,13 @@
       }
     ],
     "experience": {
-      "body": "En tant que coach et mentor certifiée EMCC Senior Practitioner, je ne donne pas de conseils professionnels génériques. Je vous offre un espace profondément bienveillant, sans jugement…",
+      "body": "En tant que coach et mentor certifiée EMCC Senior Practitioner, je vous offre un espace et des méthodes qui vous permettront de trouver votre voie…",
       "button": {
         "booking": "none",
-        "href": "",
-        "label": "prendre rendez-vous"
+        "href": "/fr/mon-parcours",
+        "label": "mon parcours"
       },
-      "heading": "Mettre l'expérience du terrain au service de votre parcours de leader",
+      "heading": "Mettre l'expérience terrain au service de votre parcours de leader",
       "lead": "Aujourd'hui, j'associe mes 20 ans d'expérience concrète du terrain à des méthodes de coaching certifiées et éprouvées.",
       "photo": {
         "_type": "image",
@@ -2472,19 +2201,53 @@
   {
     "_createdAt": "2026-12-07T13:55:01Z",
     "_id": "page-legal-fr",
-    "_rev": "bScXduWyTgQFYhD3wlDmMv",
+    "_rev": "5hMBl8vddwxPhKpNr88FdF",
+    "_system": {
+      "base": {
+        "id": "page-legal-fr",
+        "rev": "bScXduWyTgQFYhD3wlDmMv"
+      }
+    },
     "_type": "pageLegal",
-    "_updatedAt": "2026-12-07T13:55:01Z",
+    "_updatedAt": "2026-12-10T11:07:50Z",
     "body": [
       {
-        "_key": "lgfr1",
+        "_key": "7644ce768819",
         "_type": "block",
         "children": [
           {
-            "_key": "lgfr1s",
+            "_key": "ff23490c656f",
             "_type": "span",
             "marks": [],
-            "text": "Les mentions légales de ce site seront bientôt disponibles."
+            "text": "Ce site web est exploité par Hannah Gibbin en tant qu'Entreprise Individuelle. Immatriculée à Dakar, Sénégal : RCCM - SN DKR 2026 A 42853 ; NINEA - 013504354. Contact : hannah@hannahgibbin.com. Je suis responsable du contenu de ce site web."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "ab66e8cd91fc",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "ffae8fe5079d",
+            "_type": "span",
+            "marks": [],
+            "text": "L’héberger du site est:"
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "de65694675cb",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "da7ba10d8dbd",
+            "_type": "span",
+            "marks": [],
+            "text": "\nVercel Inc.\n440 N Barranca Ave #4133\nCovina, CA 91723\nÊtas Unis"
           }
         ],
         "markDefs": [],
@@ -2494,6 +2257,7 @@
     "heroHeading": "Mentions légales",
     "language": "fr",
     "seo": {
+      "description": "Mentions légales requis par la loi sénégalaise",
       "title": "Mentions légales"
     },
     "showTestimonial": false
@@ -2501,15 +2265,15 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-privacy-en",
-    "_rev": "xuOil9OmPCx3p8x7WTABOs",
+    "_rev": "3imqdgHU60ZU11iiFAxGew",
     "_system": {
       "base": {
         "id": "page-privacy-en",
-        "rev": "bScXduWyTgQFYhD3wlNXlf"
+        "rev": "xuOil9OmPCx3p8x7WTABOs"
       }
     },
     "_type": "pagePrivacy",
-    "_updatedAt": "2026-12-07T16:14:41Z",
+    "_updatedAt": "2026-12-09T18:15:16Z",
     "body": [
       {
         "_key": "k2",
@@ -2597,7 +2361,7 @@
             "_key": "k12",
             "_type": "span",
             "marks": [],
-            "text": " The booking calendar is provided by Calendly. When you book, Calendly collects the details you enter, such as your name, email address, phone number if you give it, and your answers to the booking questions. Calendly passes these to me so I can prepare for our call."
+            "text": " The booking calendar is provided by Cal.com. When you book, Cal.com collects the details you enter, such as your name, email address, phone number if you give it, and your answers to the booking questions. Cal.com passes these to me so I can prepare for our call. Cal.com stores this information in the United States. It is covered by the EU–US Data Privacy Framework, which the UK and EU recognise as protecting your information to their standard."
           }
         ],
         "markDefs": [],
@@ -2705,7 +2469,7 @@
             "_key": "k27",
             "_type": "span",
             "marks": [],
-            "text": "If you use the booking calendar, Calendly may set cookies so the calendar works. You can read about these in "
+            "text": "If you use the booking calendar, Cal.com may set cookies so the calendar works. You can read about these in Cal.com's privacy policy. You can read about these in "
           },
           {
             "_key": "k29",
@@ -2713,10 +2477,10 @@
             "marks": [
               "k28"
             ],
-            "text": "Calendly's cookie notice"
+            "text": "Cal.com's cookie notice"
           },
           {
-            "_key": "k30",
+            "_key": "f1b01fac952a",
             "_type": "span",
             "marks": [],
             "text": "."
@@ -2726,7 +2490,7 @@
           {
             "_key": "k28",
             "_type": "link",
-            "href": "https://calendly.com/legal/cookie-notice"
+            "href": "https://cal.com/privacy"
           }
         ],
         "style": "normal"
@@ -2965,7 +2729,7 @@
             "_key": "k62",
             "_type": "span",
             "marks": [],
-            "text": "Calendly, for bookings"
+            "text": "Cal.com, for bookings"
           }
         ],
         "level": 1,
@@ -3301,7 +3065,7 @@
             "marks": [
               "em"
             ],
-            "text": "Last updated: 7th December 2026"
+            "text": "Last updated: 9th December 2026"
           }
         ],
         "markDefs": [],
@@ -3319,9 +3083,15 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-privacy-fr",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "K8ce7v7lCBDhA5lrwwGbBv",
+    "_system": {
+      "base": {
+        "id": "page-privacy-fr",
+        "rev": "5hMBl8vddwxPhKpNr85mTN"
+      }
+    },
     "_type": "pagePrivacy",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-10T10:54:44Z",
     "body": [
       {
         "_key": "k2",
@@ -3345,7 +3115,7 @@
             "_key": "k3",
             "_type": "span",
             "marks": [],
-            "text": "Ce site est géré par Hannah Gibbin [exerçant sous le nom de / immatriculée sous : nom commercial, numéro d'immatriculation et pays], basée au Sénégal (« je », « me », « mon »). Je suis responsable des données personnelles collectées par l'intermédiaire de ce site."
+            "text": "Ce site est géré par Hannah Gibbin exerçant en tant qu’entreprise individuelle, basée au Sénégal (« je », « me », « mon »). Je suis responsable des données personnelles collectées par l'intermédiaire de ce site."
           }
         ],
         "markDefs": [],
@@ -3359,7 +3129,7 @@
             "_key": "k5",
             "_type": "span",
             "marks": [],
-            "text": "Cette politique explique quelles informations je collecte, pourquoi je les collecte, et ce que vous pouvez faire à ce sujet. Pour toute question, écrivez-moi à [adresse e-mail]."
+            "text": "Cette politique explique quelles informations je collecte, pourquoi je les collecte, et ce que vous pouvez faire à ce sujet. Pour toute question, écrivez-moi à hannah@hannahgibbin.com."
           }
         ],
         "markDefs": [],
@@ -3409,7 +3179,7 @@
             "_key": "k12",
             "_type": "span",
             "marks": [],
-            "text": " Le calendrier de réservation est fourni par Calendly. Lors de votre réservation, Calendly collecte les informations que vous saisissez, comme votre nom, votre adresse e-mail, votre numéro de téléphone si vous l'indiquez, et vos réponses aux questions de réservation. Calendly me les transmet afin que je puisse préparer notre échange."
+            "text": " Le calendrier de réservation est fourni par Cal.com. Lors de votre réservation, Cal.com collecte les informations que vous saisissez, comme votre nom, votre adresse e-mail, votre numéro de téléphone si vous l'indiquez, et vos réponses aux questions de réservation. Cal.com me les transmet afin que je puisse préparer notre échange. Cal.com conserve ces informations aux États-Unis, dans le cadre du Data Privacy Framework UE–États-Unis, que l'UE et le Royaume-Uni reconnaissent comme offrant une protection équivalente à la leur."
           }
         ],
         "markDefs": [],
@@ -3475,7 +3245,7 @@
             "_key": "k21",
             "_type": "span",
             "marks": [],
-            "text": " L'entreprise qui héberge ce site, [hébergeur, par ex. Vercel], conserve pendant une courte durée des journaux techniques, comme votre adresse IP, le type de navigateur et les pages que vous avez consultées. Ils servent à assurer le fonctionnement et la sécurité du site. Je ne les utilise pas pour vous identifier."
+            "text": " L'entreprise qui héberge ce site, Vercel, conserve pendant une courte durée des journaux techniques, comme votre adresse IP, le type de navigateur et les pages que vous avez consultées. Ils servent à assurer le fonctionnement et la sécurité du site. Je ne les utilise pas pour vous identifier."
           }
         ],
         "markDefs": [],
@@ -3517,18 +3287,18 @@
             "_key": "k27",
             "_type": "span",
             "marks": [],
-            "text": "Si vous utilisez le calendrier de réservation, Calendly peut déposer des cookies pour que le calendrier fonctionne. "
+            "text": "Si vous utilisez le calendrier de réservation, Cal.com peut déposer des cookies pour que le calendrier fonctionne. "
           },
           {
-            "_key": "k29",
+            "_key": "39b5437bdad2",
             "_type": "span",
             "marks": [
-              "k28"
+              "12a6875de0f5"
             ],
-            "text": "L'avis de Calendly sur les cookies"
+            "text": "La politique de confidentialité de Cal.com"
           },
           {
-            "_key": "k30",
+            "_key": "1448122f675d",
             "_type": "span",
             "marks": [],
             "text": " en donne le détail."
@@ -3536,9 +3306,9 @@
         ],
         "markDefs": [
           {
-            "_key": "k28",
+            "_key": "12a6875de0f5",
             "_type": "link",
-            "href": "https://calendly.com/legal/cookie-notice"
+            "href": "https://cal.com/privacy"
           }
         ],
         "style": "normal"
@@ -3777,7 +3547,7 @@
             "_key": "k62",
             "_type": "span",
             "marks": [],
-            "text": "Calendly, pour les réservations"
+            "text": "Cal.com, pour les réservations"
           }
         ],
         "level": 1,
@@ -3793,7 +3563,7 @@
             "_key": "k64",
             "_type": "span",
             "marks": [],
-            "text": "[fournisseur de messagerie]"
+            "text": "fournisseur de messagerie Proton"
           }
         ],
         "level": 1,
@@ -3809,7 +3579,7 @@
             "_key": "k66",
             "_type": "span",
             "marks": [],
-            "text": "[service de visioconférence, par ex. Zoom ou Google Meet]"
+            "text": "Service de visioconférence, incluyant Zoom ou Google Meet"
           }
         ],
         "level": 1,
@@ -3825,7 +3595,7 @@
             "_key": "k68",
             "_type": "span",
             "marks": [],
-            "text": "[comptable ou service de tenue de comptes]"
+            "text": "mon comptable"
           }
         ],
         "level": 1,
@@ -3841,7 +3611,7 @@
             "_key": "k70",
             "_type": "span",
             "marks": [],
-            "text": "[hébergeur, par ex. Vercel], pour les journaux techniques mentionnés ci-dessus"
+            "text": "hébergeur, Vercel, pour les journaux techniques mentionnés ci-dessus"
           }
         ],
         "level": 1,
@@ -3899,7 +3669,7 @@
             "_key": "k78",
             "_type": "span",
             "marks": [],
-            "text": "Je conserve les informations de réservation et les e-mails pendant [durée, par ex. deux ans] après notre dernier contact, sauf si nous commençons à travailler ensemble. Je conserve les dossiers clients pendant [durée, par ex. six ans] après la fin de notre collaboration, afin de respecter les exigences comptables et légales. Ensuite, je les supprime de manière sécurisée."
+            "text": "Je conserve les informations de réservation et les e-mails pendant deux ans après notre dernier contact, sauf si nous commençons à travailler ensemble. Je conserve les dossiers clients pendant six ans après la fin de notre collaboration, afin de respecter les exigences comptables et légales. Ensuite, je les supprime de manière sécurisée."
           }
         ],
         "markDefs": [],
@@ -4021,7 +3791,7 @@
             "_key": "k94",
             "_type": "span",
             "marks": [],
-            "text": "Écrivez-moi à [adresse e-mail] et je vous répondrai sous [délai, par ex. un mois]. Vous pouvez également adresser une réclamation à l'autorité de protection des données de votre pays. Au Sénégal, il s'agit de [l'autorité compétente, par ex. la Commission de Protection des Données Personnelles]."
+            "text": "Écrivez-moi à hannah@hannahgibbin.com et je vous répondrai sous un mois. Vous pouvez également adresser une réclamation à l'autorité de protection des données de votre pays. Au Sénégal, il s'agit de la Commission de Protection des Données Personnelles."
           }
         ],
         "markDefs": [],
@@ -4113,7 +3883,7 @@
             "marks": [
               "em"
             ],
-            "text": "Dernière mise à jour : [date]"
+            "text": "Dernière mise à jour : 10 décembre 2026"
           }
         ],
         "markDefs": [],
@@ -4154,10 +3924,20 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-reviews-fr",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "K8ce7v7lCBDhA5lrwiocU3",
+    "_system": {
+      "base": {
+        "id": "page-reviews-fr",
+        "rev": "UrksATbwwruKSdcYO2GVuT"
+      }
+    },
     "_type": "pageReviews",
-    "_updatedAt": "2026-11-27T09:52:10Z",
-    "heroHeading": "Ce que disent les clients",
+    "_updatedAt": "2026-12-08T17:12:48Z",
+    "fabric": {
+      "_ref": "1704c743-bd13-432c-94a7-31a5e9ea9ec1",
+      "_type": "reference"
+    },
+    "heroHeading": "Ce que disent mes clients",
     "intro": "",
     "language": "fr",
     "seo": {
@@ -4354,15 +4134,15 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-story-fr",
-    "_rev": "29EmJAw5ZFJrq7uCEtvl5t",
+    "_rev": "K8ce7v7lCBDhA5lrwiZJD5",
     "_system": {
       "base": {
         "id": "page-story-fr",
-        "rev": "XhvcaAYhuVsvwHZVRVV1bO"
+        "rev": "29EmJAw5ZFJrq7uCEtvl5t"
       }
     },
     "_type": "pageStory",
-    "_updatedAt": "2026-12-08T11:55:09Z",
+    "_updatedAt": "2026-12-08T16:34:34Z",
     "body": [
       {
         "_key": "k2",
@@ -4427,7 +4207,7 @@
             "_key": "k8",
             "_type": "span",
             "marks": [],
-            "text": "Vingt ans de leadership dans l'humanitaire et le développement m'ont appris à prendre des décisions lourdes de conséquences avec des informations incomplètes, à gagner rapidement la confiance au-delà des différences culturelles, et à continuer d'avancer même quand il n'existe pas de solution unique. Mais ils m'ont aussi appris à quel point il est facile de se perdre dans la mission."
+            "text": "Vingt ans de leadership dans les secteurs humanitaire et de développement m'ont appris à prendre des décisions lourdes de conséquences avec des informations incomplètes, à gagner rapidement la confiance au-delà des différences culturelles, et à continuer d'avancer même quand il n'existe pas de solution unique. Mais ils m'ont aussi appris à quel point il est facile de se perdre dans la mission."
           }
         ],
         "markDefs": [],
@@ -4455,7 +4235,7 @@
             "_key": "k12",
             "_type": "span",
             "marks": [],
-            "text": "Je sais d'expérience ce que c'est que de composer avec une complexité organisationnelle intense, de mener des équipes à travers des crises éprouvantes, et de douter de soi au moment même où l'on a le plus besoin de clarté. J'ai moi-même traversé de nombreuses transitions — m'installer dans des environnements inconnus, changer d'orientation professionnelle, et repartir de zéro plus d'une fois."
+            "text": "Je sais d'expérience ce que c'est de naviguer la complexité organisationnelle, de mener des équipes à travers des crises éprouvantes, et de douter de soi-même au moment où l'on a le plus besoin de clarté. J'ai moi-même traversé de nombreuses transitions — m'installer dans des environnements inconnus, changer d'orientation professionnelle, et repartir de zéro plus d'une fois."
           }
         ],
         "markDefs": [],
@@ -4522,7 +4302,7 @@
         "_type": "bookCallBlock",
         "booking": "none",
         "buttonLabel": "prendre rendez-vous",
-        "text": "Envie de faire route ensemble ? Parlons-en."
+        "text": "Envie de voyager ensemble ? Parlons-en."
       }
     ],
     "fabric": {
@@ -4540,15 +4320,15 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-terms-en",
-    "_rev": "xuOil9OmPCx3p8x7WSQmzK",
+    "_rev": "K8ce7v7lCBDhA5lrwqcV1L",
     "_system": {
       "base": {
         "id": "page-terms-en",
-        "rev": "B8D4SUiEstg8qeaXErQdLV"
+        "rev": "xuOil9OmPCx3p8x7WSQmzK"
       }
     },
     "_type": "pageTerms",
-    "_updatedAt": "2026-12-07T14:55:13Z",
+    "_updatedAt": "2026-12-09T18:16:51Z",
     "body": [
       {
         "_key": "k2",
@@ -4740,7 +4520,7 @@
             "_key": "k27",
             "_type": "span",
             "marks": [],
-            "text": "Bookings are made through Calendly, a third-party scheduling service, which has its own terms and privacy policy. Booking a discovery call doesn’t commit you to anything, and doesn’t commit me to taking on the work."
+            "text": "Bookings are made through Cal.com, a third-party scheduling service, which has its own terms and privacy policy. Booking a discovery call doesn’t commit you to anything, and doesn’t commit me to taking on the work."
           }
         ],
         "markDefs": [],
@@ -4768,7 +4548,7 @@
             "_key": "k31",
             "_type": "span",
             "marks": [],
-            "text": "This website may link to other websites, such as Calendly. I don’t control them and I’m not responsible for their content, availability or how they use your information."
+            "text": "This website may link to other websites, such as Cal.com. I don’t control them and I’m not responsible for their content, availability or how they use your information."
           }
         ],
         "markDefs": [],
@@ -5014,7 +4794,7 @@
             "marks": [
               "em"
             ],
-            "text": "Last updated: 7th December 2026"
+            "text": "Last updated: 9th December 2026"
           }
         ],
         "markDefs": [],
@@ -5024,7 +4804,7 @@
     "heroHeading": "Terms of use",
     "language": "en",
     "seo": {
-      "description": "This website is run by Hannah Gibbin trading as a Sole Proprietorship (Entreprise Individuelle), registered in Dakar, Senegal: RCCM - SN DKR 2026 A 42853 ; NINEA - 013504354. (“I”, “me”, “my”). By using this website, you agree to these terms. If you don’t agree, please don’t use the site.",
+      "description": "This website is run by Hannah Gibbin trading as a Sole Proprietorship (Entreprise Individuelle), registered in Dakar, Senegal. (“I”, “me”, “my”). By using this website, you agree to these terms. If you don’t agree, please don’t use the site.",
       "title": "Terms of use"
     },
     "showTestimonial": false
@@ -5032,9 +4812,15 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "page-terms-fr",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "K8ce7v7lCBDhA5lrwwKL7P",
+    "_system": {
+      "base": {
+        "id": "page-terms-fr",
+        "rev": "B8D4SUiEstg8qeaXErQdLV"
+      }
+    },
     "_type": "pageTerms",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-10T11:04:07Z",
     "body": [
       {
         "_key": "k2",
@@ -5058,7 +4844,7 @@
             "_key": "k3",
             "_type": "span",
             "marks": [],
-            "text": "Ce site est géré par Hannah Gibbin [exerçant sous le nom de / immatriculée sous : nom commercial, numéro d'immatriculation et pays], basée au Sénégal (« je », « me », « mon »). En utilisant ce site, vous acceptez les présentes conditions. Si vous ne les acceptez pas, merci de ne pas utiliser le site."
+            "text": "Ce site est géré par Hannah Gibbin exerçant en tant qu’entreprise individuelle, basée au Sénégal (« je », « me », « mon »). En utilisant ce site, vous acceptez les présentes conditions. Si vous ne les acceptez pas, merci de ne pas utiliser le site."
           }
         ],
         "markDefs": [],
@@ -5226,7 +5012,7 @@
             "_key": "k27",
             "_type": "span",
             "marks": [],
-            "text": "Les réservations se font via Calendly, un service de planification tiers, qui a ses propres conditions et sa propre politique de confidentialité. Réserver un appel découverte ne vous engage à rien, et ne m'engage pas à accepter la mission."
+            "text": "Les réservations se font via Cal.com, un service de planification tiers, qui a ses propres conditions et sa propre politique de confidentialité. Réserver un appel découverte ne vous engage à rien, et ne m'engage pas à accepter la mission."
           }
         ],
         "markDefs": [],
@@ -5254,7 +5040,7 @@
             "_key": "k31",
             "_type": "span",
             "marks": [],
-            "text": "Ce site peut renvoyer vers d'autres sites, comme Calendly. Je ne les contrôle pas et je ne suis pas responsable de leur contenu, de leur disponibilité ni de la manière dont ils utilisent vos informations."
+            "text": "Ce site peut renvoyer vers d'autres sites, comme Cal.com. Je ne les contrôle pas et je ne suis pas responsable de leur contenu, de leur disponibilité ni de la manière dont ils utilisent vos informations."
           }
         ],
         "markDefs": [],
@@ -5500,7 +5286,7 @@
             "marks": [
               "em"
             ],
-            "text": "Dernière mise à jour : [date]"
+            "text": "Dernière mise à jour : 10 décembre 2026"
           }
         ],
         "markDefs": [],
@@ -5510,427 +5296,78 @@
     "heroHeading": "Conditions d'utilisation",
     "language": "fr",
     "seo": {
-      "description": "Ce site est géré par Hannah Gibbin [exerçant sous le nom de / immatriculée sous : nom commercial, numéro d'immatriculation et pays], basée au Sénégal (« je », « me », « mon »). En utilisant ce site, vous acceptez les présentes conditions. Si vous ne les acceptez pas, merci de ne pas utiliser le site.",
+      "description": "Ce site est géré par Hannah Gibbin [exerçant en tant qu’entreprise individuelle, basée a Dakar, Sénégal (« je », « me », « mon »). En utilisant ce site, vous acceptez les présentes conditions. Si vous ne les acceptez pas, merci de ne pas utiliser le site.",
       "title": "Conditions d'utilisation"
     },
     "showTestimonial": false
   },
   {
     "_createdAt": "2026-11-27T09:26:19Z",
-    "_id": "post-en-as-2-6-million-hungry-malawians-fight-drought-and-aid-cuts-did-cop-31-provide-any-answers",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
-    "_type": "post",
-    "_updatedAt": "2026-11-27T09:52:10Z",
-    "content": [
-      {
-        "_key": "k2",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k1",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "In Phalombe, one of just three southern districts receiving limited WFP relief, 51-year-old Doreen Chasauka stood at the edge of her parched plot, with still no hint of rain in the sky."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k4",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k3",
-            "_type": "span",
-            "marks": [],
-            "text": "Her first crop shrivelled in dry spells earlier this year. Now she is waiting for hopefully good rains in early December that will allow her to turn the baked soil and start planting. Then she needs to wait again until March before she can harvest."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k6",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k5",
-            "_type": "span",
-            "marks": [],
-            "text": "In the meantime, her family is struggling. Earlier this month she walked to her local aid distribution point to check the updated WFP food assistance lists and found her name missing – a serious blow."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k8",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k7",
-            "_type": "span",
-            "marks": [
-              "em"
-            ],
-            "text": "“Last year the cash transfers kept my children from going to bed hungry,” the mother of four said. This time the village committee, which helps verify local aid recipients, told her the money had run out: “They said only the very worst-off households made the list, and the rest of us must find our own way until March.”"
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k12",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k9",
-            "_type": "span",
-            "marks": [],
-            "text": "She is doing what she can to earn a little money. That includes foraging for "
-          },
-          {
-            "_key": "k10",
-            "_type": "span",
-            "marks": [
-              "em"
-            ],
-            "text": "chitedze,"
-          },
-          {
-            "_key": "k11",
-            "_type": "span",
-            "marks": [],
-            "text": " or wild buffalo beans, a famine food that needs careful processing as the furry pods cause severe itching and the seeds are toxic."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k14",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k13",
-            "_type": "span",
-            "marks": [],
-            "text": "Several times a week she wakes before dawn, balances a basin on her head, and walks to the nearest trading centre to hawk the beans door to door and at the motorcycle taxi rank."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k18",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k15",
-            "_type": "span",
-            "marks": [],
-            "text": "In a good year she wouldn’t have bothered with "
-          },
-          {
-            "_key": "k16",
-            "_type": "span",
-            "marks": [
-              "em"
-            ],
-            "text": "chitedze"
-          },
-          {
-            "_key": "k17",
-            "_type": "span",
-            "marks": [],
-            "text": " – preparing it safely requires repeated boiling, and water changing – but it's how she affords maize flour to feed her children."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k20",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k19",
-            "_type": "span",
-            "marks": [],
-            "text": "The anatomy of the cuts"
-          }
-        ],
-        "markDefs": [],
-        "style": "h2"
-      },
-      {
-        "_key": "k25",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k21",
-            "_type": "span",
-            "marks": [],
-            "text": "Across Malawi, 2.6 million people – roughly 14% of the population – will face acute food shortages through March 2027, according to the "
-          },
-          {
-            "_key": "k23",
-            "_type": "span",
-            "marks": [
-              "k22",
-              "strong"
-            ],
-            "text": "Malawi Vulnerability Assessment Committee"
-          },
-          {
-            "_key": "k24",
-            "_type": "span",
-            "marks": [],
-            "text": "."
-          }
-        ],
-        "markDefs": [
-          {
-            "_key": "k22",
-            "_type": "link",
-            "href": "https://www.ipcinfo.org/ipc-country-analysis/details-map/pt/c/1165423/?iso3=MWI"
-          }
-        ],
-        "style": "normal"
-      },
-      {
-        "_key": "k30",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k26",
-            "_type": "span",
-            "marks": [],
-            "text": "A $142.3 million six-month funding shortfall has forced the WFP to slash its lean season response by roughly a third, according to its "
-          },
-          {
-            "_key": "k28",
-            "_type": "span",
-            "marks": [
-              "k27",
-              "strong"
-            ],
-            "text": "October country brief"
-          },
-          {
-            "_key": "k29",
-            "_type": "span",
-            "marks": [],
-            "text": ". The agency can now reach just 400,000 people across three districts in the climate-vulnerable Lower Shire Valley: Chikwawa, Nsanje, and Phalombe."
-          }
-        ],
-        "markDefs": [
-          {
-            "_key": "k27",
-            "_type": "link",
-            "href": "https://docs.wfp.org/api/documents/WFP-0000176619/download/"
-          }
-        ],
-        "style": "normal"
-      },
-      {
-        "_key": "k32",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k31",
-            "_type": "span",
-            "marks": [],
-            "text": "The triage leaves neighbouring hard-hit districts – and thousands of desperate households inside the prioritised districts – entirely without WFP food parcels or cash transfers."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k37",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k33",
-            "_type": "span",
-            "marks": [],
-            "text": "The agency has also been "
-          },
-          {
-            "_key": "k35",
-            "_type": "span",
-            "marks": [
-              "k34",
-              "strong"
-            ],
-            "text": "forced to cut"
-          },
-          {
-            "_key": "k36",
-            "_type": "span",
-            "marks": [],
-            "text": " nearly half of the 60,000 people in the Dzaleka refugee camp – just outside the capital, Lilongwe – from food aid due to the donor shortfalls."
-          }
-        ],
-        "markDefs": [
-          {
-            "_key": "k34",
-            "_type": "link",
-            "href": "https://www.wfp.org/news/funding-shortages-force-wfp-prioritise-food-assistance-refugees-malawi"
-          }
-        ],
-        "style": "normal"
-      },
-      {
-        "_key": "k45",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k38",
-            "_type": "span",
-            "marks": [],
-            "text": "WFP Malawi Country Director Hyoung-Joon Lim described the impossible choices humanitarians now face. "
-          },
-          {
-            "_key": "k39",
-            "_type": "span",
-            "marks": [
-              "em"
-            ],
-            "text": "“We have now reached a devastating turning point: We are no longer just cutting rations, we are being forced to cut people off food assistance altogether,”"
-          },
-          {
-            "_key": "k40",
-            "_type": "span",
-            "marks": [],
-            "text": " he said in a statement. "
-          },
-          {
-            "_key": "k41",
-            "_type": "span",
-            "marks": [
-              "em"
-            ],
-            "text": "“No one should have to decide which hungry family eats and which goes without.”\n\nthis content is taken from website: "
-          },
-          {
-            "_key": "k43",
-            "_type": "span",
-            "marks": [
-              "em",
-              "k42"
-            ],
-            "text": "Humanitarian News"
-          },
-          {
-            "_key": "k44",
-            "_type": "span",
-            "marks": [
-              "em"
-            ],
-            "text": " as an example blog post."
-          }
-        ],
-        "markDefs": [
-          {
-            "_key": "k42",
-            "_type": "link",
-            "href": "https://www.thenewhumanitarian.org/news-feature/2026/11/23/malawi-fight-drought-aid-cuts-did-cop31-provide-answers"
-          }
-        ],
-        "style": "normal"
-      }
-    ],
-    "cover": {
-      "alt": "hand holding grain",
-      "image": {
-        "_type": "image",
-        "asset": {
-          "_ref": "image-61bff7b2b4ae078e1e21d99cda3718adfc5db785-1600x1067-webp",
-          "_type": "reference"
-        }
-      }
-    },
-    "date": "2026-11-25",
-    "language": "en",
-    "slug": {
-      "_type": "slug",
-      "current": "as-2-6-million-hungry-malawians-fight-drought-and-aid-cuts-did-cop-31-provide-any-answers"
-    },
-    "summary": "As world leaders and climate negotiators pack up after the failed COP31 gathering in Türkiye, drought-hit southern Malawi is entering its annual lean season with 2.6 million hungry people left off World Food Programme (WFP) aid registers.",
-    "title": "As 2.6 million hungry Malawians fight drought and aid cuts, did COP31 provide any answers?"
-  },
-  {
-    "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "post-en-welcome-to-my-blog",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "VCH3iHvAyMYLAtYaP3IHRL",
+    "_system": {
+      "base": {
+        "id": "post-en-welcome-to-my-blog",
+        "rev": "EN6YauXifg2a4JsEOiEGlo"
+      }
+    },
     "_type": "post",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-17T09:34:48Z",
     "content": [
       {
-        "_key": "k9",
+        "_key": "92ed269f2ec9",
         "_type": "block",
         "children": [
           {
-            "_key": "k1",
+            "_key": "857021a42676",
             "_type": "span",
             "marks": [],
-            "text": "Content TBA. This sample post shows how a blog post looks on the site: headings, "
-          },
-          {
-            "_key": "k2",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "bold"
-          },
-          {
-            "_key": "k3",
-            "_type": "span",
-            "marks": [],
-            "text": " and "
-          },
-          {
-            "_key": "k4",
-            "_type": "span",
-            "marks": [
-              "em"
-            ],
-            "text": "italic"
-          },
-          {
-            "_key": "k5",
-            "_type": "span",
-            "marks": [],
-            "text": " text, "
-          },
-          {
-            "_key": "k7",
-            "_type": "span",
-            "marks": [
-              "k6"
-            ],
-            "text": "links"
-          },
-          {
-            "_key": "k8",
-            "_type": "span",
-            "marks": [],
-            "text": ", lists and photos."
+            "text": "There comes a point in many careers when you begin to feel an itch. Something feels a bit off, maybe you’re fatigued of the role, or you’re no longer feeling fully mission-aligned. Perhaps you’re looking for something different, a new personal or a professional challenge."
           }
         ],
-        "markDefs": [
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "936913033506",
+        "_type": "block",
+        "children": [
           {
-            "_key": "k6",
-            "_type": "link",
-            "href": "/coaching"
+            "_key": "c2eb52a99616",
+            "_type": "span",
+            "marks": [],
+            "text": "For me, that moment arrived this year."
           }
         ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "764bfaa67186",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "c2eb52a99616",
+            "_type": "span",
+            "marks": [],
+            "text": "After more than nine years in my organisation, I stepped out of my senior management role and out of full-time employment. It was my decision, and it felt like the right move, but it certainly took bravery. "
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "4b57130d889e",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "c2eb52a99616",
+            "_type": "span",
+            "marks": [],
+            "text": "Today, I am self-employed, focusing full-time on my coaching practice, and enjoying a new sense of freedom"
+          }
+        ],
+        "markDefs": [],
         "style": "normal"
       },
       {
@@ -5941,82 +5378,237 @@
             "_key": "k10",
             "_type": "span",
             "marks": [],
-            "text": "A heading inside a post"
+            "text": "Looking back with gratitude"
           }
         ],
         "markDefs": [],
         "style": "h2"
       },
       {
-        "_key": "k13",
+        "_key": "85748a4c5b86",
         "_type": "block",
         "children": [
           {
-            "_key": "k12",
+            "_key": "a46f7b7c16df",
             "_type": "span",
             "marks": [],
-            "text": "A list item"
+            "text": "I feel privileged to have worked for 20 years in the humanitarian and development sectors. From the DRC and Sierra Leone to regional roles across West Africa, I’ve faced steep learning curves, navigated complexity and faced unexpected challenges. I’ve thrived on connection, valuing difference, shared determination and commitment."
           }
         ],
-        "level": 1,
-        "listItem": "bullet",
         "markDefs": [],
         "style": "normal"
       },
       {
-        "_key": "k15",
+        "_key": "9f12697d2fc9",
         "_type": "block",
         "children": [
           {
-            "_key": "k14",
+            "_key": "f1bcad83f406",
             "_type": "span",
             "marks": [],
-            "text": "Another list item"
+            "text": "But with so many changes in the sector and within my organisation over the last year, it finally felt like time for a shift for me. I was searching for a new challenge, I wanted more control over my decisions, and I was ready to commit to redressing my work-life balance."
           }
         ],
-        "level": 1,
-        "listItem": "bullet",
         "markDefs": [],
         "style": "normal"
       },
       {
-        "_key": "k17",
+        "_key": "d7d5cc3903ac",
         "_type": "block",
         "children": [
           {
-            "_key": "k16",
+            "_key": "k10",
             "_type": "span",
             "marks": [],
-            "text": "A quotation stands out like this."
+            "text": "Crafting a good ending"
           }
         ],
         "markDefs": [],
-        "style": "blockquote"
+        "style": "h2"
       },
       {
-        "_key": "k18",
-        "_type": "quoteBlock",
-        "testimonial": {
-          "_ref": "testimonial-en-roseline-exhaling",
-          "_type": "reference"
-        }
+        "_key": "2b9654c601c1",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "17f258d5536f",
+            "_type": "span",
+            "marks": [],
+            "text": "As I stepped out, creating a good ending was hugely important to me and I spent a lot of time thinking about how best to do it. I chose to craft this ending with care – taking time to speak to those who would be directly impacted by my decision – my team, my peers, my collaborators and so many people who I’d had the privilege and opportunity to work with – sharing with them my story and taking time to thank each of them."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
       },
       {
-        "_key": "k19",
-        "_type": "faqBlock",
-        "faq": {
-          "_ref": "faq-en-how-do-i-choose-the-right-coach-for-humanitarian-work",
-          "_type": "reference"
-        }
+        "_key": "cca86b23bb03",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "9f2ece3aeb9d",
+            "_type": "span",
+            "marks": [],
+            "text": "I chose to use my time helping to put things on the right path for once I’d left, working to wrap up loose ends and ultimately handing over a gift to my successor, tied up with a beautiful bow. I still see the image of this metaphor in my mind – there was so much in that gift, and as with any gift the receiver could choose to do what they wished with it."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
       },
       {
-        "_key": "k20",
-        "_type": "inlineImage",
-        "alt": "Hannah reading a book",
-        "asset": {
-          "_ref": "image-81cd2786eba57dbd934d35e6ccc4075218d6d8dc-1600x1066-jpg",
-          "_type": "reference"
-        }
+        "_key": "955c0d98b7ca",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "k10",
+            "_type": "span",
+            "marks": [],
+            "text": "Stepping into the unknown"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "f86fb8b029ec",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "772131ba9762",
+            "_type": "span",
+            "marks": [],
+            "text": "That all sounds quite simple, but in fact the transition was not quite that easy. The dilemma of stepping away from a well-paid, well-respected role and organisation. Separating my identity from the work I had done for so many years. The uncertainty of working for myself for the first time ever. The self-doubt: "
+          },
+          {
+            "_key": "3300c2ac1d4c",
+            "_type": "span",
+            "marks": [
+              "em"
+            ],
+            "text": "Can I do this? Will it work? Am I sure I want to do this?"
+          },
+          {
+            "_key": "7c0a6f1721ae",
+            "_type": "span",
+            "marks": [],
+            "text": " Yet once I took the time to share my news with colleagues, I felt a sense of calm. I knew I was making the right decision."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "ec6cd1a13aa9",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "k10",
+            "_type": "span",
+            "marks": [],
+            "text": "Embracing a new beginning"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "e729f4ff6c1f",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "9a0c2793a902",
+            "_type": "span",
+            "marks": [],
+            "text": "And now I’m in my new beginning. I’m coupling my coaching expertise with the last 20 years of working in the field, collaborating across cultures, and leading teams through highs and lows. Through my coaching practice, I support leaders to untangle their thoughts, to navigate through transitions, to find sustainable ways to lead without burning out."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "6ade297cc6e1",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "eee27081e641",
+            "_type": "span",
+            "marks": [],
+            "text": "I’ve only just started painting the picture of this independent chapter, so ask me again in a few months how it’s going. What I can say is that believing in myself was important – being brave to take the leap and yet trusting myself that this new beginning was possible."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "e788c454d120",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "eee27081e641",
+            "_type": "span",
+            "marks": [],
+            "text": "Creating a support network has also been vital – not just cheerleaders at my side, but also those who challenge me, those who push open doors for me, those who are thought partners, those who gift me with business insights and skills before I even realise I need them. Most importantly, I’ve had to get comfortable with the unknown (hard for a control freak!) – taking baby steps to try to create what I envisioned – it’s not always straightforward, but I’m definitely learning every single day."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "5b75f93ec79a",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "k10",
+            "_type": "span",
+            "marks": [],
+            "text": "What about you? "
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "6b444689b420",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "f12c6862c63a",
+            "_type": "span",
+            "marks": [],
+            "text": "Is something drawing to a close? Or are you investing in a new beginning?"
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "6d99d58be9cf",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "aefe8fa16d3b",
+            "_type": "span",
+            "marks": [
+              "em"
+            ],
+            "text": "If you’re facing your own crossroads – contemplating your next chapter, feeling stretched thin, navigating a transition – reach out to me – I’d love to hear your story and explore how the coaching space might support you."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "2f86a7a04a8b",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "2fb6b73ec5bd",
+            "_type": "span",
+            "marks": [],
+            "text": "\n"
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
       }
     ],
     "cover": {
@@ -6029,421 +5621,82 @@
         }
       }
     },
-    "date": "2026-11-24",
+    "date": "2026-12-14",
     "language": "en",
     "slug": {
       "_type": "slug",
-      "current": "welcome-to-my-blog"
+      "current": "good-endings-and-new-beginnings"
     },
-    "summary": "A sample post showing how blog posts look. Replace or delete it in Keystatic.",
-    "title": "Welcome to my blog"
-  },
-  {
-    "_createdAt": "2026-11-27T09:26:19Z",
-    "_id": "post-fr-alors-que-2-6-millions-de-malawiens-affames-luttent-contre-la-secheresse",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
-    "_type": "post",
-    "_updatedAt": "2026-11-27T09:52:10Z",
-    "content": [
-      {
-        "_key": "k2",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k1",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "À Phalombe, l’un des trois seuls districts du Sud à recevoir une aide limitée du PAM, Doreen Chasauka, 51 ans, se tenait au bord de sa parcelle desséchée, sans le moindre signe de pluie dans le ciel."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k4",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k3",
-            "_type": "span",
-            "marks": [],
-            "text": "Sa première récolte s’est flétrie pendant les épisodes de sécheresse plus tôt dans l’année. Elle attend maintenant de bonnes pluies début décembre, qui lui permettraient de retourner la terre durcie et de commencer à semer. Il lui faudra ensuite attendre encore jusqu’en mars avant de pouvoir récolter."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k6",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k5",
-            "_type": "span",
-            "marks": [],
-            "text": "En attendant, sa famille est en difficulté. Au début du mois, elle s’est rendue à pied à son point de distribution local pour consulter les listes actualisées de l’assistance alimentaire du PAM, et a constaté que son nom n’y figurait pas – un coup dur."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k8",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k7",
-            "_type": "span",
-            "marks": [
-              "em"
-            ],
-            "text": "« L’an dernier, les transferts monétaires évitaient à mes enfants d’aller se coucher le ventre vide », raconte cette mère de quatre enfants. Cette fois, le comité villageois, qui aide à vérifier les bénéficiaires locaux de l’aide, lui a dit que l’argent était épuisé : « Ils ont dit que seuls les ménages les plus démunis figuraient sur la liste, et que nous autres devions nous débrouiller seuls jusqu’en mars. »"
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k12",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k9",
-            "_type": "span",
-            "marks": [],
-            "text": "Elle fait ce qu’elle peut pour gagner un peu d’argent. Elle cueille notamment du "
-          },
-          {
-            "_key": "k10",
-            "_type": "span",
-            "marks": [
-              "em"
-            ],
-            "text": "chitedze"
-          },
-          {
-            "_key": "k11",
-            "_type": "span",
-            "marks": [],
-            "text": ", ou haricot de buffle sauvage, un aliment de famine qui demande une préparation minutieuse : les gousses velues provoquent de fortes démangeaisons et les graines sont toxiques."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k14",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k13",
-            "_type": "span",
-            "marks": [],
-            "text": "Plusieurs fois par semaine, elle se lève avant l’aube, pose une bassine sur sa tête et marche jusqu’au centre commercial le plus proche pour vendre les haricots au porte-à-porte et à la station de moto-taxis."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k18",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k15",
-            "_type": "span",
-            "marks": [],
-            "text": "Une bonne année, elle ne se serait pas donné la peine de récolter du "
-          },
-          {
-            "_key": "k16",
-            "_type": "span",
-            "marks": [
-              "em"
-            ],
-            "text": "chitedze"
-          },
-          {
-            "_key": "k17",
-            "_type": "span",
-            "marks": [],
-            "text": " – le préparer sans danger exige de le faire bouillir à plusieurs reprises en changeant l’eau –, mais c’est ce qui lui permet d’acheter de la farine de maïs pour nourrir ses enfants."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k20",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k19",
-            "_type": "span",
-            "marks": [],
-            "text": "Anatomie des coupes"
-          }
-        ],
-        "markDefs": [],
-        "style": "h2"
-      },
-      {
-        "_key": "k25",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k21",
-            "_type": "span",
-            "marks": [],
-            "text": "Dans l’ensemble du Malawi, 2,6 millions de personnes – environ 14 % de la population – feront face à de graves pénuries alimentaires jusqu’en mars 2027, selon le "
-          },
-          {
-            "_key": "k23",
-            "_type": "span",
-            "marks": [
-              "k22",
-              "strong"
-            ],
-            "text": "Malawi Vulnerability Assessment Committee"
-          },
-          {
-            "_key": "k24",
-            "_type": "span",
-            "marks": [],
-            "text": " (comité d’évaluation de la vulnérabilité du Malawi)."
-          }
-        ],
-        "markDefs": [
-          {
-            "_key": "k22",
-            "_type": "link",
-            "href": "https://www.ipcinfo.org/ipc-country-analysis/details-map/pt/c/1165423/?iso3=MWI"
-          }
-        ],
-        "style": "normal"
-      },
-      {
-        "_key": "k30",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k26",
-            "_type": "span",
-            "marks": [],
-            "text": "Un déficit de financement de 142,3 millions de dollars sur six mois a contraint le PAM à réduire d’environ un tiers sa réponse pour la période de soudure, selon sa "
-          },
-          {
-            "_key": "k28",
-            "_type": "span",
-            "marks": [
-              "k27",
-              "strong"
-            ],
-            "text": "note pays d’octobre"
-          },
-          {
-            "_key": "k29",
-            "_type": "span",
-            "marks": [],
-            "text": ". L’agence ne peut désormais atteindre que 400 000 personnes dans trois districts de la basse vallée du Shire, particulièrement vulnérable au climat : Chikwawa, Nsanje et Phalombe."
-          }
-        ],
-        "markDefs": [
-          {
-            "_key": "k27",
-            "_type": "link",
-            "href": "https://docs.wfp.org/api/documents/WFP-0000176619/download/"
-          }
-        ],
-        "style": "normal"
-      },
-      {
-        "_key": "k32",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k31",
-            "_type": "span",
-            "marks": [],
-            "text": "Ce tri laisse les districts voisins durement touchés – ainsi que des milliers de ménages désespérés au sein même des districts prioritaires – entièrement privés de colis alimentaires ou de transferts monétaires du PAM."
-          }
-        ],
-        "markDefs": [],
-        "style": "normal"
-      },
-      {
-        "_key": "k37",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k33",
-            "_type": "span",
-            "marks": [],
-            "text": "L’agence a également été "
-          },
-          {
-            "_key": "k35",
-            "_type": "span",
-            "marks": [
-              "k34",
-              "strong"
-            ],
-            "text": "contrainte d’exclure"
-          },
-          {
-            "_key": "k36",
-            "_type": "span",
-            "marks": [],
-            "text": " de l’aide alimentaire près de la moitié des 60 000 personnes du camp de réfugiés de Dzaleka – situé juste à l’extérieur de la capitale, Lilongwe – en raison du manque de financement des bailleurs."
-          }
-        ],
-        "markDefs": [
-          {
-            "_key": "k34",
-            "_type": "link",
-            "href": "https://www.wfp.org/news/funding-shortages-force-wfp-prioritise-food-assistance-refugees-malawi"
-          }
-        ],
-        "style": "normal"
-      },
-      {
-        "_key": "k43",
-        "_type": "block",
-        "children": [
-          {
-            "_key": "k38",
-            "_type": "span",
-            "marks": [],
-            "text": "Le directeur pays du PAM au Malawi, Hyoung-Joon Lim, a décrit les choix impossibles auxquels les humanitaires sont aujourd’hui confrontés. "
-          },
-          {
-            "_key": "k39",
-            "_type": "span",
-            "marks": [
-              "em"
-            ],
-            "text": "« Nous avons atteint un tournant dramatique : nous ne nous contentons plus de réduire les rations, nous sommes contraints de priver complètement des personnes d’assistance alimentaire », a-t-il déclaré dans un communiqué. « Personne ne devrait avoir à décider quelle famille affamée mange et laquelle s’en passe. »\n\nce contenu est tiré du site : "
-          },
-          {
-            "_key": "k41",
-            "_type": "span",
-            "marks": [
-              "em",
-              "k40"
-            ],
-            "text": "Humanitarian News"
-          },
-          {
-            "_key": "k42",
-            "_type": "span",
-            "marks": [
-              "em"
-            ],
-            "text": ", à titre d’exemple d’article de blog."
-          }
-        ],
-        "markDefs": [
-          {
-            "_key": "k40",
-            "_type": "link",
-            "href": "https://www.thenewhumanitarian.org/news-feature/2026/11/23/malawi-fight-drought-aid-cuts-did-cop31-provide-answers"
-          }
-        ],
-        "style": "normal"
-      }
-    ],
-    "cover": {
-      "alt": "une main tenant des grains",
-      "image": {
-        "_type": "image",
-        "asset": {
-          "_ref": "image-61bff7b2b4ae078e1e21d99cda3718adfc5db785-1600x1067-webp",
-          "_type": "reference"
-        }
-      }
-    },
-    "date": "2026-11-25",
-    "language": "fr",
-    "slug": {
-      "_type": "slug",
-      "current": "alors-que-2-6-millions-de-malawiens-affames-luttent-contre-la-secheresse"
-    },
-    "summary": "Tandis que dirigeants mondiaux et négociateurs climatiques plient bagage après l’échec de la COP31 en Turquie, le sud du Malawi, frappé par la sécheresse, entre dans sa période de soudure annuelle avec 2,6 millions de personnes affamées absentes des listes d’aide du Programme alimentaire mondial (PAM).",
-    "title": "Alors que 2,6 millions de Malawiens affamés luttent contre la sécheresse et les coupes dans l’aide, la COP31 a-t-elle apporté des réponses ?",
-    "translationOf": {
-      "_ref": "post-en-as-2-6-million-hungry-malawians-fight-drought-and-aid-cuts-did-cop-31-provide-any-answers",
-      "_type": "reference"
-    }
+    "summary": "Stepping out of one career and into a new beginning - we often focus on the new start, but how can we craft a good ending too? ",
+    "title": "Good endings and new beginnings"
   },
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "post-fr-bienvenue-sur-mon-blog",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "VCH3iHvAyMYLAtYaP3JxiF",
+    "_system": {
+      "base": {
+        "id": "post-fr-bienvenue-sur-mon-blog",
+        "rev": "BRzQet301riBaaG5bb87tZ"
+      }
+    },
     "_type": "post",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-17T09:56:55Z",
     "content": [
       {
-        "_key": "k9",
+        "_key": "f7c61f3bd6a8",
         "_type": "block",
         "children": [
           {
-            "_key": "k1",
+            "_key": "ecc9c5054c8b",
             "_type": "span",
             "marks": [],
-            "text": "Contenu à venir. Cet exemple d’article montre à quoi ressemble un article du blog sur le site : titres, texte en "
-          },
-          {
-            "_key": "k2",
-            "_type": "span",
-            "marks": [
-              "strong"
-            ],
-            "text": "gras"
-          },
-          {
-            "_key": "k3",
-            "_type": "span",
-            "marks": [],
-            "text": " et en "
-          },
-          {
-            "_key": "k4",
-            "_type": "span",
-            "marks": [
-              "em"
-            ],
-            "text": "italique"
-          },
-          {
-            "_key": "k5",
-            "_type": "span",
-            "marks": [],
-            "text": ", "
-          },
-          {
-            "_key": "k7",
-            "_type": "span",
-            "marks": [
-              "k6"
-            ],
-            "text": "liens"
-          },
-          {
-            "_key": "k8",
-            "_type": "span",
-            "marks": [],
-            "text": ", listes et photos."
+            "text": "Il arrive un moment dans bien des carrières où l’on commence à ressentir une sorte de démangeaison, un besoin de changement. Quelque chose ne sonne plus tout à fait juste : peut-être une certaine fatigue face à son poste, ou le sentiment de ne plus être pleinement alignée avec la mission. Peut-être simplement l’envie d’autre chose, d’un nouveau défi personnel ou professionnel."
           }
         ],
-        "markDefs": [
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "aad72752940b",
+        "_type": "block",
+        "children": [
           {
-            "_key": "k6",
-            "_type": "link",
-            "href": "/fr/accompagnement"
+            "_key": "ecc9c5054c8b",
+            "_type": "span",
+            "marks": [],
+            "text": "Pour moi, ce moment est arrivé cette année."
           }
         ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "5c68fc624a34",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "6f66a315425d",
+            "_type": "span",
+            "marks": [],
+            "text": "Après plus de neuf ans au sein de mon organisation, j’ai quitté mon poste de direction ainsi que le salariat à temps plein. C’était ma décision, et je savais que c’était la bonne, mais il m’a indéniablement fallu du courage pour franchir le pas. "
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "1a3dc0b6dfdd",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "6f66a315425d",
+            "_type": "span",
+            "marks": [],
+            "text": "Aujourd’hui, je suis indépendante, je me consacre à plein temps à mon activité de coach et je savoure un tout nouveau sentiment de liberté."
+          }
+        ],
+        "markDefs": [],
         "style": "normal"
       },
       {
@@ -6454,82 +5707,223 @@
             "_key": "k10",
             "_type": "span",
             "marks": [],
-            "text": "Un titre dans un article"
+            "text": "Regarder en arrière avec gratitude"
           }
         ],
         "markDefs": [],
         "style": "h2"
       },
       {
-        "_key": "k13",
+        "_key": "41b3705dcf4f",
         "_type": "block",
         "children": [
           {
-            "_key": "k12",
+            "_key": "cfaec08a774f",
             "_type": "span",
             "marks": [],
-            "text": "Un élément de liste"
+            "text": "Je me sens privilégiée d’avoir travaillé pendant 20 ans dans les secteurs de l’humanitaire et du développement. De la RDC et de la Sierra Leone à des postes régionaux en l’Afrique de l’Ouest, j’ai connu des courbes d’apprentissage abruptes, navigué dans la complexité et relevé des défis inattendus. Je me suis épanouie grâce aux liens humains, en valorisant nos différences, notre détermination commune et notre engagement."
           }
         ],
-        "level": 1,
-        "listItem": "bullet",
         "markDefs": [],
         "style": "normal"
       },
       {
-        "_key": "k15",
+        "_key": "6c6ff794a298",
         "_type": "block",
         "children": [
           {
-            "_key": "k14",
+            "_key": "0e712d893a31",
             "_type": "span",
             "marks": [],
-            "text": "Un autre élément de liste"
+            "text": "Mais face aux nombreux bouleversements qu’ont connus le secteur et mon organisation au cours de l’année écoulée, j’ai senti qu’il était enfin temps pour moi de prendre un nouveau chemin. Je cherchais un nouveau défi, je souhaitais avoir davantage de maîtrise sur mes décisions et j’étais prête à m’engager pleinement pour rééquilibrer ma vie professionnelle et ma vie personnelle."
           }
         ],
-        "level": 1,
-        "listItem": "bullet",
         "markDefs": [],
         "style": "normal"
       },
       {
-        "_key": "k17",
+        "_key": "ecbecb06ea87",
         "_type": "block",
         "children": [
           {
-            "_key": "k16",
+            "_key": "k10",
             "_type": "span",
             "marks": [],
-            "text": "Une citation ressort comme ceci."
+            "text": "Créer un bon fin "
           }
         ],
         "markDefs": [],
-        "style": "blockquote"
+        "style": "h2"
       },
       {
-        "_key": "k18",
-        "_type": "quoteBlock",
-        "testimonial": {
-          "_ref": "testimonial-fr-roseline-exhaling",
-          "_type": "reference"
-        }
+        "_key": "606ca35e9473",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "e92a33caf279",
+            "_type": "span",
+            "marks": [],
+            "text": "En partant, il était essentiel pour moi de réussir cette fin de parcours, et j’ai pris le temps de réfléchir à la meilleure façon de le faire. J’ai choisi de préparer ce départ avec soin – en prenant le temps d’échanger avec celles et ceux qui seraient directement touchés par ma décision : mon équipe, mes pairs, mes collaborateurs et tant de personnes avec qui j’ai eu le privilège de travailler – pour leur partager mon histoire et remercier chacun d’entre eux."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
       },
       {
-        "_key": "k19",
-        "_type": "faqBlock",
-        "faq": {
-          "_ref": "faq-fr-how-do-i-choose-the-right-coach-for-humanitarian-work",
-          "_type": "reference"
-        }
+        "_key": "d68a64eea31f",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "e92a33caf279",
+            "_type": "span",
+            "marks": [],
+            "text": "J’ai mis ce temps à profit pour poser les bons jalons avant mon départ, finaliser les dossiers en suspens et, finalement, transmettre un véritable cadeau à la personne qui me succède, entouré d’un joli ruban. J’ai encore cette image très claire en tête : ce cadeau contenait tant de choses et, comme tout présent, la personne qui le reçoit est libre d’en faire ce qu’elle souhaite."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
       },
       {
-        "_key": "k20",
-        "_type": "inlineImage",
-        "alt": "Hannah lisant un livre",
-        "asset": {
-          "_ref": "image-81cd2786eba57dbd934d35e6ccc4075218d6d8dc-1600x1066-jpg",
-          "_type": "reference"
-        }
+        "_key": "c43ab7b36b44",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "k10",
+            "_type": "span",
+            "marks": [],
+            "text": "Faire un pas vers l’inconnu"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "f9ce2e5719be",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "e92a33caf279",
+            "_type": "span",
+            "marks": [],
+            "text": "Tout cela semble assez simple sur le papier, mais dans la réalité, la transition n’a pas été de tout facile. Le dilemme de quitter un poste bien rémunéré et reconnu au sein d’une organisation établie. La difficulté de dissocier mon identité du travail que j’avais exercé pendant tant d’années. L’incertitude de me lancer à mon compte pour la toute première fois. Les doutes qui s’installent : "
+          },
+          {
+            "_key": "58d834b59ddc",
+            "_type": "span",
+            "marks": [
+              "em"
+            ],
+            "text": "Vais-je y arriver ? Est-ce que cela va fonctionner ? Est-ce que je suis sûre de vouloir faire ce choix ? "
+          },
+          {
+            "_key": "a1aa0c1b9449",
+            "_type": "span",
+            "marks": [],
+            "text": "Pourtant, dès que j'ai pris le temps d'annoncer la nouvelle à mes collègues, j'ai ressenti un sentiment de sérénité. Je savais que je prenais la bonne décision."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "994fe17526f1",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "k10",
+            "_type": "span",
+            "marks": [],
+            "text": "Saisir un nouveau départ"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "3dfd2d7a886c",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "6e6b142883dc",
+            "_type": "span",
+            "marks": [],
+            "text": "Aujourd’hui je suis au début de ce nouveau chapitre. J’associe mon expertise en coaching à 20 ans d’expérience sur le terrain, à collaborer dans des environnements interculturels et à diriger des équipes dans les moments forts comme dans les périodes difficiles. À travers ma pratique du coaching, j’accompagne les leaders pour démêler leurs pensées, traverser les périodes de transition et trouver des façons durables de diriger sans s'épuiser."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "910525ea1726",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "6e08c420cbed",
+            "_type": "span",
+            "marks": [],
+            "text": "Je commence tout juste à esquisser les contours de ce nouveau chapitre en tant qu'indépendante, alors redemandez-moi dans quelques mois comment cela se passe. Ce que je peux déjà dire, c'est qu'il a été essentiel de croire en moi – d'avoir le courage de faire le grand saut, tout en me faisant confiance sur le fait que ce nouveau départ était possible."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "27a09f240bc5",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "6ed192db8be8",
+            "_type": "span",
+            "marks": [],
+            "text": "Me créer un réseau de soutien a également été vital – pas seulement des personnes qui m'encouragent depuis la touche, mais aussi celles qui me challengent, qui m'ouvrent des portes, qui sont de véritables partenaires de réflexion, et celles qui m'apportent des conseils et des compétences business avant même que je réalise en avoir besoin. Plus important encore, j'ai dû apprendre à apprivoiser l'inconnu (difficile pour une control freak !) – en avançant à petits pas pour essayer de concrétiser ce que j'avais imaginé. Ce n'est pas toujours un long fleuve tranquille, mais j'apprends définitivement chaque jour."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "f9d88dbe91ac",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "k10",
+            "_type": "span",
+            "marks": [],
+            "text": "Et vous?"
+          }
+        ],
+        "markDefs": [],
+        "style": "h2"
+      },
+      {
+        "_key": "f10ac4130493",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "2c42b15d3937",
+            "_type": "span",
+            "marks": [],
+            "text": "Un chapitre touche-t-il à sa fin dans votre parcours ? Ou êtes-vous en train d’investir dans un nouveau départ ?"
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "f8db4537eb89",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "2c42b15d3937",
+            "_type": "span",
+            "marks": [
+              "em"
+            ],
+            "text": "Si vous vous trouvez à la croisée des chemins – que vous envisagiez la suite de votre carrière, que vous vous sentiez sous pression ou que vous traversiez une transition – n’hésitez pas à me contacter. Je serais ravie d’écouter votre histoire et d’explorer comment un espace de coaching pourrait vous accompagner."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
       }
     ],
     "cover": {
@@ -6542,23 +5936,24 @@
         }
       }
     },
-    "date": "2026-11-24",
+    "date": "2026-12-14",
     "language": "fr",
     "slug": {
       "_type": "slug",
-      "current": "bienvenue-sur-mon-blog"
+      "current": "cloturer-un-chapitre-et-ouvrir-de-nouveaux-horizons"
     },
-    "summary": "Un exemple d’article pour montrer à quoi ressemblent les articles du blog. Remplacez-le ou supprimez-le dans Keystatic.",
-    "title": "Bienvenue sur mon blog",
+    "summary": "Un changement de carrière -  la fin d’un épisode et le début de quelque chose de nouveau. Souvent on focalise sur le nouveau départ, mais comment est-ce qu’on peut bien finir un chapitre. ",
+    "title": "Clôturer un chapitre et ouvrir de nouveaux horizons",
     "translationOf": {
       "_ref": "post-en-welcome-to-my-blog",
-      "_type": "reference"
+      "_type": "reference",
+      "_weak": true
     }
   },
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "settings",
-    "_rev": "xuOil9OmPCx3p8x7WRK4Le",
+    "_rev": "16SLVWkjlnjudaPyaouAV3",
     "_system": {
       "base": {
         "id": "settings",
@@ -6566,13 +5961,19 @@
       }
     },
     "_type": "settings",
-    "_updatedAt": "2026-12-07T12:41:42Z",
+    "_updatedAt": "2026-12-09T10:24:42Z",
     "blogCta": {
       "buttonLabel": "book a call here",
       "text": "Interested to journey together? Let's have a conversation to explore what working together might look like."
     },
+    "booking": {
+      "_type": "object",
+      "coaching": "https://cal.com/hannah-hannahgibbin.com/coaching",
+      "consulting": "https://cal.com/hannah-hannahgibbin.com/consulting",
+      "discovery": "https://cal.com/hannah-hannahgibbin.com/discovery-call",
+      "facilitation": "https://cal.com/hannah-hannahgibbin.com/facilitation"
+    },
     "bookingFallback": "Online booking is opening soon. In the meantime, please email Hannah.",
-    "calendly": {},
     "contactEmail": "",
     "defaultFabric": {
       "_ref": "fabric-fabric-01",
@@ -6607,17 +6008,29 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "settingsFr",
-    "_rev": "B8D4SUiEstg8qeaXErQdLV",
+    "_rev": "bmYt5aR7V8C9tRa9iQAZAY",
+    "_system": {
+      "base": {
+        "id": "settingsFr",
+        "rev": "K8ce7v7lCBDhA5lrwmyy5P"
+      }
+    },
     "_type": "settingsFr",
-    "_updatedAt": "2026-11-27T09:52:10Z",
+    "_updatedAt": "2026-12-10T20:35:54Z",
     "blogCta": {
       "buttonLabel": "prendre rendez-vous",
       "text": "Envie de cheminer ensemble ? Parlons-en, pour voir à quoi pourrait ressembler notre collaboration."
     },
+    "booking": {
+      "_type": "object",
+      "coaching": "https://cal.com/hannah-hannahgibbin.com/coaching-fr",
+      "consulting": "https://cal.com/hannah-hannahgibbin.com/conseil",
+      "discovery": "https://cal.com/hannah-hannahgibbin.com/appel-decouverte",
+      "facilitation": "https://cal.com/hannah-hannahgibbin.com/facilitation-fr"
+    },
     "bookingFallback": "La réservation en ligne ouvre bientôt. En attendant, écrivez à Hannah par e-mail.",
-    "calendly": {},
     "footer": {
-      "companyDetails": "coordonnées de l'entreprise ?",
+      "companyDetails": "mentions légales",
       "privacyLabel": "politique de confidentialité",
       "termsLabel": "conditions d'utilisation",
       "websiteLabel": "www.hannahgibbin.com"
@@ -6721,13 +6134,13 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-en-roseline-exhaling",
-    "_rev": "7uiVWaGN3rko78bN3SSPW1",
+    "_rev": "XhvcaAYhuVsvwHZVRVZTZz",
     "_type": "testimonial",
-    "_updatedAt": "2026-12-08T12:02:02Z",
+    "_updatedAt": "2026-12-08T12:12:21Z",
     "homeFeature": false,
     "language": "en",
     "name": "Roseline",
-    "orderRank": "0|10003c:",
+    "orderRank": "0|ii002b:",
     "quote": "It felt like exhaling.",
     "reviewsPage": false,
     "role": "Deputy Country Director, International NGO",
@@ -6739,9 +6152,9 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-en-roseline-listened-to",
-    "_rev": "7uiVWaGN3rko78bN3SSPW1",
+    "_rev": "7uiVWaGN3rko78bN3SUIjr",
     "_type": "testimonial",
-    "_updatedAt": "2026-12-08T12:02:02Z",
+    "_updatedAt": "2026-12-08T12:08:53Z",
     "homeFeature": false,
     "language": "en",
     "name": "Roseline",
@@ -6793,13 +6206,13 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-en-violette-confidence",
-    "_rev": "7uiVWaGN3rko78bN3SSPW1",
+    "_rev": "3imqdgHU60ZU11iiF1bud0",
     "_type": "testimonial",
-    "_updatedAt": "2026-12-08T12:02:02Z",
+    "_updatedAt": "2026-12-08T16:19:44Z",
     "homeFeature": false,
     "language": "en",
     "name": "Violette",
-    "orderRank": "0|100054:",
+    "orderRank": "0|100028:",
     "quote": "I did not expect coaching conversations to have such a positive impact on my confidence and mindset.",
     "reviewsPage": true,
     "role": "Program Manager, International NGO",
@@ -7000,13 +6413,13 @@
   {
     "_createdAt": "2026-11-27T09:26:19Z",
     "_id": "testimonial-fr-violette-confidence",
-    "_rev": "7uiVWaGN3rko78bN3SSPW1",
+    "_rev": "UrksATbwwruKSdcYO2OWJd",
     "_type": "testimonial",
-    "_updatedAt": "2026-12-08T12:02:02Z",
+    "_updatedAt": "2026-12-08T17:13:24Z",
     "homeFeature": false,
     "language": "fr",
     "name": "Violette",
-    "orderRank": "0|1000a0:",
+    "orderRank": "0|100074:",
     "quote": "Je ne m’attendais pas à ce que des conversations de coaching aient un effet aussi positif sur ma confiance et mon état d’esprit.",
     "reviewsPage": true,
     "role": "Responsable de programme, ONG internationale",

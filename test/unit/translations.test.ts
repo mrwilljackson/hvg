@@ -27,7 +27,8 @@ function texts(value: unknown, path = ''): Map<string, string> {
 function expectTranslated(en: unknown, fr: unknown, label: string) {
   const english = texts(en);
   for (const [where, french] of texts(fr)) {
-    if (SAME.has(french)) continue;
+    // A span holding only punctuation (the full stop after a link) is the same in both languages
+    if (SAME.has(french) || !/\p{L}/u.test(french)) continue;
     expect(french, `${label} ${where}`).not.toBe(english.get(where));
   }
 }

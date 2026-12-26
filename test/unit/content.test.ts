@@ -154,7 +154,8 @@ describe('a reference to a document that is not published', () => {
 
 describe('getPosts', () => {
   it('lists published posts newest first, leaving out future-dated ones', async () => {
-    const posts = await getPosts('en', new Date('2026-12-01'));
+    // A date well past any post, so the check does not depend on when Hannah last published
+    const posts = await getPosts('en', new Date('2030-01-01'));
     expect(posts.length).toBeGreaterThan(0);
     const times = posts.map((p) => p.data.date.getTime());
     expect(times).toEqual([...times].sort((a, b) => b - a));
